@@ -7930,6 +7930,110 @@ html.dark .rx-cat-chip.active {
   filter: brightness(1.05);
 }
 
+/* Endodoncia: Tabla de Conductometría por Conductos + Descuentos en Presupuesto */
+.endo-canal-table-wrap {
+  margin-top: 8px;
+  border: 1px solid var(--border-med);
+  border-radius: 12px;
+  background: var(--card);
+  overflow-x: auto;
+}
+.endo-canal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .75rem;
+}
+.endo-canal-table th {
+  text-align: left;
+  padding: 7px 8px;
+  font-size: .65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.endo-canal-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.endo-canal-table tr:last-child td { border-bottom: 0; }
+.endo-canal-table input {
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid var(--border-med);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: .75rem;
+}
+.endo-canal-table input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--card);
+}
+.endo-preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+.endo-preset-chip {
+  padding: 4px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--border-med);
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: .68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+.endo-preset-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-pale);
+}
+.budget-disc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #10b981 8%, var(--bg));
+  border: 1px solid color-mix(in srgb, #10b981 26%, var(--border));
+  font-size: .73rem;
+}
+.bl-disc-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-med);
+  background: var(--bg);
+  font-size: .69rem;
+  color: var(--ink-2);
+}
+.bl-disc-wrap input {
+  width: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 750;
+  text-align: right;
+  outline: none;
+}
+
 /* ══ IMPRESIÓN LIMPIA ══ */
 @media print {
   *, *::before, *::after {
@@ -8639,6 +8743,14 @@ html.dark .rx-cat-chip.active {
               <button class="btn btn-ghost btn-xs" onclick="clearVisibleBudget()">Limpiar</button>
             </div>
             <div id="budget-findings"></div>
+            <div id="budget-disc-bar" class="budget-disc-bar" style="display:none">
+              <span style="font-weight:700;color:var(--ink-2)">🏷️ Descuento general:</span>
+              <div style="display:flex;align-items:center;gap:5px">
+                <input type="number" id="budget-global-disc" min="0" max="100" step="1" placeholder="0" style="width:54px;padding:4px 6px;border-radius:7px;border:1px solid var(--border-med);background:var(--card);color:var(--ink);font:inherit;font-size:.75rem;font-weight:750;text-align:center">
+                <span style="font-weight:700;color:var(--ink-3)">%</span>
+                <button type="button" class="btn btn-ghost btn-xs" onclick="applyGlobalBudgetDiscount()">Aplicar</button>
+              </div>
+            </div>
             <div id="budget-lines">
               <div class="empty" style="padding:28px 10px"><div class="empty-icon">🦷</div><p>Selecciona tratamientos del catálogo</p></div>
             </div>
@@ -8904,6 +9016,7 @@ html.dark .rx-cat-chip.active {
               <button type="button" class="btn btn-ghost" onclick="openSignatureForFreeRx()" style="padding:10px 15px;border-radius:10px;font-weight:750;border-color:color-mix(in srgb,var(--blue) 40%,var(--border-med));color:var(--blue)">✍️ Firmar recibido y PDF</button>
               <button type="button" class="btn btn-success" onclick="sendFreePrescriptionWhatsApp()" style="padding:10px 15px;border-radius:10px;font-weight:700">💬 Enviar por WhatsApp</button>
               <button type="button" class="btn btn-ghost" onclick="emitFreePrescription(false)" style="padding:10px 14px;border-radius:10px">💾 Guardar en expediente</button>
+              <button type="button" class="btn btn-ghost" onclick="saveFreeRxAsTemplate()" style="padding:10px 14px;border-radius:10px" title="Guardar esta receta con sus indicaciones en tus plantillas personalizadas">⭐ Guardar como plantilla</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="clearFreePrescription()" style="margin-left:auto">Limpiar</button>
             </div>
           </div>
@@ -8965,13 +9078,15 @@ html.dark .rx-cat-chip.active {
         </section>
       </div>
 
-      <div class="rx-search-wrap">
-        <input class="rx-search" id="rx-search" type="search" placeholder="Buscar medicamento, protocolo o indicación…" oninput="rxSearch(this.value)">
+      <div class="rx-search-wrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <input class="rx-search" id="rx-search" type="search" placeholder="Buscar medicamento, protocolo o indicación…" oninput="rxSearch(this.value)" style="flex:1;min-width:220px">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openCreateCustomRxModal()" style="border-radius:11px;padding:9px 15px;font-weight:750;white-space:nowrap">⭐ ＋ Agregar receta personalizada</button>
       </div>
 
       <!-- Filtro de categorías -->
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px" id="rx-filter-row">
         <button class="btn btn-primary btn-sm rx-cat-btn" data-cat="all" onclick="rxFilter('all',this)">Todas</button>
+        <button class="btn btn-ghost btn-sm rx-cat-btn" data-cat="custom" onclick="rxFilter('custom',this)">⭐ Mis recetas</button>
         <button class="btn btn-ghost btn-sm rx-cat-btn" data-cat="dolor" onclick="rxFilter('dolor',this)">💊 Dolor</button>
         <button class="btn btn-ghost btn-sm rx-cat-btn" data-cat="infeccion" onclick="rxFilter('infeccion',this)">🦠 Infección</button>
         <button class="btn btn-ghost btn-sm rx-cat-btn" data-cat="profilaxis" onclick="rxFilter('profilaxis',this)">🫀 Profilaxis</button>
@@ -9743,7 +9858,10 @@ html.dark .rx-cat-chip.active {
               <textarea id="oc-notes" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.83rem;background:var(--card)"></textarea>
             </div>
           </div>
-          <button class="btn btn-success btn-sm" onclick="addOrtho()">✓ Agregar control</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-success btn-sm" onclick="addOrtho(false)">✓ Agregar control</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="color:var(--blue);border-color:color-mix(in srgb,var(--blue) 38%,var(--border-med))" onclick="addOrtho(true)">✍️ Agregar y firmar control</button>
+          </div>
         </div>
       </div>
 
@@ -11328,31 +11446,50 @@ function updateTopStats() {
 var _sortField = 'hc';
 var _sortAsc   = true;
 
+// Normalización universal sin tildes/diacríticos ni mayúsculas ("Ívan" == "Iván" == "ivan", "Muñoz" == "munoz")
+function normSearch(str) {
+  return String(str == null ? '' : str)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function matchesSearch(haystack, query) {
+  var q = normSearch(query);
+  if (!q) return true;
+  var h = normSearch(haystack);
+  if (h.indexOf(q) !== -1) return true;
+  var tokens = q.split(' ');
+  return tokens.length > 1 && tokens.every(function(tok){ return h.indexOf(tok) !== -1; });
+}
+
 function filterList() {
-  const q = document.getElementById('q-search').value.toLowerCase();
-  const c = document.getElementById('q-city').value.toLowerCase();
+  const q = normSearch(document.getElementById('q-search').value);
+  const c = normSearch(document.getElementById('q-city').value);
   const r = document.getElementById('q-risk').value;
   const d = (document.getElementById('q-doctor')||{}).value || '';
   let ps = db.patients.filter(p => {
-    // Buscar también por número HC
-    const h = [p.name, p.residence, p.medsCondition, p.allergies, p.occupation, p.hcNumber||''].join(' ').toLowerCase();
-    if (q && !h.includes(q)) return false;
-    if (c && !String(p.residence||'').toLowerCase().includes(c)) return false;
+    // Buscar también por número HC, teléfono y palabras salteadas sin importar tildes
+    const h = [p.name, p.phone||'', p.residence, p.medsCondition, p.allergies, p.occupation, p.hcNumber||''].join(' ');
+    if (q && !matchesSearch(h, q)) return false;
+    if (c && !matchesSearch(p.residence||'', c)) return false;
     if (r === 'allergy'  && !isAlrg(p.allergies))        return false;
     if (r === 'smoke'    && !isSmoke(p.smokeVape))        return false;
     if (r === 'systemic' && !isSys(p.medsCondition))      return false;
-    // Filtrar por doctor — buscar coincidencia parcial también (por nombres viejos)
+    // Filtrar por doctor — buscar coincidencia parcial también (por nombres viejos) sin importar tildes
     if (d) {
-      var dLower = d.toLowerCase();
-      var assignedName = patientDoctorLabel(p).toLowerCase();
+      var dNorm = normSearch(d);
+      var dToken = dNorm.split(' ')[1] || dNorm;
+      var assignedName = normSearch(patientDoctorLabel(p));
       var hasAssignedDoc = assignedName !== 'sin doctor asignado'
-        && assignedName.includes(dLower.split(' ')[1] || dLower);
+        && assignedName.includes(dToken);
       var hasDocAppt = (db.appointments||[]).some(function(a) {
         return String(a.patientId) === String(p.id) &&
-          a.doctorName && a.doctorName.toLowerCase().includes(dLower.split(' ')[1] || dLower);
+          a.doctorName && normSearch(a.doctorName).includes(dToken);
       });
       var hasDocSV = (p.signosVitales||[]).some(function(sv) {
-        return sv.doctor && sv.doctor.toLowerCase().includes(dLower.split(' ')[1] || dLower);
+        return sv.doctor && normSearch(sv.doctor).includes(dToken);
       });
       if (!hasAssignedDoc && !hasDocAppt && !hasDocSV) return false;
     }
@@ -11365,17 +11502,15 @@ function filterList() {
 
 function sortPatients(ps) {
   return ps.slice().sort(function(a, b) {
-    var va, vb;
     if (_sortField === 'hc') {
-      va = parseInt((a.hcNumber||'0').replace(/\D/g,''), 10) || 0;
-      vb = parseInt((b.hcNumber||'0').replace(/\D/g,''), 10) || 0;
-    } else {
-      va = (a.name||'').toLowerCase();
-      vb = (b.name||'').toLowerCase();
+      var va = parseInt((a.hcNumber||'0').replace(/\D/g,''), 10) || 0;
+      var vb = parseInt((b.hcNumber||'0').replace(/\D/g,''), 10) || 0;
+      if (va < vb) return _sortAsc ? -1 : 1;
+      if (va > vb) return _sortAsc ? 1 : -1;
+      return 0;
     }
-    if (va < vb) return _sortAsc ? -1 : 1;
-    if (va > vb) return _sortAsc ? 1 : -1;
-    return 0;
+    var cmp = String(a.name||'').localeCompare(String(b.name||''), 'es', { sensitivity: 'base' });
+    return _sortAsc ? cmp : -cmp;
   });
 }
 
@@ -11540,22 +11675,55 @@ function saveNotes() {
 // ═══ ORTHO ═══
 function renderOrtho(cs) {
   const c = document.getElementById('ortho-list');
-  if (!cs.length) { c.innerHTML = '<p style="font-size:.82rem;color:var(--ink-3)">Sin controles registrados.</p>'; return; }
-  c.innerHTML = [...cs].sort((a,b) => new Date(b.date) - new Date(a.date)).map((o, i) => `
-    <div class="ortho-item">
-      <div class="ortho-date">📅 ${o.date}</div>
-      <div class="ortho-text">${o.notes.replace(/\n/g,'<br>')}</div>
-      <button class="ortho-del" onclick="delOrtho(${i})">✕</button>
-    </div>`).join('');
+  if (!c) return;
+  if (!cs || !cs.length) { c.innerHTML = '<p style="font-size:.82rem;color:var(--ink-3)">Sin controles registrados.</p>'; return; }
+  cs.forEach((o, idx) => { if (!o.id) o.id = 'oc_' + idx + '_' + String(o.date || '').replace(/\D/g,''); });
+  c.innerHTML = [...cs].sort((a,b) => new Date(b.date) - new Date(a.date)).map((o) => {
+    const hasSig = !!(o.sigData && o.sigData.svgPath);
+    const sigHtml = hasSig
+      ? `<div style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:4px 9px;border-radius:8px;background:#fff;border:1px solid #cbd5e1">
+           <svg viewBox="0 0 520 170" style="height:24px;width:auto;max-width:110px;display:block"><path d="${String(o.sigData.svgPath).replace(/"/g,'')}" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+           <span style="font-size:.66rem;color:#059669;font-weight:750">✓ Firmado (${escapeHTML(o.sigData.signerName || 'Paciente')})</span>
+         </div>`
+      : '';
+    const safeId = escapeHTML(String(o.id));
+    return `
+    <div class="ortho-item" style="align-items:flex-start;gap:10px;flex-wrap:wrap">
+      <div class="ortho-date">📅 ${escapeHTML(o.date)}</div>
+      <div class="ortho-text" style="flex:1;min-width:180px">${escapeHTML(o.notes || '').replace(/\n/g,'<br>')}${sigHtml}</div>
+      <div style="display:flex;align-items:center;gap:5px;margin-left:auto">
+        ${!hasSig ? `<button type="button" class="btn btn-ghost btn-xs" style="color:var(--blue)" onclick="openSignatureForSimpleOrtho('${safeId}')">✍️ Firmar</button>` : ''}
+        <button type="button" class="btn btn-ghost btn-xs" onclick="printSignedOrthoControl('simple','${safeId}')" title="Imprimir constancia del control">🖨️</button>
+        <button class="ortho-del" onclick="delOrthoById('${safeId}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
 }
-function addOrtho() {
+function addOrtho(withSignature) {
   if (!curId) return;
-  const d = document.getElementById('oc-date').value, n = document.getElementById('oc-notes').value.trim();
+  const d = document.getElementById('oc-date').value || todayStr(), n = document.getElementById('oc-notes').value.trim();
   if (!d || !n) { alert('Completa fecha y observaciones.'); return; }
   const p = db.patients.find(x => x.id == curId);
+  if (!p) return;
   if (!p.orthoControls) p.orthoControls = [];
-  p.orthoControls.push({ date: d, notes: n }); saveDB(); renderOrtho(p.orthoControls);
+  const newCtrl = { id: 'oc_' + Date.now(), date: d, notes: n, doctorName: (_activeDoctor && _activeDoctor.name) || cfg.name || '', createdAt: Date.now() };
+  p.orthoControls.push(newCtrl);
+  p._updatedAt = Date.now();
+  saveDB();
+  renderOrtho(p.orthoControls);
   document.getElementById('oc-date').value = document.getElementById('oc-notes').value = '';
+  if (withSignature && typeof openSignatureForSimpleOrtho === 'function') {
+    openSignatureForSimpleOrtho(newCtrl.id);
+  }
+}
+function delOrthoById(ctrlId) {
+  const p = db.patients.find(x => x.id == curId); if (!p || !p.orthoControls) return;
+  if (!confirm('¿Eliminar esta nota de control / seguimiento?')) return;
+  p.orthoControls = p.orthoControls.filter(c => String(c.id) !== String(ctrlId));
+  p._updatedAt = Date.now();
+  saveDB();
+  renderOrtho(p.orthoControls);
+  if (typeof renderPatientLegalVault === 'function') renderPatientLegalVault(p.id);
 }
 function delOrtho(i) {
   const p = db.patients.find(x => x.id == curId); if (!p) return;
@@ -11976,6 +12144,18 @@ function fillForm(p) {
 function savePatient() {
   const name = fv('fp-name').trim(); if (!name) { alert('El nombre es obligatorio.'); return; }
   const id = fv('fp-id');
+  if (!id) {
+    const dup = (db.patients || []).find(x => x && x.name && normSearch(x.name) === normSearch(name));
+    if (dup) {
+      const openExisting = confirm('⚠️ Ya existe un expediente con ese mismo nombre:\n\n• ' + dup.name + (dup.hcNumber ? ' (' + dup.hcNumber + ')' : '') + (dup.phone ? ' · Tel. ' + dup.phone : '') + '\n\n¿Deseas abrir su expediente actual para evitar duplicar su historia clínica?\n\n(Aceptar = Abrir expediente existente · Cancelar = Crear otro paciente nuevo de todos modos)');
+      if (openExisting) {
+        curId = dup.id;
+        showDetail(dup.id);
+        showToast('✓ Se abrió el expediente existente de ' + dup.name, 'green');
+        return;
+      }
+    }
+  }
   const assignedDoctor = selectedPatientDoctor();
   const data = { name, expediente:fv("fp-expediente"), phone:fv('fp-phone'), dob:fv('fp-dob'), sex:fv('fp-sex'), assignedDoctorId:assignedDoctor?assignedDoctor.id:null, assignedDoctorName:assignedDoctor?assignedDoctor.name:'', curp:fv('fp-curp').toUpperCase(), email:fv('fp-email'), repLegal:fv('fp-rep-legal'), repParentesco:fv('fp-rep-parentesco'), residence:fv('fp-city'), maritalStatus:fv('fp-civil'), occupation:fv('fp-occ'), contactSocial:fv('fp-social'), heightCm:fv('fp-height'), weightKg:fv('fp-weight'), weightNote:fv('fp-wnote'), hasKids:fv('fp-kids'), isPregnant:fv('fp-preg'), fiscalData:{rfc:fv('fp-fiscal-rfc').trim().toUpperCase(),name:fv('fp-fiscal-name').trim().toUpperCase(),postalCode:fv('fp-fiscal-zip').trim(),regime:fv('fp-fiscal-regime'),use:fv('fp-fiscal-use'),email:fv('fp-fiscal-email').trim()}, medsCondition:fv('fp-meds'), allergies:fv('fp-allergy'), supplements:fv('fp-supps'), smokeVape:fv('fp-smoke'), substances:fv('fp-subst'), alcohol:fv('fp-alc'), sodaCoffee:fv('fp-soda'), diet:fv('fp-diet'), snacks:fv('fp-snacks'), otherHealth:fv('fp-other'), hygieneBrushCount:fv('fp-brush'), hygienePaste:fv('fp-paste'), hygieneFloss:fv('fp-floss'), hygieneMouthwash:fv('fp-mouth'), dentalHistory:fv('fp-dental'), cie10:fv('fp-cie10'), pronostico:fv('fp-pronostico'), avisoPrv:fv('fp-aviso-priv'), customClinical:collectHCCustomValues() };
   if (id) { const idx = db.patients.findIndex(x => x.id == id); db.patients[idx] = { ...db.patients[idx], ...data }; curId = parseInt(id); }
@@ -12402,26 +12582,67 @@ function toggleTx(id, name, price, note) {
   _saveBudgetState();
 }
 
+function _budgetLineAmounts(tx) {
+  var unitOrig = Math.max(0, Number(tx.originalPrice !== undefined ? tx.originalPrice : tx.price) || 0);
+  var qty = Math.max(1, Number(tx.qty) || 1);
+  var disc = Math.max(0, Math.min(100, Number(tx.discountPct) || 0));
+  var subOrig = unitOrig * qty;
+  var discAmt = Math.round((subOrig * (disc / 100)) * 100) / 100;
+  var subFinal = Math.max(0, Math.round((subOrig - discAmt) * 100) / 100);
+  var unitFinal = qty > 0 ? Math.round((subFinal / qty) * 100) / 100 : unitOrig;
+  return { unitOrig: unitOrig, qty: qty, disc: disc, subOrig: subOrig, discAmt: discAmt, subFinal: subFinal, unitFinal: unitFinal };
+}
+
+function setTxDiscount(id, rawVal) {
+  if (!selectedTx[id]) return;
+  var pct = Math.max(0, Math.min(100, parseFloat(rawVal) || 0));
+  selectedTx[id].discountPct = pct;
+  renderBudgetPanel();
+  _saveBudgetState();
+}
+
+function applyGlobalBudgetDiscount() {
+  var inp = document.getElementById('budget-global-disc');
+  var pct = inp ? Math.max(0, Math.min(100, parseFloat(inp.value) || 0)) : 0;
+  Object.keys(selectedTx).forEach(function(k) {
+    selectedTx[k].discountPct = pct;
+  });
+  renderBudgetPanel();
+  _saveBudgetState();
+  showToast(pct > 0 ? ('🏷️ Descuento del ' + pct + '% aplicado a todos los tratamientos') : 'Descuentos restablecidos a 0%', 'green');
+}
+
 function renderBudgetPanel() {
   renderFindingActions(db.patients.find(p=>p.id==_budgetPatId),'budget');
-  const lines  = document.getElementById('budget-lines');
-  const totRow = document.getElementById('budget-total-row');
-  const amtEl  = document.getElementById('bt-amount');
+  const lines   = document.getElementById('budget-lines');
+  const discBar = document.getElementById('budget-disc-bar');
+  const totRow  = document.getElementById('budget-total-row');
+  const amtEl   = document.getElementById('bt-amount');
   const entries = Object.entries(selectedTx);
   if (!entries.length) {
     lines.innerHTML = '<div class="empty" style="padding:28px 10px"><div class="empty-icon">🦷</div><p>Selecciona tratamientos</p></div>';
+    if (discBar) discBar.style.display = 'none';
     totRow.style.display = 'none';
     updateBudgetVisitsSummary();
     return;
   }
-  let total = 0;
+  if (discBar) discBar.style.display = 'flex';
+  let totalOrig = 0, totalDisc = 0, total = 0;
   lines.innerHTML = entries.map(([id, tx]) => {
-    const sub = tx.price * tx.qty; total += sub;
-    if (tx.fromChart) return '<div class="budget-line"><span class="bl-name">'+budgetItemHTML(tx)+'</span><span>1</span><span class="bl-price">'+fmt$(sub)+'</span><button class="bl-remove" data-key="'+escapeHTML(id)+'" onclick="removeTx(this.dataset.key)" aria-label="Quitar tratamiento">✕</button></div>';
+    const calc = _budgetLineAmounts(tx);
+    totalOrig += calc.subOrig;
+    totalDisc += calc.discAmt;
+    total += calc.subFinal;
+    const priceDisplay = calc.disc > 0
+      ? `<span class="bl-price" style="text-align:right;line-height:1.15"><small style="display:block;font-size:.65rem;color:var(--ink-4);text-decoration:line-through;font-weight:500">${fmt$(calc.subOrig)}</small>${fmt$(calc.subFinal)}</span>`
+      : `<span class="bl-price">${fmt$(calc.subFinal)}</span>`;
+    const safeKey = escapeHTML(id);
+    const discInputHtml = `<label class="bl-disc-wrap" title="Porcentaje de descuento en este tratamiento"><span>-</span><input type="number" min="0" max="100" step="1" value="${calc.disc || ''}" placeholder="0" data-key="${safeKey}" onchange="setTxDiscount(this.dataset.key,this.value)"><span>%</span></label>`;
+    if (tx.fromChart) return '<div class="budget-line" style="flex-wrap:wrap"><span class="bl-name">'+budgetItemHTML(tx)+'</span><span>×1</span>'+discInputHtml+priceDisplay+'<button class="bl-remove" data-key="'+safeKey+'" onclick="removeTx(this.dataset.key)" aria-label="Quitar tratamiento">✕</button></div>';
     const isOrtho = id === 'ortod-conv' || id === 'ortod-auto';
     const mensual = isOrtho ? (tx.mensualidad || (id === 'ortod-conv' ? 600 : 700)) : 0;
     const mensualRow = isOrtho ? `
-      <div style="grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:4px;padding:6px 10px;background:var(--blue-pale);border-radius:var(--r-sm)">
+      <div style="grid-column:1/-1;width:100%;display:flex;align-items:center;gap:8px;margin-top:4px;padding:6px 10px;background:var(--blue-pale);border-radius:var(--r-sm)">
         <span style="font-size:.72rem;color:var(--blue);font-weight:600">📅 Mensualidad:</span>
         <span style="font-size:.72rem;color:var(--blue)">$</span>
         <input type="number" value="${mensual}" min="0" step="50"
@@ -12433,20 +12654,25 @@ function renderBudgetPanel() {
       <span class="bl-name">${tx.name}</span>
       <input type="text" placeholder="Diente" value="${tx.tooth||''}"
         oninput="selectedTx['${id}'].tooth=this.value;_saveBudgetState()"
-        style="width:54px;padding:3px 6px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-size:.72rem;font-family:inherit;background:var(--bg);color:var(--ink);text-align:center"
+        style="width:50px;padding:3px 5px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-size:.71rem;font-family:inherit;background:var(--bg);color:var(--ink);text-align:center"
         title="Número de diente (FDI)">
       <div class="bl-qty">
         <button onclick="changeQty('${id}',-1)">−</button>
         <span>${tx.qty}</span>
         <button onclick="changeQty('${id}',1)">+</button>
       </div>
-      <span class="bl-price">${fmt$(sub)}</span>
+      ${discInputHtml}
+      ${priceDisplay}
       <button class="bl-remove" onclick="removeTx('${id}')">✕</button>
       ${mensualRow}
     </div>`;
   }).join('');
   totRow.style.display = 'flex';
-  amtEl.textContent = fmt$(total);
+  if (totalDisc > 0) {
+    amtEl.innerHTML = `<span style="display:block;font-size:.7rem;font-weight:650;color:#16a34a;text-align:right">Subtotal ${fmt$(totalOrig)} · Ahorro -${fmt$(totalDisc)}</span>${fmt$(total)}`;
+  } else {
+    amtEl.textContent = fmt$(total);
+  }
   updateBudgetVisitsSummary();
   // Mostrar campo mensualidad si hay ortodoncia
   _checkOrthoMensualidadRow();
@@ -12569,17 +12795,30 @@ function generateBudgetDoc() {
   const today = new Date().toLocaleDateString('es-MX', { day:'2-digit', month:'long', year:'numeric' });
   const folio = Date.now().toString().slice(-6);
 
-  let total = 0;
+  let subtotalRegular = 0, totalDiscountAmt = 0, total = 0;
+  const hasAnyDiscount = entries.some(([, tx]) => (Number(tx.discountPct) || 0) > 0);
   const rows = entries.map(([id, tx]) => {
-    const sub = tx.price * tx.qty; total += sub;
+    const calc = _budgetLineAmounts(tx);
+    subtotalRegular += calc.subOrig;
+    totalDiscountAmt += calc.discAmt;
+    total += calc.subFinal;
     const isOrthoTx = id === 'ortod-conv' || id === 'ortod-auto';
     const mensualAmt = isOrthoTx && tx.mensualidad ? `+ $${tx.mensualidad.toLocaleString('es-MX')}/mes mensualidad` : null;
     const noteStr = mensualAmt || (isOrthoTx ? null : tx.note) || null;
+    if (hasAnyDiscount) {
+      return `<tr>
+        <td>${budgetItemHTML(tx)}${noteStr ? `<br><span style="font-size:.71rem;color:#6e6e73">${noteStr}</span>` : ''}</td>
+        <td style="text-align:center;color:#6e6e73">${tx.qty}</td>
+        <td style="text-align:right;color:#6e6e73">${fmt$(calc.subOrig)}</td>
+        <td style="text-align:center;color:${calc.disc > 0 ? '#15803d;font-weight:700' : '#94a3b8'}">${calc.disc > 0 ? `${calc.disc}% (-${fmt$(calc.discAmt)})` : '—'}</td>
+        <td style="text-align:right;font-weight:700">${fmt$(calc.subFinal)}</td>
+      </tr>`;
+    }
     return `<tr>
       <td>${budgetItemHTML(tx)}${noteStr ? `<br><span style="font-size:.71rem;color:#6e6e73">${noteStr}</span>` : ''}</td>
       <td style="text-align:center;color:#6e6e73">${tx.qty}</td>
-      <td style="text-align:right;color:#6e6e73">${fmt$(tx.price)}</td>
-      <td style="text-align:right;font-weight:700">${fmt$(sub)}</td>
+      <td style="text-align:right;color:#6e6e73">${fmt$(calc.unitOrig)}</td>
+      <td style="text-align:right;font-weight:700">${fmt$(calc.subFinal)}</td>
     </tr>`;
   }).join('');
 
@@ -12644,15 +12883,20 @@ function generateBudgetDoc() {
     ${patBlock}
     <table class="bdoc-table">
       <thead><tr>
-        <th>Tratamiento</th>
+        <th>Prestación / Tratamiento</th>
         <th style="text-align:center">Cant.</th>
-        <th style="text-align:right">Precio unit.</th>
-        <th style="text-align:right">Subtotal</th>
+        ${hasAnyDiscount
+          ? `<th style="text-align:right">Subtotal</th><th style="text-align:center">Descuento</th><th style="text-align:right">Total</th>`
+          : `<th style="text-align:right">Precio unit.</th><th style="text-align:right">Subtotal</th>`}
       </tr></thead>
       <tbody>${rows}</tbody>
     </table>
+    ${hasAnyDiscount ? `<div style="margin-top:8px;padding:10px 14px;border-radius:9px;background:#f0fdf4;border:1px solid #bbf7d0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.78rem;color:#166534">
+      <span>Precio regular: <strong>${fmt$(subtotalRegular)}</strong></span>
+      <span>🎉 Beneficio / Descuento aplicado: <strong>-${fmt$(totalDiscountAmt)}</strong></span>
+    </div>` : ''}
     <div class="bdoc-total-box">
-      <span class="bdoc-total-label">Total del presupuesto</span>
+      <span class="bdoc-total-label">${hasAnyDiscount ? 'Total final con descuento' : 'Total del presupuesto'}</span>
       <span class="bdoc-total-amt">${fmt$(total)}</span>
     </div>
     ${visitsHtml}
@@ -12672,7 +12916,7 @@ function generateBudgetDoc() {
 
   // Guardar datos del presupuesto actual y conservarlo automáticamente
   // en el historial del expediente cuando existe un paciente seleccionado.
-  window._lastBudget = { patId, entries, total, notes, visits, today, folio };
+  window._lastBudget = { patId, entries, total, subtotalRegular, totalDiscountAmt, notes, visits, today, folio };
   var saveBtn = document.getElementById('btn-save-budget');
   if (saveBtn) { saveBtn.style.display = patId ? 'flex' : 'none'; saveBtn.disabled=false; saveBtn.textContent='💾 Guardar en paciente'; }
   if (p) saveBudgetToPatient();
@@ -12836,15 +13080,15 @@ function buildStats() {
 
 // ═══ ADV SEARCH ═══
 function advSearch() {
-  const cond = document.getElementById('as-cond').value.toLowerCase();
-  const alrg = document.getElementById('as-alrg').value.toLowerCase();
-  const city = document.getElementById('as-city').value.toLowerCase();
-  const proc = document.getElementById('as-proc').value.toLowerCase();
+  const cond = normSearch(document.getElementById('as-cond').value);
+  const alrg = normSearch(document.getElementById('as-alrg').value);
+  const city = normSearch(document.getElementById('as-city').value);
+  const proc = normSearch(document.getElementById('as-proc').value);
   const res  = db.patients.filter(p =>
-    (!cond || String(p.medsCondition||'').toLowerCase().includes(cond)) &&
-    (!alrg || String(p.allergies||'').toLowerCase().includes(alrg)) &&
-    (!city || String(p.residence||'').toLowerCase().includes(city)) &&
-    (!proc || String(p.dentalHistory||'').toLowerCase().includes(proc)));
+    (!cond || matchesSearch(p.medsCondition||'', cond)) &&
+    (!alrg || matchesSearch(p.allergies||'', alrg)) &&
+    (!city || matchesSearch(p.residence||'', city)) &&
+    (!proc || matchesSearch(p.dentalHistory||'', proc)));
   const c = document.getElementById('as-results');
   if (!res.length) { c.innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><p>Sin resultados para esos criterios</p></div>'; return; }
   c.innerHTML = `<div class="table-wrap"><table>
@@ -14689,7 +14933,7 @@ function receiptsFilteredHistory() {
   var to = toEl ? toEl.value : '';
   var method = methodEl ? methodEl.value : 'all';
   var invoice = invoiceEl ? invoiceEl.value : 'all';
-  var query = searchEl ? String(searchEl.value || '').trim().toLowerCase() : '';
+  var query = searchEl ? normSearch(searchEl.value || '') : '';
   return receiptAllHistory().filter(function(entry) {
     if (from && entry.date < from) return false;
     if (to && entry.date > to) return false;
@@ -14697,8 +14941,8 @@ function receiptsFilteredHistory() {
     if (invoice !== 'all' && entry.invoiceStatus !== invoice) return false;
     if (query) {
       var haystack = [entry.patient.name, entry.folio, entry.method, entry.invoiceData.rfc, entry.invoiceData.name, entry.invoiceFolio, invoiceStatusLabel(entry.invoiceStatus)]
-        .concat(entry.items.map(function(item){ return item.desc; })).join(' ').toLowerCase();
-      if (haystack.indexOf(query) === -1) return false;
+        .concat(entry.items.map(function(item){ return item.desc; })).join(' ');
+      if (!matchesSearch(haystack, query)) return false;
     }
     return true;
   });
@@ -15335,12 +15579,20 @@ function renderCombo(searchId, dropdownId, hiddenId, afterSelect) {
   var inp      = document.getElementById(searchId);
   var dropdown = document.getElementById(dropdownId);
   if (!inp || !dropdown) return;
-  var q        = inp.value.toLowerCase().trim();
+  var q        = normSearch(inp.value);
   // No mostrar lista si no hay búsqueda — solo cuando el usuario escribe
   if (q.length === 0) { dropdown.innerHTML = ''; dropdown.style.display = 'none'; return; }
   dropdown.style.display = 'block';
-  var sorted   = db.patients.slice().sort(function(a,b){ return a.name.localeCompare(b.name,'es'); });
-  var matches  = sorted.filter(function(p){ return p.name.toLowerCase().includes(q); });
+  var sorted   = db.patients.slice().sort(function(a,b){
+    var na = normSearch(a.name), nb = normSearch(b.name);
+    var aStarts = na.indexOf(q) === 0 ? 0 : 1;
+    var bStarts = nb.indexOf(q) === 0 ? 0 : 1;
+    if (aStarts !== bStarts) return aStarts - bStarts;
+    return String(a.name||'').localeCompare(String(b.name||''), 'es', { sensitivity: 'base' });
+  });
+  var matches  = sorted.filter(function(p){
+    return matchesSearch([p.name, p.phone || '', p.hcNumber || '', p.residence || ''].join(' '), q);
+  });
 
   dropdown.innerHTML = '';
   if (!matches.length) {
@@ -15348,7 +15600,7 @@ function renderCombo(searchId, dropdownId, hiddenId, afterSelect) {
     if (searchId === 'appt-patient-search') {
       var noRes = document.createElement('div');
       noRes.style.cssText = 'padding:8px 12px;';
-      noRes.innerHTML = '<div style="font-size:.79rem;color:var(--ink-3);font-style:italic;margin-bottom:6px">Sin resultados para "' + (inp.value || '…') + '"</div>'
+      noRes.innerHTML = '<div style="font-size:.79rem;color:var(--ink-3);font-style:italic;margin-bottom:6px">Sin resultados para "' + escapeHTML(inp.value || '…') + '"</div>'
         + '<button onclick="showQuickPatientForm()" style="width:100%;padding:7px 10px;background:var(--blue);color:#fff;border:none;border-radius:var(--r-sm);font-family:inherit;font-size:.79rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px">＋ Crear paciente nuevo rápido</button>';
       dropdown.appendChild(noRes);
     } else {
@@ -15360,12 +15612,13 @@ function renderCombo(searchId, dropdownId, hiddenId, afterSelect) {
   matches.forEach(function(p) {
     var item = document.createElement('div');
     var isSel = String(p.id) === String(selectedId);
+    var rightMeta = [p.hcNumber || '', p.phone || p.residence || ''].filter(Boolean).join(' · ');
     item.style.cssText = 'padding:8px 13px;cursor:pointer;font-size:.83rem;font-weight:'+(isSel?'700':'500')+';'
       + 'border-bottom:1px solid var(--border);transition:background .1s;display:flex;align-items:center;gap:8px;'
       + (isSel ? 'background:var(--blue-pale);color:var(--blue)' : '');
     item.innerHTML = (isSel ? '<span style="font-size:.7rem">✓</span>' : '<span style="font-size:.7rem;opacity:0">✓</span>')
-      + '<span>' + p.name + '</span>'
-      + '<span style="margin-left:auto;font-size:.71rem;color:var(--ink-4)">' + (p.residence||'') + '</span>';
+      + '<span>' + escapeHTML(p.name || '') + '</span>'
+      + '<span style="margin-left:auto;font-size:.7rem;color:var(--ink-4);white-space:nowrap">' + escapeHTML(rightMeta) + '</span>';
     item.onmouseenter = function(){ if (!isSel) item.style.background='var(--bg)'; };
     item.onmouseleave = function(){ if (!isSel) item.style.background=''; };
     item.onclick = function() {
@@ -15433,6 +15686,28 @@ function quickCreatePatient() {
     return;
   }
   document.getElementById('qp-name').style.borderColor = '';
+
+  // Evitar duplicar expedientes cuando el nombre difiere solo por tildes o mayúsculas (ej. "Ivan" vs "Iván")
+  var existingDup = (db.patients || []).find(function(p) {
+    return p && p.name && normSearch(p.name) === normSearch(name);
+  });
+  if (existingDup) {
+    var reuseExisting = confirm('⚠️ Ya tienes registrado a «' + existingDup.name + '»' + (existingDup.hcNumber ? ' (' + existingDup.hcNumber + ')' : '') + '.\n\n¿Quieres usar ese mismo expediente para NO crearle 2 historias clínicas?\n\n(Aceptar = Usar expediente existente · Cancelar = Crear nuevo de todos modos)');
+    if (reuseExisting) {
+      if (phone && !existingDup.phone) { existingDup.phone = phone; saveDB(); }
+      var sInp = document.getElementById('appt-patient-search');
+      var hInp = document.getElementById('appt-patient');
+      if (sInp) sInp.value = existingDup.name;
+      if (hInp) hInp.value = existingDup.id;
+      _comboSelected['appt-patient'] = existingDup.id;
+      cancelQuickPatient();
+      document.getElementById('appt-patient-dropdown').innerHTML = '';
+      var diEx = document.getElementById('appt-date');
+      if (diEx && !diEx.value) diEx.value = todayStr();
+      showToast('✓ Se vinculó al expediente existente de ' + existingDup.name, 'green');
+      return;
+    }
+  }
 
   var quickDoctors = (typeof loadDoctors === 'function') ? loadDoctors() : [];
   var quickDoctorSelect = document.getElementById('appt-doctor-select');
@@ -17274,14 +17549,14 @@ function renderCiGrid() {
     ? CI_DB
     : CI_DB.filter(function(r){ return r.cats.indexOf(_ciActiveCat) !== -1; });
 
-  var tagColorMap = {
-    extraccion:'rx-tag-blue', endodoncia:'rx-tag-purple', cirugia:'rx-tag-red',
+    var tagColorMap = {
+    custom:'rx-tag-green', extraccion:'rx-tag-blue', endodoncia:'rx-tag-purple', cirugia:'rx-tag-red',
     ortodoncia:'rx-tag-blue', periodoncia:'rx-tag-green', operatoria:'rx-tag-blue',
     estetica:'rx-tag-purple', blanqueamiento:'rx-tag-orange', implante:'rx-tag-red',
     anestesia:'rx-tag-orange'
   };
   var tagLabel = {
-    extraccion:'Extracción', endodoncia:'Endodoncia', cirugia:'Cirugía',
+    custom:'⭐ Mi receta', extraccion:'Extracción', endodoncia:'Endodoncia', cirugia:'Cirugía',
     ortodoncia:'Ortodoncia', periodoncia:'Periodoncia', operatoria:'Operatoria',
     estetica:'Estética', blanqueamiento:'Blanqueamiento', implante:'Implante',
     anestesia:'Anestesia'
@@ -17935,8 +18210,9 @@ function rxRound(value) {
 }
 
 function initRxClinicalTools() {
+  var customList = typeof _loadCustomRxTemplates === 'function' ? _loadCustomRxTemplates() : [];
   var count = document.getElementById('rx-template-count');
-  if (count) count.textContent = RX_DB.length;
+  if (count) count.textContent = RX_DB.length + customList.length;
   var medSelect = document.getElementById('rx-ped-med');
   if (medSelect && !medSelect.options.length) {
     medSelect.innerHTML = Object.keys(RX_PEDIATRIC_DATA).map(function(key) {
@@ -18030,7 +18306,7 @@ function renderRxPatientSafety(patient) {
 }
 
 function rxSearch(value) {
-  _rxSearchQuery = String(value || '').trim().toLowerCase();
+  _rxSearchQuery = normSearch(value || '');
   renderRxGrid();
 }
 
@@ -18046,8 +18322,14 @@ function rxFilter(cat, btn) {
 function renderRxGrid() {
   var grid = document.getElementById('rx-grid'); if (!grid) return;
   initRxClinicalTools();
-  var list = RX_DB.map(function(base, index){ return { rx:_getRx(index), index:index }; });
-  if (_rxActiveCat !== 'all') {
+  var customList = typeof _loadCustomRxTemplates === 'function' ? _loadCustomRxTemplates() : [];
+  var customItems = customList.map(function(cRx, cIdx) {
+    return { rx: cRx, index: 10000 + cIdx, isCustom: true };
+  });
+  var list = customItems.concat(RX_DB.map(function(base, index){ return { rx:_getRx(index), index:index, isCustom:false }; }));
+  if (_rxActiveCat === 'custom') {
+    list = list.filter(function(item){ return !!item.isCustom; });
+  } else if (_rxActiveCat !== 'all') {
     list = list.filter(function(item){ return (item.rx.cats || []).indexOf(_rxActiveCat) !== -1; });
   }
   if (_rxSearchQuery) {
@@ -18056,13 +18338,13 @@ function renderRxGrid() {
       var haystack = [rx.title,rx.subtitle,rx.source,rx.nota]
         .concat(rx.cats || [], rx.indicaciones || [])
         .concat((rx.drugs || rx.meds || []).map(function(d){ return [d.name,d.dose,d.note].join(' '); }))
-        .join(' ').toLowerCase();
-      return haystack.indexOf(_rxSearchQuery) !== -1;
+        .join(' ');
+      return matchesSearch(haystack, _rxSearchQuery);
     });
   }
 
-  var tagColorMap = {
-    extraccion:'rx-tag-blue', endodoncia:'rx-tag-purple', cirugia:'rx-tag-red',
+    var tagColorMap = {
+    custom:'rx-tag-green', extraccion:'rx-tag-blue', endodoncia:'rx-tag-purple', cirugia:'rx-tag-red',
     ortodoncia:'rx-tag-blue', periodoncia:'rx-tag-green', operatoria:'rx-tag-blue',
     embarazo:'rx-tag-green', alergicos:'rx-tag-red', ninos:'rx-tag-purple',
     enjuague:'rx-tag-orange', anestesia:'rx-tag-orange',
@@ -18071,7 +18353,7 @@ function renderRxGrid() {
     antifungico:'rx-tag-purple', antiviral:'rx-tag-blue', prevencion:'rx-tag-green'
   };
   var tagLabel = {
-    extraccion:'Extracción', endodoncia:'Endodoncia', cirugia:'Cirugía',
+    custom:'⭐ Mi receta', extraccion:'Extracción', endodoncia:'Endodoncia', cirugia:'Cirugía',
     ortodoncia:'Ortodoncia', periodoncia:'Periodoncia', operatoria:'Operatoria',
     embarazo:'🤰 Embarazo', alergicos:'⚠️ Alérgico PNC', ninos:'👶 Niños',
     enjuague:'Enjuague', anestesia:'Anestesia',
@@ -18124,14 +18406,18 @@ function renderRxGrid() {
 
     var sourceHtml = rx.source ? '<div style="margin-top:8px;font-size:.62rem;color:var(--ink-4)">📚 ' + rxEsc(rx.source) + '</div>' : '';
     var rxIdx = item.index;
+    var delCustomBtn = item.isCustom
+      ? '<button onclick="deleteCustomRxTemplate('+(rxIdx - 10000)+')" style="background:none;border:1px solid var(--border-med);border-radius:var(--r-sm);padding:4px 8px;cursor:pointer;font-size:.72rem;color:var(--red);font-family:inherit" title="Eliminar mi receta personalizada">🗑️</button>'
+      : '';
     return '<div class="rx-card"'+cardStyle+'>'
       + '<div class="rx-card-header">'
-      + '<div class="rx-icon" style="background:'+rx.iconBg+'">'+rx.icon+'</div>'
+      + '<div class="rx-icon" style="background:'+(rx.iconBg||'#e8f1fd')+'">'+(rx.icon||'⭐')+'</div>'
       + '<div style="flex:1">'
       + '<div class="rx-title"'+titleStyle+'>'+rxEsc(rx.title)+'</div>'
-      + '<div class="rx-subtitle">'+rxEsc(rx.subtitle)+'</div>'
+      + '<div class="rx-subtitle">'+rxEsc(rx.subtitle||'')+'</div>'
       + '</div>'
       + '<div style="display:flex;gap:5px;flex-shrink:0">'
+      + delCustomBtn
       + '<button onclick="editRx('+rxIdx+')" style="background:none;border:1px solid var(--border-med);border-radius:var(--r-sm);padding:4px 9px;cursor:pointer;font-size:.72rem;color:var(--ink-3);font-family:inherit" title="Editar">✏️</button>'
       + '<button onclick="prepareRxPrint('+rxIdx+')" style="background:none;border:1px solid var(--border-med);border-radius:var(--r-sm);padding:4px 9px;cursor:pointer;font-size:.72rem;color:var(--ink-3);font-family:inherit" title="Seleccionar e imprimir">🧾 Recetar</button>'
       + '</div>'
@@ -18263,6 +18549,7 @@ function buildCompleteBackup() {
     quickNotes: appStorage.getItem('dental_quick_notes_v1') || null,
     labOrders: appStorage.getItem('dental_lab_orders_v1') || null,
     inventory: appStorage.getItem('dental_inventory_v1') || null,
+    customRxTemplates: appStorage.getItem('dental_custom_rx_templates_v1') || null,
     patientTombstones: typeof loadPatientTombstones === 'function' ? loadPatientTombstones() : {}
   };
 }
@@ -18589,6 +18876,7 @@ function importData(input) {
       if (importedWaUpdatedAt) appStorage.setItem('dental_wa_custom_tpls_updated_at_v1', String(importedWaUpdatedAt));
       if (backup.labOrders) appStorage.setItem('dental_lab_orders_v1', typeof backup.labOrders === 'string' ? backup.labOrders : JSON.stringify(backup.labOrders));
       if (backup.inventory) appStorage.setItem('dental_inventory_v1', typeof backup.inventory === 'string' ? backup.inventory : JSON.stringify(backup.inventory));
+      if (backup.customRxTemplates) appStorage.setItem('dental_custom_rx_templates_v1', typeof backup.customRxTemplates === 'string' ? backup.customRxTemplates : JSON.stringify(backup.customRxTemplates));
       if (importedNotes) appStorage.setItem('dental_quick_notes_v1', typeof importedNotes === 'string' ? importedNotes : JSON.stringify(importedNotes));
       // Las marcas de pacientes eliminados pertenecen al respaldo. Conservar
       // las del navegador anterior podía volver a borrar pacientes importados.
@@ -21675,7 +21963,7 @@ function _orthoClearControlForm() {
   setOrthoControlToday();
 }
 
-function addOrthoControl() {
+function addOrthoControl(withSignature) {
   var control = _orthoControlFormData();
   if (!control.fecha) { showToast('Selecciona la fecha del control', 'red'); return; }
   var pain = control.dolor === '' ? null : Number(control.dolor);
@@ -21688,6 +21976,7 @@ function addOrthoControl() {
     var editIndex = p.orthoData.controls.findIndex(function(c){ return String(c.id) === String(_orthoEditingControlId); });
     if (editIndex !== -1) {
       control.id = p.orthoData.controls[editIndex].id;
+      control.sigData = p.orthoData.controls[editIndex].sigData || null;
       p.orthoData.controls[editIndex] = control;
     }
   } else {
@@ -21696,6 +21985,7 @@ function addOrthoControl() {
   }
   p.orthoData.controls.sort(function(a,b){ return b.fecha.localeCompare(a.fecha); });
   _orthoSave();
+  var savedCtrlId = control.id;
   var wasEditing = _orthoEditingControlId !== null;
   cancelOrthoControlEdit();
   renderOrthoControls();
@@ -21703,6 +21993,9 @@ function addOrthoControl() {
   renderOrthoOverview();
   _orthoMarkSaved();
   showToast(wasEditing ? '✅ Control actualizado' : '✅ Control registrado', 'green');
+  if (withSignature && typeof openSignatureForModuleOrtho === 'function') {
+    openSignatureForModuleOrtho(String(savedCtrlId));
+  }
 }
 
 function delOrthoControl(id) {
@@ -21756,11 +22049,20 @@ function renderOrthoControls() {
     var coopColor = {Excelente:'#248a3d',Buena:'var(--blue)',Regular:'#a05800',Deficiente:'var(--red)'}[c.coop] || 'var(--ink-3)';
     var isOverdue = activeFollowup && String(activeFollowup.id) === String(c.id) && c.prox < todayIso;
     var idArg = escapeHTML(JSON.stringify(String(c.id)));
+    var hasCtrlSig = !!(c.sigData && c.sigData.svgPath);
+    var ctrlSigBadge = hasCtrlSig
+      ? '<div style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:4px 9px;border-radius:8px;background:#fff;border:1px solid #cbd5e1">'
+          + '<svg viewBox="0 0 520 170" style="height:24px;width:auto;max-width:110px;display:block"><path d="'+String(c.sigData.svgPath).replace(/"/g,'')+'" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          + '<span style="font-size:.66rem;color:#059669;font-weight:750">✓ Firmado ('+escapeHTML(c.sigData.signerName || 'Paciente')+')</span>'
+        + '</div>'
+      : '';
     return '<div class="ortho-ctrl-card'+(isOverdue?' overdue':'')+'">'
       + '<div class="ortho-ctrl-hd">'
       + '<span class="ortho-ctrl-date">📅 '+_orthoDateLabel(c.fecha)+(c.fase?' · '+escapeHTML(c.fase):'')+'</span>'
       + '<div class="ortho-control-actions">'
       + (c.coop ? '<span style="font-size:.7rem;font-weight:700;color:'+coopColor+'">'+escapeHTML(c.coop)+'</span>' : '')
+      + (!hasCtrlSig ? '<button type="button" class="btn btn-ghost btn-xs" style="color:var(--blue)" onclick=\'openSignatureForModuleOrtho('+idArg+')\'>✍️ Firmar</button>' : '')
+      + '<button class="ortho-icon-btn" onclick=\'printSignedOrthoControl("module",'+idArg+')\' title="Imprimir constancia del control">🖨️</button>'
       + '<button class="ortho-icon-btn" onclick=\'editOrthoControl('+idArg+')\' aria-label="Editar control">✎</button>'
       + '<button class="ortho-icon-btn danger" onclick=\'delOrthoControl('+idArg+')\' aria-label="Eliminar control">✕</button>'
       + '</div></div>'
@@ -21774,6 +22076,7 @@ function renderOrthoControls() {
       + (c.notas ? '<div class="ortho-ctrl-notes">'+escapeHTML(c.notas).replace(/\n/g,'<br>')+'</div>' : '')
       + (c.dolor !== null && c.dolor !== undefined && c.dolor !== '' ? '<div style="font-size:.7rem;color:var(--ink-3);margin-top:4px">Dolor reportado: '+escapeHTML(c.dolor)+'/10</div>' : '')
       + (c.prox  ? '<div style="font-size:.7rem;color:'+(isOverdue?'#a05800':'var(--ink-4)')+';margin-top:4px">🗓 Próxima: '+_orthoDateLabel(c.prox)+(isOverdue?' · vencida':'')+'</div>' : '')
+      + ctrlSigBadge
       + '</div>';
   }).join('');
 }
@@ -22618,7 +22921,7 @@ var GD = (function() {
     'dental_doctor_rates_v1','dental_doctor_rates_updated_at',
     'dental_doctors_v1','dental_doctors_updated_at','dental_active_doctor_v1',
     'dental_wa_custom_tpls_v1','dental_wa_custom_tpls_updated_at_v1','dental_quick_notes_v1',
-    'dental_rx_edits_v1','dental_lab_orders_v1','dental_inventory_v1'
+    'dental_rx_edits_v1','dental_custom_rx_templates_v1','dental_lab_orders_v1','dental_inventory_v1'
   ];
 
   function _accountId(user) {
@@ -25286,21 +25589,22 @@ var GCal = (function() {
     return dateTime.substring(0, 10);
   }
 
-  // Buscar paciente por nombre (fuzzy simple)
+  // Buscar paciente por nombre sin importar tildes ni mayúsculas
   function _findPatient(title) {
     if (!title || !db.patients) return null;
-    var clean = title.toLowerCase().replace(/[—\-–].*/,'').trim();
+    var clean = normSearch(String(title).replace(/[—\-–].*/,''));
+    if (!clean) return null;
     // Buscar coincidencia exacta primero
     var exact = db.patients.find(function(p) {
-      return p.name.toLowerCase() === clean;
+      return normSearch(p.name) === clean;
     });
     if (exact) return exact;
     // Buscar si el nombre del paciente está dentro del título
     // Solo buscar parcial si el término tiene al menos 5 chars para evitar falsos positivos (ej: "Ola")
     if (clean.length < 5) return null;
     return db.patients.find(function(p) {
-      var pname = p.name.toLowerCase();
-      return clean.includes(pname) || (pname.length >= 5 && pname.includes(clean));
+      var pname = normSearch(p.name);
+      return pname && (clean.includes(pname) || (pname.length >= 5 && pname.includes(clean)));
     }) || null;
   }
 
@@ -26350,6 +26654,10 @@ var _rxCustomEdits = (function() {
 })();
 
 function _getRx(idx) {
+  if (idx >= 10000 && typeof _loadCustomRxTemplates === 'function') {
+    var list = _loadCustomRxTemplates();
+    return list[idx - 10000] || null;
+  }
   // Si hay edición personalizada, usar esa; si no, la original
   return _rxCustomEdits[idx] ? Object.assign({}, RX_DB[idx], _rxCustomEdits[idx]) : RX_DB[idx];
 }
@@ -26418,8 +26726,20 @@ function addRxDrugFromLibrary() {
 function editRx(idx) {
   _rxEditIdx = idx;
   var rx = _getRx(idx);
+  if (!rx) return;
   initRxEditDrugLibrary();
+  var modalHead = document.getElementById('rx-edit-modal-heading');
+  if (modalHead) modalHead.textContent = idx >= 10000 ? '⭐ Editar receta personalizada' : '✏️ Editar receta';
   document.getElementById('rx-edit-title').value = rx.title || '';
+  var subInp = document.getElementById('rx-edit-subtitle');
+  if (subInp) subInp.value = rx.subtitle || '';
+  var catSel = document.getElementById('rx-edit-cat');
+  if (catSel) {
+    var firstCat = (rx.cats || []).find(function(c){ return c !== 'custom'; }) || 'custom';
+    catSel.value = firstCat;
+  }
+  var notaInp = document.getElementById('rx-edit-nota');
+  if (notaInp) notaInp.value = rx.nota || '';
   var drugsSource = rx.drugs || rx.meds || [];
   document.getElementById('rx-edit-drugs').value = drugsSource.map(function(d) {
     return [d.name, d.dose || d.posologia || '', d.note || d.notas || ''].join(' | ');
@@ -26433,8 +26753,12 @@ function closeRxEdit() {
 }
 
 function saveRxEdit() {
-  if (_rxEditIdx < 0) return;
+  if (_rxEditIdx === -1) return;
   var title = document.getElementById('rx-edit-title').value.trim();
+  if (!title) { showToast('Escribe un título para la receta', 'orange'); return; }
+  var subtitle = ((document.getElementById('rx-edit-subtitle') || {}).value || '').trim();
+  var catVal = ((document.getElementById('rx-edit-cat') || {}).value || 'custom');
+  var notaVal = ((document.getElementById('rx-edit-nota') || {}).value || '').trim();
   var drugsRaw = document.getElementById('rx-edit-drugs').value.trim().split('\n').filter(Boolean);
   var indsRaw  = document.getElementById('rx-edit-inds').value.trim().split('\n').filter(Boolean);
 
@@ -26443,7 +26767,33 @@ function saveRxEdit() {
     return { name: parts[0]||'', dose: parts[1]||'', note: parts[2]||'', icon: '💊' };
   });
 
-  _rxCustomEdits[_rxEditIdx] = { title: title, drugs: drugs, indicaciones: indsRaw, _savedAt: Date.now() };
+  if (_rxEditIdx === -999 || _rxEditIdx >= 10000) {
+    var customArr = typeof _loadCustomRxTemplates === 'function' ? _loadCustomRxTemplates() : [];
+    var cats = ['custom'];
+    if (catVal && catVal !== 'custom') cats.push(catVal);
+    var tplObj = {
+      id: (_rxEditIdx >= 10000 && customArr[_rxEditIdx - 10000]) ? customArr[_rxEditIdx - 10000].id : ('rxtpl_' + Date.now()),
+      icon: '⭐',
+      iconBg: '#fef3c7',
+      title: title,
+      subtitle: subtitle || 'Plantilla personalizada del consultorio',
+      cats: cats,
+      drugs: drugs,
+      indicaciones: indsRaw,
+      nota: notaVal,
+      source: 'Plantilla personalizada',
+      _savedAt: Date.now()
+    };
+    if (_rxEditIdx === -999) customArr.unshift(tplObj);
+    else customArr[_rxEditIdx - 10000] = tplObj;
+    if (typeof _saveCustomRxTemplates === 'function') _saveCustomRxTemplates(customArr);
+    closeRxEdit();
+    renderRxGrid();
+    showToast('⭐ Receta personalizada guardada en tu biblioteca', 'green');
+    return;
+  }
+
+  _rxCustomEdits[_rxEditIdx] = { title: title, subtitle: subtitle || undefined, drugs: drugs, indicaciones: indsRaw, nota: notaVal, _savedAt: Date.now() };
   appStorage.setItem('dental_rx_edits_v1', JSON.stringify(_rxCustomEdits));
   persistAuxStateToDrive();
   closeRxEdit();
@@ -27508,9 +27858,10 @@ var _rxPatientId = null;
 
 function rxPatientSearch(q) {
   var dd = document.getElementById('rx-patient-dropdown');
-  if (!q.trim()) { dd.style.display = 'none'; return; }
+  var nq = normSearch(q);
+  if (!nq) { dd.style.display = 'none'; return; }
   var matches = (db.patients || []).filter(function(p) {
-    return p.name.toLowerCase().includes(q.toLowerCase());
+    return matchesSearch([p.name, p.phone || '', p.hcNumber || ''].join(' '), nq);
   }).slice(0, 8);
   if (!matches.length) { dd.style.display = 'none'; return; }
   dd.innerHTML = matches.map(function(p) {
@@ -27765,7 +28116,7 @@ function emitFreePrescription(shouldPrint) {
   var uid = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID().slice(0, 8).toUpperCase() : String(now).slice(-6);
   var patient = _rxPatientId
     ? (db.patients || []).find(function(x){ return String(x.id) === String(_rxPatientId); })
-    : (db.patients || []).find(function(x){ return String(x.name || '').trim().toLowerCase() === d.patientName.toLowerCase(); });
+    : (db.patients || []).find(function(x){ return normSearch(x.name) === normSearch(d.patientName); });
 
   var rec = Object.assign({}, d, {
     id: 'rxfree-' + now + '-' + uid,
@@ -27880,7 +28231,7 @@ function sendFreePrescriptionWhatsApp() {
     showToast('⚠️ Completa el nombre del paciente y la prescripción (Rp.) primero', 'orange');
     return;
   }
-  var patient = _rxPatientId ? (db.patients || []).find(function(x){ return String(x.id) === String(_rxPatientId); }) : (db.patients || []).find(function(x){ return String(x.name || '').trim().toLowerCase() === d.patientName.toLowerCase(); });
+  var patient = _rxPatientId ? (db.patients || []).find(function(x){ return String(x.id) === String(_rxPatientId); }) : (db.patients || []).find(function(x){ return normSearch(x.name) === normSearch(d.patientName); });
   if (patient) {
     if (!Array.isArray(patient.customPrescriptions)) patient.customPrescriptions = [];
     var recentSame = patient.customPrescriptions.some(function(r){ return r.rpText === d.rpText && (Date.now() - (r.createdAt || 0)) < 120000; });
@@ -28484,11 +28835,15 @@ function renderPatientBudgetInDetail(patientId) {
   el.innerHTML = pending + budgets.slice().reverse().map(function(b, ri) {
     var realIdx = budgets.length - 1 - ri;
     var itemsHTML = b.items ? b.items.map(function(it){
+      var disc = Number(it.discountPct) || 0;
+      var origUnit = Number(it.originalPrice !== undefined ? it.originalPrice : it.price) || 0;
+      var origSub = origUnit * (it.qty || 1);
       var sub = fmt$(it.price * it.qty);
       var mensual = it.mensualidad ? ' <span style="color:var(--blue);font-size:.68rem">+$'+it.mensualidad+'/mes</span>' : '';
       var qty = it.qty > 1 ? ' ×'+it.qty : '';
+      var discTag = disc > 0 ? ' <span style="font-size:.66rem;font-weight:750;color:#15803d;background:#dcfce7;padding:1px 6px;border-radius:99px">-' + disc + '%</span> <small style="color:var(--ink-4);text-decoration:line-through">' + fmt$(origSub) + '</small>' : '';
       return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--border)">'
-        + '<span>' + budgetItemHTML(it) + qty + mensual + '</span>'
+        + '<span>' + budgetItemHTML(it) + qty + mensual + discTag + '</span>'
         + '<span style="font-weight:600;color:var(--ink)">' + sub + '</span>'
         + '</div>';
     }).join('') : '';
@@ -28572,6 +28927,8 @@ function saveBudgetToPatient() {
     date:  lb.today,
     folio: lb.folio,
     total: lb.total,
+    subtotalRegular: lb.subtotalRegular || lb.total,
+    totalDiscountAmt: lb.totalDiscountAmt || 0,
     notes: lb.notes,
     visits: (lb.visits || []).map(function(visit, index) {
       return {
@@ -28582,12 +28939,16 @@ function saveBudgetToPatient() {
     }),
     items: lb.entries.map(function(e) {
       var id = e[0]; var tx = e[1];
+      var calc = _budgetLineAmounts(tx);
       return {
-        name:        tx.name,
-        tooth:tx.tooth || '', surfaces:tx.surfaces || [],
-        price:       tx.price,
-        qty:         tx.qty,
-        mensualidad: tx.mensualidad || null
+        name:          tx.name,
+        tooth:         tx.tooth || '',
+        surfaces:      tx.surfaces || [],
+        originalPrice: calc.unitOrig,
+        discountPct:   calc.disc,
+        price:         calc.unitFinal,
+        qty:           calc.qty,
+        mensualidad:   tx.mensualidad || null
       };
     })
   };
@@ -28625,14 +28986,31 @@ function reprintBudget(patientId, idx) {
 
   var logoHtml = _logoHTML(44);
 
+  var hasAnyDisc = (b.items||[]).some(function(it){ return (Number(it.discountPct) || 0) > 0; });
+  var calcOrigSum = 0, calcDiscSum = 0;
   var rows = (b.items||[]).map(function(it) {
-    var sub = it.price * it.qty;
+    var qty = Number(it.qty) || 1;
+    var disc = Number(it.discountPct) || 0;
+    var origUnit = Number(it.originalPrice !== undefined ? it.originalPrice : it.price) || 0;
+    var origSub = origUnit * qty;
+    var sub = (Number(it.price) || 0) * qty;
+    calcOrigSum += origSub;
+    calcDiscSum += Math.max(0, origSub - sub);
     var note = it.mensualidad ? '<br><small style="color:#666">+$'+it.mensualidad+'/mes mensualidad</small>' : '';
+    if (hasAnyDisc) {
+      return '<tr>'
+        + '<td style="padding:8px 6px;border-bottom:1px solid #eee">' + budgetItemHTML(it) + (qty>1?' ×'+qty:'') + note + '</td>'
+        + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:center;color:#666">' + qty + '</td>'
+        + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;color:#666">' + fmt$(origSub) + '</td>'
+        + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:center;color:' + (disc > 0 ? '#15803d;font-weight:700' : '#999') + '">' + (disc > 0 ? (disc + '%') : '—') + '</td>'
+        + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;font-weight:700">' + fmt$(sub) + '</td>'
+        + '</tr>';
+    }
     return '<tr>'
-      + '<td style="padding:8px 6px;border-bottom:1px solid #eee">' + budgetItemHTML(it) + (it.qty>1?' ×'+it.qty:'') + note + '</td>'
-      + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:center;color:#666">' + it.qty + '</td>'
-      + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;color:#666">$' + it.price.toLocaleString('es-MX') + '</td>'
-      + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;font-weight:700">$' + sub.toLocaleString('es-MX') + ' MXN</td>'
+      + '<td style="padding:8px 6px;border-bottom:1px solid #eee">' + budgetItemHTML(it) + (qty>1?' ×'+qty:'') + note + '</td>'
+      + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:center;color:#666">' + qty + '</td>'
+      + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;color:#666">' + fmt$(origUnit) + '</td>'
+      + '<td style="padding:8px 6px;border-bottom:1px solid #eee;text-align:right;font-weight:700">' + fmt$(sub) + '</td>'
       + '</tr>';
   }).join('');
 
@@ -28662,10 +29040,13 @@ function reprintBudget(patientId, idx) {
     + '<div>Folio: #' + b.folio + '</div>'
     + '<div>Paciente: ' + p.name + '</div>'
     + '</div></div>'
-    + '<table><thead><tr><th>Tratamiento</th><th style="text-align:center">Cant.</th><th style="text-align:right">Precio unit.</th><th style="text-align:right">Subtotal</th></tr></thead><tbody>'
+    + '<table><thead><tr><th>Prestación / Tratamiento</th><th style="text-align:center">Cant.</th>'
+    + (hasAnyDisc ? '<th style="text-align:right">Subtotal</th><th style="text-align:center">Descuento</th><th style="text-align:right">Total</th>' : '<th style="text-align:right">Precio unit.</th><th style="text-align:right">Subtotal</th>')
+    + '</tr></thead><tbody>'
     + rows + '</tbody></table>'
-    + '<div class="total-box"><span style="font-size:13px;font-weight:600">TOTAL DEL PRESUPUESTO</span>'
-    + '<span style="font-size:22px;font-weight:900">$' + (b.total||0).toLocaleString('es-MX') + ' MXN</span></div>'
+    + (hasAnyDisc ? '<div style="margin-top:10px;padding:9px 14px;border-radius:8px;background:#f0fdf4;border:1px solid #bbf7d0;display:flex;justify-content:space-between;font-size:12px;color:#166534"><span>Subtotal regular: <strong>' + fmt$(calcOrigSum) + '</strong></span><span>🎉 Descuento aplicado: <strong>-' + fmt$(calcDiscSum) + '</strong></span></div>' : '')
+    + '<div class="total-box"><span style="font-size:13px;font-weight:600">' + (hasAnyDisc ? 'TOTAL FINAL CON DESCUENTO' : 'TOTAL DEL PRESUPUESTO') + '</span>'
+    + '<span style="font-size:22px;font-weight:900">' + fmt$(b.total||0) + '</span></div>'
     + visitsBlock
     + (b.notes ? '<div style="margin-top:12px;padding:10px;background:#fff8e1;border-radius:6px;font-size:12px;color:#555">📌 '+b.notes+'</div>' : '')
     + '<div style="margin-top:30px;font-size:10px;color:#999;text-align:center">Presupuesto estimado · Vigencia 30 días</div>'
@@ -28874,9 +29255,9 @@ function openHelp()  {
 }
 function closeHelp() { document.getElementById('help-overlay').style.display = 'none'; }
 function filterHelp(query){
-  query=(query||'').toLowerCase().trim();
+  var nq = normSearch(query||'');
   var sections=document.querySelectorAll('#help-content > [id^="h-"]'), visible=0;
-  sections.forEach(function(s){var show=!query||s.textContent.toLowerCase().indexOf(query)>=0;s.style.display=show?'':'none';if(show)visible++;});
+  sections.forEach(function(s){var show=!nq||matchesSearch(s.textContent, nq);s.style.display=show?'':'none';if(show)visible++;});
   var empty=document.getElementById('help-no-results');if(empty)empty.style.display=visible?'none':'block';
 }
 function scrollHelp(el) {
@@ -29646,7 +30027,7 @@ var SPECIALTY_MODULES = [
 // Campos adicionales que alimentan herramientas visuales propias de cada especialidad.
 SPECIALTY_MODULES.forEach(function(m){
   var extras={
-    endodoncia:[{id:'symptoms',label:'Síntomas y pruebas',type:'multi'},{id:'workingLength',label:'Conductometría / longitud de trabajo',type:'text'}],
+    endodoncia:[{id:'symptoms',label:'Síntomas y pruebas',type:'multi'},{id:'workingLength',label:'Conductometría / longitud de trabajo',type:'text'},{id:'canalTable',label:'Tabla de conductos',type:'text'}],
     cirugia:[{id:'safety',label:'Lista de seguridad preoperatoria',type:'multi'},{id:'postop',label:'Control posoperatorio',type:'multi'}],
     implantologia:[{id:'bone',label:'Condición del sitio receptor',type:'select'},{id:'graft',label:'Regeneración / injerto',type:'select'}],
     protesis:[{id:'stage',label:'Etapa clínica',type:'select'},{id:'records',label:'Registros y pruebas',type:'multi'}],
@@ -29846,12 +30227,19 @@ function specPainChanged(input){var out=document.getElementById('spec-pain-value
 function specUpdateRiskGauge(){var input=document.getElementById('spec-field-riskFactors'),g=document.getElementById('spec-risk-gauge'),v=document.getElementById('spec-risk-value');if(!input||!g||!v)return;var n=String(input.value||'').split('|').filter(Boolean).length;g.style.setProperty('--risk-angle',Math.min(360,n*48)+'deg');v.innerHTML=n+'<small>factores</small>';}
 
 function _specEndoCanvas(m,e){
-  var pulpal=_specValue(e,'pulpalDx'),apical=_specValue(e,'apicalDx'),sym=_specValue(e,'symptoms'),iso=_specValue(e,'isolation');
-  return '<div class="spec-unique spec-endo-dx"><div class="spec-unique-head"><div class="spec-unique-title"><span>🔬</span>Mapa diagnóstico endodóncico</div><div class="spec-unique-hint">Diagnóstico AAE y configuración del sistema de conductos</div></div><div class="spec-u-grid">'
+  var pulpal=_specValue(e,'pulpalDx'),apical=_specValue(e,'apicalDx'),sym=_specValue(e,'symptoms'),iso=_specValue(e,'isolation'),canalJson=_specValue(e,'canalTable');
+  var canalRowsHtml = typeof buildEndoCanalTableHTML === 'function' ? buildEndoCanalTableHTML(canalJson, _specValue(e,'canals'), _specValue(e,'workingLength')) : '';
+  return '<div class="spec-unique spec-endo-dx"><div class="spec-unique-head"><div class="spec-unique-title"><span>🔬</span>Mapa diagnóstico endodóncico</div><div class="spec-unique-hint">Diagnóstico AAE y conductometría detallada por conducto</div></div><div class="spec-u-grid">'
     +'<div class="spec-u-section"><div class="spec-u-label">Diagnóstico pulpar</div>'+_specChoices('pulpalDx',['Pulpa normal','Pulpitis reversible','Pulpitis irreversible sintomática','Pulpitis irreversible asintomática','Necrosis pulpar','Previamente tratado'],pulpal,2)+'</div>'
     +'<div class="spec-u-section"><div class="spec-u-label">Diagnóstico apical</div>'+_specChoices('apicalDx',['Tejidos apicales normales','Periodontitis apical sintomática','Periodontitis apical asintomática','Absceso apical agudo','Absceso apical crónico','Osteítis condensante'],apical,2)+'</div>'
     +'<div class="spec-u-section full"><div class="spec-u-label">Pruebas y síntomas</div>'+_specMulti('symptoms',['Dolor espontáneo','Frío positivo','Calor positivo','Percusión positiva','Palpación positiva','Movilidad','Fístula','Sin síntomas'],sym)+'</div>'
-    +'<div class="spec-u-section full"><div class="spec-endo-canal"><div class="spec-endo-tooth">🦷</div><div><div class="spec-u-label">Sistema de conductos</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'+_specInput('canals',_specValue(e,'canals'),'MV, DV, P / número de conductos')+_specInput('workingLength',_specValue(e,'workingLength'),'Longitudes, lima apical, localizador')+'</div><div style="margin-top:7px">'+_specChoices('isolation',['Absoluto','Relativo','No realizado'],iso,3,'center')+'</div></div></div></div></div></div>';
+    +'<div class="spec-u-section full">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px"><div class="spec-u-label" style="margin:0">🦷 Conductometría separada por conductos</div></div>'
+      + _specHidden('canalTable', canalJson)
+      + canalRowsHtml
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">'+_specInput('canals',_specValue(e,'canals'),'Irrigación / Técnica / Localizador apical')+_specInput('workingLength',_specValue(e,'workingLength'),'Resumen automático de longitudes (o nota libre)')+'</div>'
+      +'<div style="margin-top:7px"><div class="spec-u-label">Aislamiento</div>'+_specChoices('isolation',['Absoluto','Relativo','No realizado'],iso,3,'center')+'</div>'
+    +'</div></div></div>';
 }
 function _specSurgeryCanvas(m,e){
   return '<div class="spec-unique"><div class="spec-unique-head"><div class="spec-unique-title"><span>⚕️</span>Planeación y seguridad quirúrgica</div><div class="spec-unique-hint">Valoración preoperatoria, procedimiento y salida segura</div></div><div class="spec-u-grid">'
@@ -29938,7 +30326,10 @@ function renderSpecialtyRecords(m,records) {
   if(!records.length)return '<div class="spec-empty"><div class="spec-empty-icon">'+m.icon+'</div><strong>Sin evoluciones registradas</strong><br>Agrega la primera nota clínica de esta especialidad.</div>';
   return records.slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))||(b.stamp||0)-(a.stamp||0);}).map(function(r){
     var body=r.diagnosis||r.procedure||r.plan||'Registro clínico';
-    return '<article class="spec-entry"><div class="spec-entry-top"><div><div class="spec-entry-title">'+escapeHTML(r.site||'Consulta de '+m.label)+'</div><div class="spec-entry-meta">'+_specDateLabel(r.date)+(r.nextDate?' · Próxima: '+_specDateLabel(r.nextDate):'')+'</div></div><span class="spec-entry-status">'+escapeHTML(r.status||'Valoración')+'</span></div><div class="spec-entry-body">'+escapeHTML(body).replace(/\n/g,'<br>')+'</div><div class="spec-entry-actions"><button class="btn btn-ghost btn-xs" onclick="editSpecialtyRecord('+r.id+')">✏️ Editar</button><button class="btn btn-ghost btn-xs" onclick="deleteSpecialtyRecord('+r.id+')">🗑️ Eliminar</button></div></article>';
+    var endoTbl = (m.id === 'endodoncia' && r.fields && r.fields.canalTable && typeof renderSavedEndoCanalMiniTable === 'function')
+      ? renderSavedEndoCanalMiniTable(r.fields.canalTable)
+      : '';
+    return '<article class="spec-entry"><div class="spec-entry-top"><div><div class="spec-entry-title">'+escapeHTML(r.site||'Consulta de '+m.label)+'</div><div class="spec-entry-meta">'+_specDateLabel(r.date)+(r.nextDate?' · Próxima: '+_specDateLabel(r.nextDate):'')+'</div></div><span class="spec-entry-status">'+escapeHTML(r.status||'Valoración')+'</span></div>'+endoTbl+'<div class="spec-entry-body">'+escapeHTML(body).replace(/\n/g,'<br>')+'</div><div class="spec-entry-actions"><button class="btn btn-ghost btn-xs" onclick="editSpecialtyRecord('+r.id+')">✏️ Editar</button><button class="btn btn-ghost btn-xs" onclick="deleteSpecialtyRecord('+r.id+')">🗑️ Eliminar</button></div></article>';
   }).join('');
 }
 
@@ -29992,7 +30383,7 @@ function printStoredOrthoSummary(p) {
 
 function printSpecialtyModule() {
   var m=_specConfig(_specCurrent),p=_specPatient();if(!m||!p){showToast('Selecciona una especialidad clínica','red');return;}var records=_specRecords(m.id).slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});
-  var rows=records.map(function(r){var extra=m.fields.map(function(f){var v=(r.fields||{})[f.id];return v?'<div><b>'+escapeHTML(f.label)+':</b> '+escapeHTML(v)+'</div>':'';}).join('');return '<article><div class="row"><h3>'+escapeHTML(r.site||'Consulta')+'</h3><span>'+_specDateLabel(r.date)+' · '+escapeHTML(r.status||'')+'</span></div>'+extra+(r.diagnosis?'<h4>Diagnóstico / hallazgos</h4><p>'+escapeHTML(r.diagnosis).replace(/\n/g,'<br>')+'</p>':'')+(r.procedure?'<h4>Procedimiento</h4><p>'+escapeHTML(r.procedure).replace(/\n/g,'<br>')+'</p>':'')+(r.plan?'<h4>Plan y seguimiento</h4><p>'+escapeHTML(r.plan).replace(/\n/g,'<br>')+'</p>':'')+(r.nextDate?'<div class="next"><b>Próxima revisión:</b> '+_specDateLabel(r.nextDate)+'</div>':'')+'</article>';}).join('');
+  var rows=records.map(function(r){var extra=m.fields.filter(function(f){return f.id!=='canalTable';}).map(function(f){var v=(r.fields||{})[f.id];return v?'<div><b>'+escapeHTML(f.label)+':</b> '+escapeHTML(v)+'</div>':'';}).join('');var endoPrintTbl=(m.id==='endodoncia'&&r.fields&&r.fields.canalTable&&typeof renderSavedEndoCanalMiniTable==='function')?renderSavedEndoCanalMiniTable(r.fields.canalTable,true):'';return '<article><div class="row"><h3>'+escapeHTML(r.site||'Consulta')+'</h3><span>'+_specDateLabel(r.date)+' · '+escapeHTML(r.status||'')+'</span></div>'+extra+endoPrintTbl+(r.diagnosis?'<h4>Diagnóstico / hallazgos</h4><p>'+escapeHTML(r.diagnosis).replace(/\n/g,'<br>')+'</p>':'')+(r.procedure?'<h4>Procedimiento</h4><p>'+escapeHTML(r.procedure).replace(/\n/g,'<br>')+'</p>':'')+(r.plan?'<h4>Plan y seguimiento</h4><p>'+escapeHTML(r.plan).replace(/\n/g,'<br>')+'</p>':'')+(r.nextDate?'<div class="next"><b>Próxima revisión:</b> '+_specDateLabel(r.nextDate)+'</div>':'')+'</article>';}).join('');
   var html='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>'+escapeHTML(m.label)+' · '+escapeHTML(p.name)+'</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#171717;padding:26px 32px;font-size:11px;max-width:850px;margin:auto}.head{display:flex;justify-content:space-between;border-bottom:2px solid #171717;padding-bottom:10px;margin-bottom:14px}.clinic{font-size:15px;font-weight:800}.muted{color:#666}.empty{padding:35px;text-align:center;color:#777;border:1px dashed #ccc;border-radius:10px}article{padding:12px 0;border-bottom:1px solid #ddd;page-break-inside:avoid}.row{display:flex;justify-content:space-between;gap:10px}.row h3{margin:0;font-size:12px}.row span{color:#666;font-size:9px}h4{font-size:8px;text-transform:uppercase;color:#777;letter-spacing:.05em;margin:8px 0 2px}p{margin:0;line-height:1.5}.next{margin-top:7px;padding:6px 8px;background:#f5f5f7;border-radius:6px}@media print{@page{size:letter;margin:12mm}body{padding:0}}</style></head><body><div class="head"><div><div class="clinic">'+escapeHTML((typeof cfg!=='undefined'&&cfg.name)||'Consultorio Dental')+'</div><div class="muted">'+escapeHTML((typeof cfg!=='undefined'&&cfg.sub)||'')+'</div></div><div style="text-align:right"><b>'+escapeHTML(m.label.toUpperCase())+'</b><br>'+escapeHTML(p.name)+'<br><span class="muted">'+new Date().toLocaleDateString('es-MX')+'</span></div></div>'+(rows||'<div class="empty">Sin evoluciones registradas.</div>')+'</body></html>';
   var w=window.open('','_blank');if(!w)return;w.document.write(html);w.document.close();_printWindow(w);
 }
@@ -30806,7 +31197,8 @@ window.addEventListener('resize', function() {
             <div class="ortho-field"><label>Incidencia</label><select id="ort-ctrl-incidencia"><option value="">Sin incidencias</option><option>Bracket desprendido</option><option>Arco desplazado / roto</option><option>Lesión de mucosa</option><option>Falta de cooperación</option><option>Higiene deficiente</option><option>Otra</option></select></div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
-            <button class="btn btn-primary btn-sm" id="ortho-control-save-btn" onclick="addOrthoControl()">✓ Agregar control</button>
+            <button class="btn btn-primary btn-sm" id="ortho-control-save-btn" onclick="addOrthoControl(false)">✓ Agregar control</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="color:var(--blue);border-color:color-mix(in srgb,var(--blue) 38%,var(--border-med))" onclick="addOrthoControl(true)">✍️ Agregar y firmar</button>
             <button class="btn btn-ghost btn-sm" id="ortho-control-cancel-btn" onclick="cancelOrthoControlEdit()" style="display:none">Cancelar edición</button>
             <button class="btn btn-ghost btn-sm" onclick="setOrthoControlToday(true)">Hoy</button>
           </div>
@@ -31051,13 +31443,36 @@ window.addEventListener('resize', function() {
 <!-- ══ MODAL EDITAR RECETA ══ -->
 <div id="rx-edit-overlay" style="display:none;position:fixed;inset:0;z-index:9200;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);align-items:center;justify-content:center">
   <div style="background:var(--card);border-radius:var(--r-xl);padding:28px;max-width:500px;width:94%;max-height:85vh;overflow-y:auto;box-shadow:var(--sh-xl)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
-      <div style="font-size:1rem;font-weight:700;color:var(--ink)">✏️ Editar receta</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:1rem;font-weight:700;color:var(--ink)" id="rx-edit-modal-heading">✏️ Editar receta</div>
       <button onclick="closeRxEdit()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--ink-3)">✕</button>
     </div>
-    <div style="margin-bottom:12px">
-      <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Título</label>
-      <input type="text" id="rx-edit-title" style="width:100%;padding:8px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.88rem;background:var(--bg);color:var(--ink)">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Título *</label>
+        <input type="text" id="rx-edit-title" placeholder="Ej. Post-extracción quirúrgica" style="width:100%;padding:8px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.85rem;background:var(--bg);color:var(--ink)">
+      </div>
+      <div>
+        <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Categoría</label>
+        <select id="rx-edit-cat" style="width:100%;padding:8px 10px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.82rem;background:var(--bg);color:var(--ink)">
+          <option value="custom">⭐ Solo en Mis recetas</option>
+          <option value="dolor">💊 Dolor / Analgesia</option>
+          <option value="infeccion">🦠 Infección / Antibióticos</option>
+          <option value="extraccion">🦷 Extracción</option>
+          <option value="cirugia">⚕️ Cirugía</option>
+          <option value="endodoncia">🔬 Endodoncia</option>
+          <option value="ortodoncia">😬 Ortodoncia</option>
+          <option value="periodoncia">🌿 Periodoncia</option>
+          <option value="operatoria">✨ Operatoria</option>
+          <option value="implante">🔩 Implante</option>
+          <option value="ninos">👶 Pediatría</option>
+          <option value="enjuague">💧 Enjuagues</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:10px">
+      <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Subtítulo / uso clínico (opcional)</label>
+      <input type="text" id="rx-edit-subtitle" placeholder="Ej. Mi protocolo habitual de cirugía y cuidados en casa" style="width:100%;padding:7px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.8rem;background:var(--bg);color:var(--ink)">
     </div>
     <div style="margin-bottom:12px">
       <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:6px">Medicamentos</label>
@@ -31070,13 +31485,17 @@ window.addEventListener('resize', function() {
       <div class="rx-library-help">Puedes agregar una opción del vademécum y ajustarla, o capturarla manualmente abajo. Formato: Nombre | Dosis | Nota.</div>
       <textarea id="rx-edit-drugs" rows="8" style="width:100%;padding:8px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.8rem;resize:vertical;background:var(--bg);color:var(--ink)" placeholder="Ibuprofeno 400mg | 1 cada 8h x 3 días | Con alimentos"></textarea>
     </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Indicaciones para el paciente (una por línea)</label>
+      <textarea id="rx-edit-inds" rows="5" style="width:100%;padding:8px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.8rem;resize:vertical;background:var(--bg);color:var(--ink)" placeholder="Morder gasa por 40 minutos&#10;Dieta blanda y fría por 24 horas&#10;No escupir, fumar ni usar popote"></textarea>
+    </div>
     <div style="margin-bottom:16px">
-      <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Indicaciones (una por línea)</label>
-      <textarea id="rx-edit-inds" rows="4" style="width:100%;padding:8px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.8rem;resize:vertical;background:var(--bg);color:var(--ink)" placeholder="Tomar con alimentos&#10;No conducir"></textarea>
+      <label style="font-size:.72rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:4px">Nota clínica / advertencia (opcional)</label>
+      <input type="text" id="rx-edit-nota" placeholder="Ej. Acudir de inmediato en caso de fiebre o sangrado abundante" style="width:100%;padding:7px 11px;border:1px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.79rem;background:var(--bg);color:var(--ink)">
     </div>
     <div style="display:flex;gap:8px">
-      <button class="btn btn-primary" onclick="saveRxEdit()" style="flex:1;justify-content:center;border-radius:var(--r-sm)">💾 Guardar cambios</button>
-      <button class="btn btn-ghost" onclick="closeRxEdit();prepareRxPrint(_rxEditIdx)" style="border-radius:var(--r-sm)">🧾 Preparar</button>
+      <button class="btn btn-primary" onclick="saveRxEdit()" style="flex:1;justify-content:center;border-radius:var(--r-sm)">💾 Guardar receta</button>
+      <button class="btn btn-ghost" id="rx-edit-prep-btn" onclick="if(_rxEditIdx>=0){closeRxEdit();prepareRxPrint(_rxEditIdx);}" style="border-radius:var(--r-sm)">🧾 Preparar</button>
     </div>
   </div>
 </div>
@@ -31933,7 +32352,7 @@ function printRadiologyOrder(order) {
     window.renderCmdPalette = function(q) {
       var listEl = document.getElementById('cmd-palette-list');
       if (!listEl) return;
-      var term = String(q || '').trim().toLowerCase();
+      var term = typeof normSearch === 'function' ? normSearch(q || '') : String(q || '').trim().toLowerCase();
       cmdCurrentItems = [];
       cmdActiveIdx = 0;
       var html = '';
@@ -31942,8 +32361,8 @@ function printRadiologyOrder(order) {
         var matchedPatients = db.patients.filter(function(p) {
           if (!p || !p.name) return false;
           if (!term) return false;
-          var hay = (p.name + ' ' + (p.phone || '') + ' ' + (p.city || '') + ' ' + (p.id || '')).toLowerCase();
-          return hay.indexOf(term) !== -1;
+          var hay = p.name + ' ' + (p.phone || '') + ' ' + (p.city || p.residence || '') + ' ' + (p.hcNumber || '') + ' ' + (p.id || '');
+          return typeof matchesSearch === 'function' ? matchesSearch(hay, term) : hay.toLowerCase().indexOf(term) !== -1;
         }).slice(0, 7);
 
         if (matchedPatients.length) {
@@ -31951,7 +32370,7 @@ function printRadiologyOrder(order) {
           matchedPatients.forEach(function(p) {
             var idx = cmdCurrentItems.length;
             cmdCurrentItems.push({ patientId: p.id });
-            var sub = [p.phone, p.city].filter(Boolean).join(' · ') || 'Abrir historia clínica';
+            var sub = [p.hcNumber, p.phone, p.city || p.residence].filter(Boolean).join(' · ') || 'Abrir historia clínica';
             html += '<button type="button" class="cmd-palette-item' + (idx === 0 ? ' active' : '') + '" data-cmd-idx="' + idx + '" onclick="execCmdItem(' + idx + ')">'
               + '<span class="cmd-item-ico">👤</span>'
               + '<span class="cmd-item-body"><strong>' + escCmd(p.name) + '</strong><span>' + escCmd(sub) + '</span></span>'
@@ -31962,7 +32381,8 @@ function printRadiologyOrder(order) {
 
       var matchedActions = cmdActions.filter(function(a) {
         if (!term) return true;
-        return (a.title + ' ' + a.sub).toLowerCase().indexOf(term) !== -1;
+        var aHay = a.title + ' ' + a.sub;
+        return typeof matchesSearch === 'function' ? matchesSearch(aHay, term) : aHay.toLowerCase().indexOf(term) !== -1;
       }).slice(0, term ? 8 : 10);
 
       if (matchedActions.length) {
@@ -33157,14 +33577,14 @@ function renderLabPage() {
       + (overdue ? '<span style="padding:5px 10px;border-radius:99px;font-size:.73rem;font-weight:800;background:#fee2e2;color:#b91c1c">⚠️ Atrasados: ' + overdue + '</span>' : '');
   }
 
-  var q = ((document.getElementById('lab-search') || {}).value || '').trim().toLowerCase();
+  var q = normSearch((document.getElementById('lab-search') || {}).value || '');
   var filtered = all.filter(function(o) {
     if ((_labActiveFilter === 'pending' || _labActiveFilter === 'active') && o.status === 'delivered') return false;
     if (_labActiveFilter === 'ready' && o.status !== 'ready') return false;
     if (_labActiveFilter === 'delivered' && o.status !== 'delivered') return false;
     if (q) {
-      var hay = [o.patientName, o.work, o.vendor, o.teeth, o.shade, o.notes].join(' ').toLowerCase();
-      if (hay.indexOf(q) === -1) return false;
+      var hay = [o.patientName, o.work, o.vendor, o.teeth, o.shade, o.notes].join(' ');
+      if (!matchesSearch(hay, q)) return false;
     }
     return true;
   });
@@ -33389,14 +33809,14 @@ function renderInventoryPage() {
       + (expCount ? '<span style="padding:5px 10px;border-radius:99px;font-size:.73rem;font-weight:750;background:#fef3c7;color:#b45309">⏳ Por caducar (≤30d): ' + expCount + '</span>' : '');
   }
 
-  var q = ((document.getElementById('inv-search') || {}).value || '').trim().toLowerCase();
+  var q = normSearch((document.getElementById('inv-search') || {}).value || '');
   var filtered = all.filter(function(x) {
     var isLow = Number(x.qty || 0) <= Number(x.minQty || 0);
     var dExp = _invDaysToExpire(x.expDate);
     var isExp = dExp !== null && dExp <= 30;
     if (_invActiveFilter === 'low' && !isLow) return false;
     if (_invActiveFilter === 'exp' && !isExp) return false;
-    if (q && (String(x.name || '') + ' ' + String(x.cat || '')).toLowerCase().indexOf(q) === -1) return false;
+    if (q && !matchesSearch(String(x.name || '') + ' ' + String(x.cat || ''), q)) return false;
     return true;
   });
 
@@ -33749,7 +34169,7 @@ function openSignatureForFreeRx() {
   _sigCiId = '';
   var patId = _rxPatientId ? String(_rxPatientId) : '';
   if (!patId) {
-    var matched = (db.patients || []).find(function(x){ return String(x.name || '').trim().toLowerCase() === d.patientName.toLowerCase(); });
+    var matched = (db.patients || []).find(function(x){ return normSearch(x.name) === normSearch(d.patientName); });
     if (matched) patId = String(matched.id);
   }
   _populatePatientSelectEl('sig-patient-sel', patId, '— Seleccionar paciente —');
@@ -34060,6 +34480,45 @@ function _collectPatientVaultEntries(p) {
     });
   });
 
+  // 7. Controles de Ortodoncia / Seguimiento firmados
+  (p.orthoControls || []).forEach(function(oc) {
+    if (!oc || !oc.sigData || !oc.sigData.svgPath) return;
+    entries.push({
+      type: 'ortho-simple',
+      id: String(oc.id),
+      ts: oc.sigData.signedAt || oc.createdAt || 0,
+      icon: '😬',
+      badge: 'Control / Seguimiento Firmado',
+      badgeColor: '#db2777',
+      folio: 'CTRL-' + String(oc.id).slice(-5),
+      date: oc.date || oc.sigData.signedDate || '',
+      title: 'Nota de control / seguimiento clínico',
+      summary: oc.notes || '',
+      svgPath: oc.sigData.svgPath,
+      signerName: oc.sigData.signerName || p.name || '',
+      canSignLater: false
+    });
+  });
+  (((p.orthoData || {}).controls) || []).forEach(function(mc) {
+    if (!mc || !mc.sigData || !mc.sigData.svgPath) return;
+    var parts = [mc.fase, mc.arcSup ? 'Sup: ' + mc.arcSup : '', mc.arcInf ? 'Inf: ' + mc.arcInf : '', mc.notas].filter(Boolean);
+    entries.push({
+      type: 'ortho-mod',
+      id: String(mc.id),
+      ts: mc.sigData.signedAt || Number(mc.id) || 0,
+      icon: '🦷',
+      badge: 'Control Ortodoncia Firmado',
+      badgeColor: '#be185d',
+      folio: 'ORT-' + String(mc.id).slice(-5),
+      date: mc.fecha || mc.sigData.signedDate || '',
+      title: 'Activación / Control de Ortodoncia',
+      summary: parts.join(' · '),
+      svgPath: mc.sigData.svgPath,
+      signerName: mc.sigData.signerName || p.name || '',
+      canSignLater: false
+    });
+  });
+
   return entries.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
 }
 
@@ -34184,6 +34643,26 @@ function _applySignatureToExistingDoc(pat, target, sigPayload) {
       showToast('✅ Firma de enterado guardada en las indicaciones del expediente', 'green');
       indPrint(di.indId, pat.id, di);
     }
+  } else if (target.docType === 'ortho-simple' && Array.isArray(pat.orthoControls)) {
+    var oc = pat.orthoControls.find(function(x){ return String(x.id) === String(target.docId); });
+    if (oc) {
+      oc.sigData = sigPayload;
+      pat._updatedAt = now;
+      saveDB();
+      if (typeof renderOrtho === 'function' && String(curId) === String(pat.id)) renderOrtho(pat.orthoControls);
+      renderPatientLegalVault(pat.id);
+      showToast('✅ Firma del paciente guardada en el control de seguimiento', 'green');
+    }
+  } else if (target.docType === 'ortho-mod' && pat.orthoData && Array.isArray(pat.orthoData.controls)) {
+    var mc = pat.orthoData.controls.find(function(x){ return String(x.id) === String(target.docId); });
+    if (mc) {
+      mc.sigData = sigPayload;
+      pat._updatedAt = now;
+      saveDB();
+      if (typeof renderOrthoControls === 'function') renderOrthoControls();
+      if (String(curId) === String(pat.id)) renderPatientLegalVault(pat.id);
+      showToast('✅ Firma del paciente guardada en el control de ortodoncia', 'green');
+    }
   }
   _sigExistingTarget = null;
 }
@@ -34211,6 +34690,10 @@ function reprintVaultDoc(patId, docType, docId) {
   } else if (docType === 'rad') {
     var ro = (pat.radiologyOrders || []).find(function(x){ return String(x.id) === String(docId); });
     if (ro && typeof printRadiologyOrderDocument === 'function') printRadiologyOrderDocument(ro, pat);
+  } else if (docType === 'ortho-simple') {
+    printSignedOrthoControl('simple', docId, pat.id);
+  } else if (docType === 'ortho-mod') {
+    printSignedOrthoControl('module', docId, pat.id);
   }
 }
 
@@ -34252,6 +34735,338 @@ function buildLegalVaultPrintSectionHTML(p) {
   return '<h2>XII. Respaldo documental, recetas y consentimientos firmados</h2>'
     + '<table><tr><th style="background:#f0f0f0;font-size:9px;width:20%">Folio / Fecha</th><th style="background:#f0f0f0;font-size:9px">Documento y detalle clínico</th><th style="background:#f0f0f0;font-size:9px;width:22%">Constancia / Firma</th></tr>'
     + rows + '</table>';
+}
+
+// ── 10. PLANTILLAS PERSONALIZADAS DE RECETAS (MIS RECETAS) ───────────────
+var CUSTOM_RX_TPL_KEY = 'dental_custom_rx_templates_v1';
+
+function _loadCustomRxTemplates() {
+  try {
+    var raw = appStorage.getItem(CUSTOM_RX_TPL_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function _saveCustomRxTemplates(list) {
+  appStorage.setItem(CUSTOM_RX_TPL_KEY, JSON.stringify(list || []));
+  if (typeof persistAuxStateToDrive === 'function') persistAuxStateToDrive();
+}
+
+function openCreateCustomRxModal() {
+  _rxEditIdx = -999;
+  if (typeof initRxEditDrugLibrary === 'function') initRxEditDrugLibrary();
+  var modalHead = document.getElementById('rx-edit-modal-heading');
+  if (modalHead) modalHead.textContent = '⭐ Crear receta personalizada';
+  document.getElementById('rx-edit-title').value = '';
+  var subInp = document.getElementById('rx-edit-subtitle');
+  if (subInp) subInp.value = '';
+  var catSel = document.getElementById('rx-edit-cat');
+  if (catSel) catSel.value = 'custom';
+  var notaInp = document.getElementById('rx-edit-nota');
+  if (notaInp) notaInp.value = '';
+  document.getElementById('rx-edit-drugs').value = '';
+  document.getElementById('rx-edit-inds').value = '';
+  document.getElementById('rx-edit-overlay').style.display = 'flex';
+  setTimeout(function(){ document.getElementById('rx-edit-title').focus(); }, 60);
+}
+
+function deleteCustomRxTemplate(customIdx) {
+  var list = _loadCustomRxTemplates();
+  var item = list[customIdx];
+  if (!item) return;
+  if (!confirm('¿Eliminar la plantilla personalizada «' + (item.title || '') + '»?')) return;
+  list.splice(customIdx, 1);
+  _saveCustomRxTemplates(list);
+  renderRxGrid();
+  showToast('Plantilla eliminada', 'green');
+}
+
+function saveFreeRxAsTemplate() {
+  var rpText = ((document.getElementById('rx-free-body-text') || {}).value || '').trim();
+  var notesText = ((document.getElementById('rx-free-notes') || {}).value || '').trim();
+  var diagText = ((document.getElementById('rx-free-diag') || {}).value || '').trim();
+  if (!rpText && !notesText) {
+    showToast('Escribe primero los medicamentos o las indicaciones para guardarla como plantilla', 'orange');
+    return;
+  }
+  var defaultTitle = diagText || 'Mi protocolo personalizado';
+  var title = prompt('Nombre para guardar esta plantilla en ⭐ Mis recetas:', defaultTitle);
+  if (!title || !title.trim()) return;
+
+  var drugLines = rpText.split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+  var parsedDrugs = drugLines.map(function(line) {
+    var clean = line.replace(/^\d+[\.\)\-]\s*/, '');
+    var parts = clean.split(/\s*[—\-|]\s*/);
+    return {
+      name: parts[0] || clean,
+      dose: parts.slice(1).join(' · ') || 'Según indicación médica',
+      note: '',
+      icon: '💊'
+    };
+  });
+  var inds = notesText.split('\n').map(function(l){ return l.replace(/^[•\-]\s*/, '').trim(); }).filter(Boolean);
+
+  var list = _loadCustomRxTemplates();
+  list.unshift({
+    id: 'rxtpl_' + Date.now(),
+    icon: '⭐',
+    iconBg: '#fef3c7',
+    title: title.trim(),
+    subtitle: 'Plantilla personalizada del consultorio',
+    cats: ['custom'],
+    drugs: parsedDrugs,
+    indicaciones: inds,
+    nota: '',
+    source: 'Plantilla personalizada',
+    _savedAt: Date.now()
+  });
+  _saveCustomRxTemplates(list);
+  renderRxGrid();
+  showToast('⭐ Guardada en "Mis recetas" lista para reutilizar cuando quieras', 'green');
+}
+
+// ── 11. FIRMA DIGITAL EN CONTROLES DE ORTODONCIA Y SEGUIMIENTO ───────────
+function openSignatureForSimpleOrtho(ctrlId) {
+  var pat = (db.patients || []).find(function(x){ return x.id == curId; });
+  if (!pat) return;
+  _sigMode = 'sign-existing';
+  _sigExistingTarget = { docType: 'ortho-simple', docId: String(ctrlId) };
+  _populatePatientSelectEl('sig-patient-sel', String(pat.id), '— Paciente —');
+  document.getElementById('sig-patient-sel').disabled = true;
+  document.getElementById('sig-pad-title').textContent = '✍️ Firmar Nota de Control / Seguimiento — ' + (pat.name || '');
+  document.getElementById('sig-pad-sub').textContent = 'El paciente o tutor firma de conformidad la atención e indicaciones del control realizado.';
+  document.getElementById('sig-signer-name').value = pat.repLegal || pat.name || '';
+  document.getElementById('sig-rep-name').value = '';
+  document.getElementById('sig-skip-btn').style.display = 'none';
+  var ov = document.getElementById('sig-pad-overlay');
+  if (ov) ov.classList.add('open');
+  clearSignaturePad();
+}
+
+function openSignatureForModuleOrtho(ctrlId) {
+  var pat = (typeof _orthoGetPatient === 'function' ? _orthoGetPatient() : null) || (db.patients || []).find(function(x){ return x.id == curId; });
+  if (!pat) return;
+  _sigMode = 'sign-existing';
+  _sigExistingTarget = { docType: 'ortho-mod', docId: String(ctrlId) };
+  _populatePatientSelectEl('sig-patient-sel', String(pat.id), '— Paciente —');
+  document.getElementById('sig-patient-sel').disabled = true;
+  document.getElementById('sig-pad-title').textContent = '✍️ Firmar Control de Ortodoncia — ' + (pat.name || '');
+  document.getElementById('sig-pad-sub').textContent = 'Quedará registrada la firma del paciente junto a los arcos, elásticos y ajustes de esta cita.';
+  document.getElementById('sig-signer-name').value = pat.repLegal || pat.name || '';
+  document.getElementById('sig-rep-name').value = '';
+  document.getElementById('sig-skip-btn').style.display = 'none';
+  var ov = document.getElementById('sig-pad-overlay');
+  if (ov) ov.classList.add('open');
+  clearSignaturePad();
+}
+
+function printSignedOrthoControl(kind, ctrlId, explicitPatId) {
+  var patId = explicitPatId || (kind === 'module' && typeof _orthoGetPatient === 'function' && _orthoGetPatient() ? _orthoGetPatient().id : curId);
+  var pat = (db.patients || []).find(function(x){ return String(x.id) === String(patId); });
+  if (!pat) return;
+  var dateStr = '', detailsHtml = '', sig = null;
+  if (kind === 'module') {
+    var mc = (((pat.orthoData || {}).controls) || []).find(function(x){ return String(x.id) === String(ctrlId); });
+    if (!mc) return;
+    dateStr = mc.fecha || '';
+    sig = mc.sigData || null;
+    detailsHtml = (mc.fase ? '<p><strong>Fase:</strong> ' + escapeHTML(mc.fase) + '</p>' : '')
+      + (mc.arcSup ? '<p><strong>Arco superior:</strong> ' + escapeHTML(mc.arcSup) + '</p>' : '')
+      + (mc.arcInf ? '<p><strong>Arco inferior:</strong> ' + escapeHTML(mc.arcInf) + '</p>' : '')
+      + (mc.elast ? '<p><strong>Elásticos / mecánica:</strong> ' + escapeHTML(mc.elast) + '</p>' : '')
+      + (mc.higiene ? '<p><strong>Higiene oral:</strong> ' + escapeHTML(mc.higiene) + (mc.coop ? ' · <strong>Cooperación:</strong> ' + escapeHTML(mc.coop) : '') + '</p>' : '')
+      + (mc.incidencia ? '<p><strong>Incidencias:</strong> ' + escapeHTML(mc.incidencia) + '</p>' : '')
+      + (mc.notas ? '<p><strong>Observaciones y ajustes:</strong><br>' + escapeHTML(mc.notas).replace(/\n/g, '<br>') + '</p>' : '')
+      + (mc.prox ? '<p><strong>Próxima cita sugerida:</strong> ' + escapeHTML(mc.prox) + '</p>' : '');
+  } else {
+    var oc = (pat.orthoControls || []).find(function(x){ return String(x.id) === String(ctrlId); });
+    if (!oc) return;
+    dateStr = oc.date || '';
+    sig = oc.sigData || null;
+    detailsHtml = '<p><strong>Observaciones y ajustes realizados:</strong><br>' + escapeHTML(oc.notes || '').replace(/\n/g, '<br>') + '</p>';
+  }
+
+  var docName = (sig && sig.doctorName) || (_activeDoctor && _activeDoctor.name) || cfg.name || 'Cirujano Dentista';
+  var docCed = (sig && sig.cedula) || (_activeDoctor && _activeDoctor.cedula) || cfg.cedula || '';
+  var patSigSvg = (sig && sig.svgPath)
+    ? '<div style="height:48px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #0f172a;margin-bottom:5px"><svg viewBox="0 0 520 170" style="height:44px;width:auto;max-width:190px;display:block"><path d="' + String(sig.svgPath).replace(/"/g, '') + '" fill="none" stroke="#0b132b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+    : '<div style="height:48px;border-bottom:1px solid #0f172a;margin-bottom:5px"></div>';
+
+  var html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Control Clínico — ' + escapeHTML(pat.name) + '</title>'
+    + '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:32px 40px;color:#0f172a;font-size:12.5px;line-height:1.6;max-width:740px;margin:0 auto}'
+    + '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:18px}'
+    + '.card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px 18px;margin-bottom:18px}p{margin:0 0 8px}'
+    + '.sigs{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px;text-align:center;font-size:11px}'
+    + '@media print{@page{size:letter;margin:1.3cm}}</style></head><body>'
+    + '<div class="hdr"><div style="display:flex;align-items:center;gap:12px"><div data-print-logo-slot>' + (typeof _logoHTML === 'function' ? _logoHTML(46) : '') + '</div>'
+    + '<div><strong style="font-size:15px">' + escapeHTML(docName) + '</strong><br><span style="font-size:11px;color:#475569">' + escapeHTML(cfg.sub || '') + (docCed ? ' · Céd. Prof. ' + escapeHTML(docCed) : '') + '</span></div></div>'
+    + '<div style="text-align:right;font-size:11px"><strong>CONSTANCIA DE CONTROL Y SEGUIMIENTO</strong><br>Fecha: ' + escapeHTML(dateStr) + '</div></div>'
+    + '<div class="card"><p><strong>Paciente:</strong> ' + escapeHTML(pat.name) + (pat.hcNumber ? ' &nbsp;·&nbsp; <strong>Expediente:</strong> ' + escapeHTML(pat.hcNumber) : '') + '</p></div>'
+    + '<div class="card">' + detailsHtml + '</div>'
+    + '<p style="font-size:11px;color:#475569">Hago constar que recibí la atención, activación y/o indicaciones de seguimiento descritas anteriormente.</p>'
+    + '<div class="sigs"><div>' + patSigSvg + '<strong>' + escapeHTML((sig && sig.signerName) || pat.name) + '</strong><br>Firma de conformidad del paciente / tutor' + (sig && sig.signedDate ? '<br><span style="font-size:9.5px;color:#64748b">' + escapeHTML(sig.signedDate) + '</span>' : '') + '</div>'
+    + '<div><div style="height:48px;border-bottom:1px solid #0f172a;margin-bottom:5px"></div><strong>' + escapeHTML(docName) + '</strong><br>Firma del Doctor(a)</div></div>'
+    + '</body></html>';
+
+  var w = window.open('', '_blank');
+  if (!w) return;
+  w.document.write(html);
+  w.document.close();
+  if (typeof _printWindow === 'function') _printWindow(w);
+  else w.print();
+}
+
+// ── 12. TABLA DE CONDUCTOMETRÍA SEPARADA POR CONDUCTOS (ENDODONCIA) ──────
+var _endoCanalRows = [];
+
+function _parseEndoCanalRows(canalJson, legacyCanals, legacyWL) {
+  if (canalJson) {
+    try {
+      var parsed = JSON.parse(canalJson);
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    } catch (e) {}
+  }
+  if (legacyCanals || legacyWL) {
+    var names = String(legacyCanals || 'Único').split(/[,\/]+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!names.length) names = ['Único'];
+    return names.map(function(n, idx) {
+      return { canal: n, wl: idx === 0 ? (legacyWL || '') : '', lam: '', cone: '', ref: '' };
+    });
+  }
+  return [
+    { canal: 'MV', wl: '', lam: '', cone: '', ref: '' },
+    { canal: 'MV2', wl: '', lam: '', cone: '', ref: '' },
+    { canal: 'DV', wl: '', lam: '', cone: '', ref: '' },
+    { canal: 'P', wl: '', lam: '', cone: '', ref: '' }
+  ];
+}
+
+function buildEndoCanalTableHTML(canalJson, legacyCanals, legacyWL) {
+  _endoCanalRows = _parseEndoCanalRows(canalJson, legacyCanals, legacyWL);
+  return '<div class="endo-preset-bar">'
+    + '<span style="font-size:.67rem;font-weight:750;color:var(--ink-3)">Plantilla rápida:</span>'
+    + '<button type="button" class="endo-preset-chip" onclick="endoApplyPreset(\'1\')">Unirradicular (Único)</button>'
+    + '<button type="button" class="endo-preset-chip" onclick="endoApplyPreset(\'2\')">Birradicular (V / P)</button>'
+    + '<button type="button" class="endo-preset-chip" onclick="endoApplyPreset(\'sup\')">Molar Sup (MV, MV2, DV, P)</button>'
+    + '<button type="button" class="endo-preset-chip" onclick="endoApplyPreset(\'inf\')">Molar Inf (MV, ML, D)</button>'
+    + '<button type="button" class="endo-preset-chip" style="color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--border-med))" onclick="endoAddCanalRow()">＋ Conducto</button>'
+    + '</div>'
+    + '<div class="endo-canal-table-wrap"><table class="endo-canal-table"><thead><tr>'
+    + '<th style="width:18%">Conducto</th>'
+    + '<th style="width:22%">Long. trabajo (mm)</th>'
+    + '<th style="width:20%">Lima maestra (LAM)</th>'
+    + '<th style="width:20%">Cono maestro</th>'
+    + '<th style="width:16%">Referencia</th>'
+    + '<th style="width:4%"></th>'
+    + '</tr></thead><tbody id="endo-canal-tbody">'
+    + _renderEndoCanalRowsInner()
+    + '</tbody></table></div>';
+}
+
+function _renderEndoCanalRowsInner() {
+  return _endoCanalRows.map(function(row, idx) {
+    return '<tr>'
+      + '<td><input type="text" value="' + escapeHTML(row.canal || '') + '" placeholder="MV, DV, P…" oninput="endoUpdateCell(' + idx + ',\'canal\',this.value)" style="font-weight:750"></td>'
+      + '<td><input type="text" value="' + escapeHTML(row.wl || '') + '" placeholder="Ej. 21.0 mm" oninput="endoUpdateCell(' + idx + ',\'wl\',this.value)"></td>'
+      + '<td><input type="text" value="' + escapeHTML(row.lam || '') + '" placeholder="Ej. #35 / F2" oninput="endoUpdateCell(' + idx + ',\'lam\',this.value)"></td>'
+      + '<td><input type="text" value="' + escapeHTML(row.cone || '') + '" placeholder="Ej. 35/.04" oninput="endoUpdateCell(' + idx + ',\'cone\',this.value)"></td>'
+      + '<td><input type="text" value="' + escapeHTML(row.ref || '') + '" placeholder="Cúspide / Borde" oninput="endoUpdateCell(' + idx + ',\'ref\',this.value)"></td>'
+      + '<td style="text-align:center"><button type="button" onclick="endoRemoveCanalRow(' + idx + ')" style="border:0;background:none;color:var(--ink-4);cursor:pointer;font-size:.82rem" title="Quitar conducto">✕</button></td>'
+      + '</tr>';
+  }).join('');
+}
+
+function _refreshEndoTbodyAndHidden() {
+  var tb = document.getElementById('endo-canal-tbody');
+  if (tb) tb.innerHTML = _renderEndoCanalRowsInner();
+  endoSyncCanalTable();
+}
+
+function endoUpdateCell(idx, key, val) {
+  if (!_endoCanalRows[idx]) return;
+  _endoCanalRows[idx][key] = val;
+  endoSyncCanalTable();
+}
+
+function endoAddCanalRow() {
+  _endoCanalRows.push({ canal: '', wl: '', lam: '', cone: '', ref: '' });
+  _refreshEndoTbodyAndHidden();
+}
+
+function endoRemoveCanalRow(idx) {
+  if (_endoCanalRows.length <= 1) {
+    _endoCanalRows[0] = { canal: '', wl: '', lam: '', cone: '', ref: '' };
+  } else {
+    _endoCanalRows.splice(idx, 1);
+  }
+  _refreshEndoTbodyAndHidden();
+}
+
+function endoApplyPreset(preset) {
+  var map = {
+    '1': ['Único'],
+    '2': ['Vestibular', 'Palatino / Lingual'],
+    'sup': ['MV', 'MV2', 'DV', 'P'],
+    'inf': ['MV', 'ML', 'D']
+  };
+  var names = map[preset] || ['Único'];
+  _endoCanalRows = names.map(function(n, i) {
+    var prev = _endoCanalRows[i] || {};
+    return { canal: n, wl: prev.wl || '', lam: prev.lam || '', cone: prev.cone || '', ref: prev.ref || '' };
+  });
+  _refreshEndoTbodyAndHidden();
+}
+
+function endoSyncCanalTable() {
+  var nonEmpty = _endoCanalRows.filter(function(r) {
+    return (r.canal && r.canal.trim()) || (r.wl && r.wl.trim()) || (r.lam && r.lam.trim()) || (r.cone && r.cone.trim()) || (r.ref && r.ref.trim());
+  });
+  var hidden = document.getElementById('spec-field-canalTable');
+  if (hidden) hidden.value = nonEmpty.length ? JSON.stringify(nonEmpty) : '';
+
+  // Actualizar resumen legible automáticamente en workingLength si tiene datos de longitud/cono
+  var withMeasures = nonEmpty.filter(function(r){ return (r.wl && r.wl.trim()) || (r.lam && r.lam.trim()) || (r.cone && r.cone.trim()); });
+  var wlInput = document.getElementById('spec-field-workingLength');
+  if (wlInput && withMeasures.length) {
+    wlInput.value = withMeasures.map(function(r) {
+      var details = [r.wl ? 'LT ' + r.wl : '', r.lam ? 'LAM ' + r.lam : '', r.cone ? 'Cono ' + r.cone : '', r.ref ? 'Ref ' + r.ref : ''].filter(Boolean).join(', ');
+      return (r.canal || 'Cond.') + ': ' + details;
+    }).join(' | ');
+  }
+}
+
+function renderSavedEndoCanalMiniTable(canalJson, forPrint) {
+  var rows = [];
+  try { rows = JSON.parse(canalJson || '[]'); } catch (e) { rows = []; }
+  if (!Array.isArray(rows)) return '';
+  var active = rows.filter(function(r){ return (r.wl && r.wl.trim()) || (r.lam && r.lam.trim()) || (r.cone && r.cone.trim()) || (r.ref && r.ref.trim()); });
+  if (!active.length) return '';
+
+  if (forPrint) {
+    return '<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:9.5px">'
+      + '<tr style="background:#f1f5f9"><th style="border:1px solid #cbd5e1;padding:4px 6px;text-align:left">Conducto</th><th style="border:1px solid #cbd5e1;padding:4px 6px;text-align:left">Long. trabajo</th><th style="border:1px solid #cbd5e1;padding:4px 6px;text-align:left">Lima maestra</th><th style="border:1px solid #cbd5e1;padding:4px 6px;text-align:left">Cono maestro</th><th style="border:1px solid #cbd5e1;padding:4px 6px;text-align:left">Referencia</th></tr>'
+      + active.map(function(r) {
+          return '<tr><td style="border:1px solid #cbd5e1;padding:4px 6px;font-weight:700">' + escapeHTML(r.canal || '—') + '</td>'
+            + '<td style="border:1px solid #cbd5e1;padding:4px 6px">' + escapeHTML(r.wl || '—') + '</td>'
+            + '<td style="border:1px solid #cbd5e1;padding:4px 6px">' + escapeHTML(r.lam || '—') + '</td>'
+            + '<td style="border:1px solid #cbd5e1;padding:4px 6px">' + escapeHTML(r.cone || '—') + '</td>'
+            + '<td style="border:1px solid #cbd5e1;padding:4px 6px">' + escapeHTML(r.ref || '—') + '</td></tr>';
+        }).join('')
+      + '</table>';
+  }
+
+  return '<div style="margin:6px 0 8px;border:1px solid var(--border);border-radius:9px;overflow:hidden;font-size:.7rem">'
+    + '<table style="width:100%;border-collapse:collapse">'
+    + '<tr style="background:var(--bg);color:var(--ink-3);font-size:.63rem;text-transform:uppercase"><th style="padding:4px 7px;text-align:left">Conducto</th><th style="padding:4px 7px;text-align:left">LT</th><th style="padding:4px 7px;text-align:left">LAM</th><th style="padding:4px 7px;text-align:left">Cono</th><th style="padding:4px 7px;text-align:left">Ref.</th></tr>'
+    + active.map(function(r) {
+        return '<tr style="border-top:1px solid var(--border)"><td style="padding:4px 7px;font-weight:750;color:var(--ink)">' + escapeHTML(r.canal || '—') + '</td>'
+          + '<td style="padding:4px 7px;color:var(--ink-2)">' + escapeHTML(r.wl || '—') + '</td>'
+          + '<td style="padding:4px 7px;color:var(--ink-2)">' + escapeHTML(r.lam || '—') + '</td>'
+          + '<td style="padding:4px 7px;color:var(--ink-2)">' + escapeHTML(r.cone || '—') + '</td>'
+          + '<td style="padding:4px 7px;color:var(--ink-3)">' + escapeHTML(r.ref || '—') + '</td></tr>';
+      }).join('')
+    + '</table></div>';
 }
 </script>
 </body>
