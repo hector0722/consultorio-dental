@@ -8034,6 +8034,317 @@ html.dark .rx-cat-chip.active {
   outline: none;
 }
 
+/* ══ UI/UX PRO MAX — HEALTHCARE & DENTAL CLINIC DESIGN SYSTEM v8.0 ══ */
+:root {
+  --pm-teal: #0d9488;
+  --pm-teal-soft: rgba(13, 148, 136, .12);
+  --pm-shadow-rest: 0 4px 20px -2px rgba(15, 76, 129, .055), 0 1px 3px rgba(15, 23, 42, .04);
+  --pm-shadow-hover: 0 14px 30px -6px rgba(15, 76, 129, .11), 0 4px 10px -2px rgba(15, 23, 42, .05);
+  --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.dark,
+body.user-theme-dark-card {
+  --pm-teal: #2dd4bf;
+  --pm-teal-soft: rgba(45, 212, 191, .15);
+  --pm-shadow-rest: 0 10px 28px -8px rgba(0, 0, 0, .52), 0 1px 2px rgba(0, 0, 0, .35);
+  --pm-shadow-hover: 0 18px 38px -8px rgba(0, 0, 0, .68), 0 4px 12px rgba(0, 0, 0, .4);
+}
+
+/* 1. Anti-cliché Healthcare Primary Depth (Sin morados artificiales) */
+.btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 90%, #ffffff 10%) 0%, color-mix(in srgb, var(--blue) 88%, #062846 12%) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--blue) 78%, #041e36 22%) !important;
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--blue) 36%, transparent), inset 0 1px 0 rgba(255, 255, 255, .30) !important;
+  letter-spacing: -.01em;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 84%, #ffffff 16%) 0%, color-mix(in srgb, var(--blue) 92%, #062846 8%) 100%) !important;
+  box-shadow: 0 10px 24px -4px color-mix(in srgb, var(--blue) 46%, transparent), inset 0 1px 0 rgba(255, 255, 255, .38) !important;
+}
+.rx-free-badge-ico {
+  background: linear-gradient(145deg, var(--blue), color-mix(in srgb, var(--blue) 72%, #0d9488)) !important;
+}
+
+/* 2. Iconografía Vectorial Clínica (Lucide-grade crisp strokes) */
+.ui-svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+}
+.topbar button .ui-svg,
+.dashboard-action .ui-svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+.dashboard-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+#studio-style-btn,
+#desktop-help-btn,
+#btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stats-row .stat-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stats-row .stat-card:nth-child(1) .stat-icon { color: var(--blue) !important; }
+.stats-row .stat-card:nth-child(2)::before { background: var(--pm-teal) !important; }
+.stats-row .stat-card:nth-child(2) {
+  background: radial-gradient(150px circle at 100% 0%, var(--pm-teal-soft), transparent 72%), var(--card) !important;
+}
+.stats-row .stat-card:nth-child(2) .stat-icon {
+  color: var(--pm-teal) !important;
+  background: color-mix(in srgb, var(--pm-teal) 12%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pm-teal) 22%, rgba(255,255,255,.45)) !important;
+}
+.stats-row .stat-card:nth-child(3) .stat-icon { color: var(--red, #e11d48) !important; }
+.stats-row .stat-card:nth-child(4) .stat-icon { color: #16a34a !important; }
+html.dark .stats-row .stat-card:nth-child(4) .stat-icon,
+body.user-theme-dark-card .stats-row .stat-card:nth-child(4) .stat-icon { color: #34d399 !important; }
+
+#list-page .stats-row .stat-card:nth-child(2)::before { background: var(--red, #ef4444) !important; }
+#list-page .stats-row .stat-card:nth-child(2) .stat-icon {
+  color: var(--red, #ef4444) !important;
+  background: color-mix(in srgb, var(--red, #ef4444) 12%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red, #ef4444) 20%, transparent) !important;
+}
+#list-page .stats-row .stat-card:nth-child(3)::before { background: #d97706 !important; }
+#list-page .stats-row .stat-card:nth-child(3) .stat-icon {
+  color: #d97706 !important;
+  background: color-mix(in srgb, #f59e0b 13%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .22) !important;
+}
+#list-page .stats-row .stat-card:nth-child(4)::before { background: var(--pm-teal) !important; }
+#list-page .stats-row .stat-card:nth-child(4) .stat-icon {
+  color: var(--pm-teal) !important;
+  background: color-mix(in srgb, var(--pm-teal) 12%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pm-teal) 22%, transparent) !important;
+}
+
+/* Hub de Herramientas Clínicas Directas con SVGs Médicos */
+.dash-quick-hub .dash-hub-tile {
+  border-radius: 16px !important;
+  border: 1px solid color-mix(in srgb, var(--border-med) 82%, transparent) !important;
+  box-shadow: var(--pm-shadow-rest) !important;
+  transition: transform .2s var(--pm-ease), box-shadow .22s var(--pm-ease), border-color .2s ease !important;
+}
+.dash-quick-hub .dash-hub-tile:hover {
+  transform: translateY(-2.5px) !important;
+  border-color: color-mix(in srgb, var(--blue) 36%, var(--border-med)) !important;
+  box-shadow: var(--pm-shadow-hover) !important;
+}
+.dash-hub-ico {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  background: color-mix(in srgb, var(--hub-accent, var(--blue)) 11%, var(--bg)) !important;
+  color: var(--hub-accent, var(--blue)) !important;
+  border: 1px solid color-mix(in srgb, var(--hub-accent, var(--blue)) 20%, transparent) !important;
+  transition: transform .22s var(--pm-ease), background .2s ease !important;
+}
+.dash-hub-tile:hover .dash-hub-ico {
+  transform: scale(1.06);
+  background: color-mix(in srgb, var(--hub-accent, var(--blue)) 16%, var(--card)) !important;
+}
+.dash-hub-ico svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ct-badge-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  margin-right: 7px;
+  background: color-mix(in srgb, var(--ct-c, var(--blue)) 11%, var(--bg));
+  color: var(--ct-c, var(--blue));
+  border: 1px solid color-mix(in srgb, var(--ct-c, var(--blue)) 18%, transparent);
+  vertical-align: middle;
+}
+.ct-badge-ico svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 3. Arquitectura Bento & Sombras Clínicas Difusas */
+body.surface-glass .card,
+body.surface-soft .card,
+.patient-header,
+.cal-main,
+.table-wrap,
+.studio-mod-hero {
+  box-shadow: var(--pm-shadow-rest);
+  border-color: color-mix(in srgb, var(--border-med) 82%, transparent);
+}
+.dash-2col > .card,
+.dash-bottom-grid > .card {
+  border-radius: 18px;
+  transition: transform .22s var(--pm-ease), box-shadow .22s var(--pm-ease), border-color .2s ease;
+}
+.dash-2col > .card:hover,
+.dash-bottom-grid > .card:hover {
+  border-color: color-mix(in srgb, var(--blue) 26%, var(--border-med));
+  box-shadow: var(--pm-shadow-hover);
+}
+
+/* 4. Precisión Tipográfica y Números Tabulares (Regla Pro Max Finanzas/Clínica) */
+.stat-value,
+.pay-amount,
+.ps-amount,
+.bl-price,
+.bt-amount,
+#gd-session-timer,
+.appt-day-time,
+.spec-summary-value,
+.receipt-kpi strong,
+.table-wrap td,
+#dash-owe,
+#dash-today,
+#dash-total,
+#dash-done {
+  font-variant-numeric: tabular-nums;
+}
+.card-title {
+  letter-spacing: -.018em;
+  font-weight: 760;
+}
+
+/* 5. Expediente Clínico Pro Max (#detail-page, filas clave-valor y tablas) */
+.patient-header {
+  border-radius: 20px;
+  background:
+    radial-gradient(380px circle at 100% 0%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 72%),
+    var(--card);
+}
+.patient-header .avatar {
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--blue) 42%, transparent), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#detail-page .detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  transition: background-color .15s ease;
+}
+#detail-page .detail-row:last-child { border-bottom: 0; }
+#detail-page .detail-row:hover {
+  background: color-mix(in srgb, var(--blue) 4.5%, transparent);
+}
+#detail-page .detail-row .dl {
+  font-size: .76rem;
+  font-weight: 620;
+  color: var(--ink-3);
+  flex: 0 0 auto;
+}
+#detail-page .detail-row .dv {
+  font-size: .82rem;
+  font-weight: 680;
+  color: var(--ink);
+  text-align: right;
+  word-break: break-word;
+}
+.table-wrap thead th {
+  background: color-mix(in srgb, var(--blue) 4%, var(--bg));
+  font-size: .69rem;
+  font-weight: 780;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.table-wrap tbody tr {
+  transition: background-color .14s ease;
+}
+.table-wrap tbody tr:hover {
+  background: color-mix(in srgb, var(--blue) 4.5%, transparent);
+}
+
+/* 6. Accesibilidad WCAG 2.2 (:focus-visible, Touch Targets >= 42px y Reduced Motion) */
+button:focus-visible,
+.btn:focus-visible,
+.nav-item:focus-visible,
+.dash-hub-tile:focus-visible,
+.stat-card:focus-visible,
+.rx-cat-chip:focus-visible,
+.studio-chip:focus-visible,
+.appearance-preset:focus-visible,
+.cvt-btn:focus-visible,
+a:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in srgb, var(--blue) 62%, transparent) !important;
+}
+
+@media (max-width: 768px) {
+  .btn:not(.btn-xs),
+  .filter-sel,
+  #q-search,
+  .dash-hub-tile,
+  .cvt-btn {
+    min-height: 42px;
+  }
+  .ph-actions .btn {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reference-art .organic-shape,
+  .hero-reference-art .organic-orb,
+  .dashboard-hero .dashboard-eyebrow::before,
+  .btn-primary:hover::before {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+.studio-pop-themes {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.appearance-presets {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+@media (max-width: 760px) {
+  .appearance-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
 /* ══ IMPRESIÓN LIMPIA ══ */
 @media print {
   *, *::before, *::after {
@@ -8120,39 +8431,47 @@ html.dark .rx-cat-chip.active {
       <div style="width:56px;height:56px;flex:0 0 auto;border-radius:16px;background:linear-gradient(145deg,var(--blue,#0071e3),#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-size:1.65rem;box-shadow:0 12px 26px -6px color-mix(in srgb,var(--blue,#0071e3) 45%,transparent)">✨</div>
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-          <span style="font-size:.65rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Gran actualización</span>
-          <span style="font-size:.62rem;font-weight:800;color:var(--ink-3);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:999px">EDICIÓN STUDIO v7 · NOV 2026</span>
+          <span style="font-size:.65rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Gran actualización online</span>
+          <span style="font-size:.62rem;font-weight:800;color:var(--ink-3);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:999px">EDICIÓN STUDIO v7.5 · NOV 2026</span>
         </div>
-        <h2 id="update-notice-title" style="font-size:1.38rem;line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.025em">Nueva suite clínica Studio v7: más rápida, completa e inteligente</h2>
+        <h2 id="update-notice-title" style="font-size:1.38rem;line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.025em">¡Nuevas funciones clínicas, firmas legales y mejoras pedidas por colegas!</h2>
       </div>
     </div>
 
-    <p style="font-size:.86rem;color:var(--ink-2);line-height:1.55;margin:0 0 16px">Rediseñamos toda la experiencia visual en computadora y celular e integramos nuevas herramientas operativas y clínicas sincronizadas con tu Google Drive:</p>
+    <p style="font-size:.85rem;color:var(--ink-2);line-height:1.55;margin:0 0 14px">Integramos todas las herramientas nuevas y las sugerencias que nos enviaron para hacer tu consulta mucho más rápida, completa y protegida en computadora, tablet y celular:</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:16px">
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;line-height:1.5">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">✍️ Firma Digital Táctil en Consentimientos y Expediente</strong>
-        <span style="color:var(--ink-2)">Tus pacientes pueden firmar en pantalla (celular, iPad o mouse) sus <b>Consentimientos Informados</b> e <b>Historia Clínica</b>, quedando guardados en su expediente y listos en PDF.</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:10px;margin-bottom:16px">
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🛡️ Bóveda Médico-Legal y Firma Digital en Pantalla</strong>
+        <span style="color:var(--ink-2)">Firma táctil o con mouse en <b>Consentimientos, Historia Clínica, Recetas, Indicaciones y Controles de Ortodoncia/Seguimiento</b>. Todo queda respaldado con copia inmutable en el expediente del paciente.</span>
       </div>
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;line-height:1.5">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🧪 Control de Laboratorio Dental + 📦 Inventario</strong>
-        <span style="color:var(--ink-2)">Rastrea coronas, guardas y prótesis con alertas automáticas en Inicio si el paciente tiene cita y el trabajo no ha llegado, más control de insumos por agotarse o caducar.</span>
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">⭐ Plantillas de "Mis Recetas" + ✍️ Recetario Libre</strong>
+        <span style="color:var(--ink-2)">Agrega y guarda tus propias <b>recetas personalizadas</b> con todas tus indicaciones favoritas, o redacta directo como en recetario físico (Media Carta o Carta) para PDF y WhatsApp.</span>
       </div>
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;line-height:1.5">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🏥 Justificantes Médicos + ✍️ Recetario Libre</strong>
-        <span style="color:var(--ink-2)">Genera constancias oficiales de asistencia/reposo con tu cédula y redacta libremente en tu <b>Recetario Médico Directo</b> (Media Carta o Carta) para PDF o WhatsApp.</span>
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🏷️ Descuentos en Presupuestos (%) + 💳 Mensualidades</strong>
+        <span style="color:var(--ink-2)">Muestra <b>Subtotal, % de Descuento, Ahorro y Total final</b> por tratamiento o general en tus presupuestos, y controla planes de mensualidades con cobro en 1 clic directo a Caja.</span>
       </div>
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;line-height:1.5">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">💳 Planes de Mensualidades + 📸 Antes/Después con Marca</strong>
-        <span style="color:var(--ink-2)">Controla mensualidades de ortodoncia/rehabilitación con cobro en 1 clic, y descarga comparativas <b>Antes y Después</b> listas para Instagram/WhatsApp con tu logo y nombre.</span>
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔬 Endodoncia: Conductometría Separada por Conductos</strong>
+        <span style="color:var(--ink-2)">Nueva tabla individual por conducto (<b>MV, MV2, DV, P, ML, D…</b>) para anotar por separado <b>Longitud de trabajo, Lima maestra, Cono maestro y Referencia</b> con plantillas en 1 clic.</span>
       </div>
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;line-height:1.5">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🪑 Agenda Multi-Unidad + 🎙️ Dictado Clínico por Voz</strong>
-        <span style="color:var(--ink-2)">Agenda pacientes en el <b>mismo horario</b> en distintas unidades (1 a 4) y doctores, y dicta por micrófono tus notas de evolución, controles, recetas y justificantes.</span>
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔍 Buscador Inteligente Sin Tildes + Anti-Duplicados</strong>
+        <span style="color:var(--ink-2)">Busca en Agenda, Pacientes, Presupuestos y <b>Ctrl+K</b> con o sin acentos (<i>"ivan" ↔ "Iván"</i>) o palabras salteadas, con alerta automática para evitar crear 2 historias clínicas del mismo paciente.</span>
       </div>
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;line-height:1.5">
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🧪 Laboratorio Dental + 📦 Inventario + 🏥 Justificantes</strong>
+        <span style="color:var(--ink-2)">Control de trabajos de laboratorio con alertas en Inicio antes de la cita, inventario con avisos de stock bajo/caducidad y generador oficial de constancias y justificantes médicos.</span>
+      </div>
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🪑 Agenda Multi-Unidad (1–4) + 📸 Antes/Después + 🎙️ Voz</strong>
+        <span style="color:var(--ink-2)">Agenda pacientes en el mismo horario en distintas unidades y doctores, descarga fotos <b>Antes y Después con tu marca</b> y dicta notas clínicas por micrófono.</span>
+      </div>
+      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
         <strong style="display:block;color:var(--ink);margin-bottom:3px">🎨 10 Temas Independientes, Barra SVG y Autoguardado</strong>
-        <span style="color:var(--ink-2)">Tema independiente entre compu y celular, buscador <b>Ctrl+K</b>, portada estable al renovar sesión y autoguardado de tus datos en radiografías y documentos.</span>
+        <span style="color:var(--ink-2)">Tu tema en la compu y en el celular son independientes, portada estable al renovar la sesión de 60 min y autoguardado automático de tus datos en órdenes Rx y documentos.</span>
       </div>
     </div>
 
@@ -8313,10 +8632,10 @@ html.dark .rx-cat-chip.active {
 <!-- ══ MAIN ══ -->
 <div id="main">
   <div class="topbar">
-    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
+    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" onclick="toggleMobileNav()"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
     <h2 id="topbar-title">Inicio</h2>
     <button type="button" id="cmd-search-trigger" class="cmd-search-trigger no-print" onclick="openCmdPalette()" title="Búsqueda rápida de pacientes y módulos (Ctrl+K)">
-      <span class="cmd-search-ico">⌕</span>
+      <span class="cmd-search-ico"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></span>
       <span class="cmd-search-ph">Buscar paciente o ir a sección…</span>
       <kbd>Ctrl K</kbd>
     </button>
@@ -8330,15 +8649,15 @@ html.dark .rx-cat-chip.active {
         <span id="gd-session-label">Sesión --:--</span>
       </button>
       <button id="gd-save-now-btn" onclick="gdSaveNow()" title="Enviar y recibir cambios de Google Drive"
-        style="display:none;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--r-sm);background:#e9faf0;border:1.5px solid rgba(52,199,89,.35);color:#1a7a3c;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s">
-        🔄 Sincronizar
+        style="display:none;align-items:center;gap:6px;padding:6px 13px;border-radius:var(--r-sm);background:#e9faf0;border:1.5px solid rgba(52,199,89,.35);color:#1a7a3c;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s">
+        <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/><path d="M16 16h5v5"/></svg> Sincronizar
       </button>
       <button id="pwa-install-btn" onclick="installPWA()" style="display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--r-sm);background:var(--blue-pale);border:1.5px solid var(--blue-mid);color:var(--blue);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit">
-        📲 Instalar app
+        <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Instalar app
       </button>
-      <button id="studio-style-btn" type="button" onclick="toggleStudioPopover(event)" title="Personalizar tema y tipografía" aria-label="Personalizar tema y tipografía" aria-expanded="false">🎨 <span>Estilo</span></button>
-      <button id="desktop-help-btn" onclick="openHelp()" title="Abrir ayuda y tutorial" aria-label="Abrir ayuda y tutorial">❓ <span>Ayuda</span></button>
-      <button class="btn btn-primary" id="btn-add" onclick="openAddForm()">＋ Nuevo paciente</button>
+      <button id="studio-style-btn" type="button" onclick="toggleStudioPopover(event)" title="Personalizar tema y tipografía" aria-label="Personalizar tema y tipografía" aria-expanded="false"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9Z"/></svg> <span>Estilo</span></button>
+      <button id="desktop-help-btn" onclick="openHelp()" title="Abrir ayuda y tutorial" aria-label="Abrir ayuda y tutorial"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> <span>Ayuda</span></button>
+      <button class="btn btn-primary" id="btn-add" onclick="openAddForm()"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Nuevo paciente</button>
     </div>
   </div>
   <div id="cmd-palette-overlay" class="cmd-palette-overlay no-print" role="dialog" aria-modal="true" aria-label="Búsqueda rápida" onclick="if(event.target===this)closeCmdPalette()">
@@ -8361,6 +8680,8 @@ html.dark .rx-cat-chip.active {
     </div>
     <div class="studio-pop-label">Temas</div>
     <div class="studio-pop-themes" id="studio-pop-themes">
+      <button type="button" class="studio-chip" data-preset="promax" onclick="applyAppearancePreset('promax')"><i style="background:linear-gradient(135deg,#0f4c81,#0d9488)"></i>Clínica Pro</button>
+      <button type="button" class="studio-chip" data-preset="promaxDark" onclick="applyAppearancePreset('promaxDark')"><i style="background:linear-gradient(135deg,#08111e,#14b8a6)"></i>Clínica Noche</button>
       <button type="button" class="studio-chip" data-preset="apple" onclick="applyAppearancePreset('apple')"><i style="background:linear-gradient(135deg,#f5f5f7,#0071e3)"></i>Apple</button>
       <button type="button" class="studio-chip" data-preset="midnight" onclick="applyAppearancePreset('midnight')"><i style="background:linear-gradient(135deg,#0f172a,#0a84ff)"></i>Medianoche</button>
       <button type="button" class="studio-chip" data-preset="rose" onclick="applyAppearancePreset('rose')"><i style="background:linear-gradient(135deg,#fff5f8,#d92d73)"></i>Rosa</button>
@@ -8413,16 +8734,16 @@ html.dark .rx-cat-chip.active {
           <span class="art-dots"></span>
         </div>
         <div class="dashboard-quick-actions" aria-label="Acciones rápidas">
-          <button class="dashboard-action" type="button" onclick="openAddForm()">＋ Registrar paciente</button>
-          <button class="dashboard-action" type="button" onclick="goPage('agenda-page',document.querySelector('[onclick*=agenda]'))">▦ Abrir agenda</button>
-          <button class="dashboard-action" type="button" onclick="goPage('budget-page',document.querySelector('[onclick*=budget]'))">$ Crear presupuesto</button>
+          <button class="dashboard-action" type="button" onclick="openAddForm()"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg> Registrar paciente</button>
+          <button class="dashboard-action" type="button" onclick="goPage('agenda-page',document.querySelector('[onclick*=agenda]'))"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Abrir agenda</button>
+          <button class="dashboard-action" type="button" onclick="goPage('budget-page',document.querySelector('[onclick*=budget]'))"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg> Crear presupuesto</button>
         </div>
       </div>
       <div class="stats-row">
-        <div class="stat-card" onclick="goPage('agenda-page',document.querySelector('[onclick*=agenda]'))"><div class="stat-icon">📅</div><div class="stat-label">Citas hoy</div><div class="stat-value" id="dash-today" style="color:var(--blue)">0</div><div class="stat-meta">Agenda programada</div><span class="stat-go">↗</span></div>
-        <div class="stat-card" onclick="goPage('list-page',document.querySelector('[onclick*=list-page]'))"><div class="stat-icon">👥</div><div class="stat-label">Pacientes</div><div class="stat-value" id="dash-total">0</div><div class="stat-meta">Expedientes activos</div><span class="stat-go">↗</span></div>
-        <div class="stat-card" onclick="goPage('reporte-page',document.querySelector('[onclick*=reporte-page]'))"><div class="stat-icon">💳</div><div class="stat-label">Saldo pendiente</div><div class="stat-value" id="dash-owe" style="color:var(--red)">0</div><div class="stat-meta" id="dash-owe-meta">Cuentas por cobrar</div><span class="stat-go">↗</span></div>
-        <div class="stat-card" onclick="goPage('confirm-page',document.querySelector('[onclick*=confirm-page]'))"><div class="stat-icon">✅</div><div class="stat-label">Completadas hoy</div><div class="stat-value" id="dash-done" style="color:#248a3d">0</div><div class="stat-meta">Atenciones cerradas</div><span class="stat-go">↗</span></div>
+        <div class="stat-card" tabindex="0" role="button" onclick="goPage('agenda-page',document.querySelector('[onclick*=agenda]'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 15 2 2 4-4"/></svg></div><div class="stat-label">Citas hoy</div><div class="stat-value" id="dash-today" style="color:var(--blue)">0</div><div class="stat-meta">Agenda programada</div><span class="stat-go">↗</span></div>
+        <div class="stat-card" tabindex="0" role="button" onclick="goPage('list-page',document.querySelector('[onclick*=list-page]'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="stat-label">Pacientes</div><div class="stat-value" id="dash-total">0</div><div class="stat-meta">Expedientes activos</div><span class="stat-go">↗</span></div>
+        <div class="stat-card" tabindex="0" role="button" onclick="goPage('reporte-page',document.querySelector('[onclick*=reporte-page]'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div><div class="stat-label">Saldo pendiente</div><div class="stat-value" id="dash-owe" style="color:var(--red)">0</div><div class="stat-meta" id="dash-owe-meta">Cuentas por cobrar</div><span class="stat-go">↗</span></div>
+        <div class="stat-card" tabindex="0" role="button" onclick="goPage('confirm-page',document.querySelector('[onclick*=confirm-page]'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-label">Completadas hoy</div><div class="stat-value" id="dash-done" style="color:#248a3d">0</div><div class="stat-meta">Atenciones cerradas</div><span class="stat-go">↗</span></div>
       </div>
 
       <!-- ALERTAS OPERATIVAS DE LABORATORIO E INVENTARIO -->
@@ -8430,28 +8751,28 @@ html.dark .rx-cat-chip.active {
 
       <!-- HUB DE HERRAMIENTAS CLÍNICAS DIRECTAS -->
       <div class="dash-quick-hub" aria-label="Herramientas clínicas directas">
-        <button type="button" class="dash-hub-tile" onclick="goPage('rx-page',document.querySelector('[onclick*=rx-page]'))">
-          <span class="dash-hub-ico">💊</span>
+        <button type="button" class="dash-hub-tile" style="--hub-accent:var(--blue)" onclick="goPage('rx-page',document.querySelector('[onclick*=rx-page]'))">
+          <span class="dash-hub-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
           <span class="dash-hub-copy"><strong>Recetas</strong><span>Recetario libre y vademécum</span></span>
         </button>
-        <button type="button" class="dash-hub-tile" onclick="goPage('rad-page',document.getElementById('rad-nav'))">
-          <span class="dash-hub-ico">🩻</span>
+        <button type="button" class="dash-hub-tile" style="--hub-accent:#0284c7" onclick="goPage('rad-page',document.getElementById('rad-nav'))">
+          <span class="dash-hub-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="M12 6v2"/><path d="M12 16v2"/><path d="M6 12h2"/><path d="M16 12h2"/></svg></span>
           <span class="dash-hub-copy"><strong>Orden RX</strong><span>Estudios con folio</span></span>
         </button>
-        <button type="button" class="dash-hub-tile" onclick="goPage('ci-page',document.querySelector('[onclick*=ci-page]'))">
-          <span class="dash-hub-ico">✍️</span>
+        <button type="button" class="dash-hub-tile" style="--hub-accent:#0d9488" onclick="goPage('ci-page',document.querySelector('[onclick*=ci-page]'))">
+          <span class="dash-hub-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 17c1.5-2 3-2 4 0s2.5 0 4-2"/></svg></span>
           <span class="dash-hub-copy"><strong>Consentimientos</strong><span>Con firma digital</span></span>
         </button>
-        <button type="button" class="dash-hub-tile" onclick="goPage('just-page',document.getElementById('just-nav'))">
-          <span class="dash-hub-ico">🏥</span>
+        <button type="button" class="dash-hub-tile" style="--hub-accent:#059669" onclick="goPage('just-page',document.getElementById('just-nav'))">
+          <span class="dash-hub-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg></span>
           <span class="dash-hub-copy"><strong>Justificantes</strong><span>Constancia de asistencia</span></span>
         </button>
-        <button type="button" class="dash-hub-tile" onclick="goPage('lab-page',document.getElementById('lab-nav'))">
-          <span class="dash-hub-ico">🧪</span>
+        <button type="button" class="dash-hub-tile" style="--hub-accent:#d97706" onclick="goPage('lab-page',document.getElementById('lab-nav'))">
+          <span class="dash-hub-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg></span>
           <span class="dash-hub-copy"><strong>Laboratorio</strong><span>Prótesis y guardas</span></span>
         </button>
-        <button type="button" class="dash-hub-tile" onclick="goPage('inv-page',document.getElementById('inv-nav'))">
-          <span class="dash-hub-ico">📦</span>
+        <button type="button" class="dash-hub-tile" style="--hub-accent:#0369a1" onclick="goPage('inv-page',document.getElementById('inv-nav'))">
+          <span class="dash-hub-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
           <span class="dash-hub-copy"><strong>Inventario</strong><span>Stock y caducidades</span></span>
         </button>
       </div>
@@ -8459,14 +8780,14 @@ html.dark .rx-cat-chip.active {
       <div class="dash-2col">
         <div class="card">
           <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
-            <span>📅 Citas de hoy</span>
+            <span><span class="ct-badge-ico" style="--ct-c:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Citas de hoy</span>
             <button class="btn btn-primary btn-xs" onclick="goPage('agenda-page',document.querySelector('[onclick*=agenda]'))">Ver agenda →</button>
           </div>
           <div id="dash-today-list"><div class="empty" style="padding:20px 10px"><div class="empty-icon">📅</div><p>No hay citas hoy</p></div></div>
         </div>
         <div class="card">
           <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
-            <span>💳 Saldos pendientes</span>
+            <span><span class="ct-badge-ico" style="--ct-c:var(--red,#e11d48)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>Saldos pendientes</span>
             <span id="dash-owe-total-badge" class="badge b-red" style="display:none;font-size:.72rem"></span>
           </div>
           <div id="dash-owe-list"><div class="empty" style="padding:20px 10px"><div class="empty-icon">✅</div><p>Todo al corriente</p></div></div>
@@ -8476,7 +8797,7 @@ html.dark .rx-cat-chip.active {
       <div class="dash-bottom-grid">
         <div class="card">
           <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
-            <span>🗓️ Próximas citas</span>
+            <span><span class="ct-badge-ico" style="--ct-c:#0284c7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>Próximas citas</span>
             <button class="btn btn-ghost btn-xs" onclick="goPage('confirm-page',document.querySelector('[onclick*=confirm-page]'))">Confirmar →</button>
           </div>
           <div id="dash-upcoming-list"><div class="empty" style="padding:16px 10px"><div class="empty-icon">🗓️</div><p>Sin próximas citas</p></div></div>
@@ -8484,7 +8805,7 @@ html.dark .rx-cat-chip.active {
 
         <div class="card">
           <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
-            <span>👥 Expedientes recientes</span>
+            <span><span class="ct-badge-ico" style="--ct-c:#0d9488"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Expedientes recientes</span>
             <button class="btn btn-ghost btn-xs" onclick="goPage('list-page',document.querySelector('[onclick*=list-page]'))">Ver todos →</button>
           </div>
           <div id="dash-recent-patients"><div class="empty" style="padding:16px 10px"><div class="empty-icon">👥</div><p>Sin pacientes</p></div></div>
@@ -8493,7 +8814,7 @@ html.dark .rx-cat-chip.active {
         <!-- CUMPLEAÑOS -->
         <div class="card">
           <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
-            <span>🎂 Cumpleaños</span>
+            <span><span class="ct-badge-ico" style="--ct-c:#d97706"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg></span>Cumpleaños</span>
             <div class="bday-filter">
               <button class="bday-filter-btn active" id="bday-btn-week" onclick="setBdayFilter('week')">Esta semana</button>
               <button class="bday-filter-btn" id="bday-btn-month" onclick="setBdayFilter('month')">Este mes</button>
@@ -8653,14 +8974,14 @@ html.dark .rx-cat-chip.active {
     <!-- LIST PAGE -->
     <div id="list-page" class="page">
       <div class="stats-row">
-        <div class="stat-card"><div class="stat-icon">🧑‍⚕️</div><div class="stat-label">Total</div><div class="stat-value" id="st-total">0</div></div>
-        <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-label">Alergias</div><div class="stat-value" id="st-allergy" style="color:var(--red)">0</div></div>
-        <div class="stat-card"><div class="stat-icon">🚬</div><div class="stat-label">Fuman/Vapean</div><div class="stat-value" id="st-smoke" style="color:var(--orange)">0</div></div>
-        <div class="stat-card"><div class="stat-icon">💊</div><div class="stat-label">Enf. sistémica</div><div class="stat-value" id="st-sys" style="color:var(--blue)">0</div></div>
+        <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="stat-label">Total</div><div class="stat-value" id="st-total">0</div></div>
+        <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="stat-label">Alergias</div><div class="stat-value" id="st-allergy" style="color:var(--red)">0</div></div>
+        <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div><div class="stat-label">Fuman/Vapean</div><div class="stat-value" id="st-smoke" style="color:var(--orange)">0</div></div>
+        <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div><div class="stat-label">Enf. sistémica</div><div class="stat-value" id="st-sys" style="color:var(--blue)">0</div></div>
       </div>
       <div class="list-controls">
         <div class="search-wrap">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></span>
           <input type="text" id="q-search" placeholder="Buscar nombre, ciudad, condición…" oninput="filterList()">
         </div>
         <select class="filter-sel" id="q-city" onchange="filterList()">
@@ -16084,6 +16405,8 @@ var APPEARANCE_DEFAULTS = {
 };
 
 var APPEARANCE_PRESETS = {
+  promax:     {color:'#0f4c81',appearanceBg:'#f3f7fa',appearanceCard:'#ffffff',appearanceSidebar:'#0b192c',appearanceText:'#0f172a',appearanceHeroA:'#071526',appearanceHeroB:'#0d5c63'},
+  promaxDark: {color:'#0ea5e9',appearanceBg:'#07101c',appearanceCard:'#0f1b2d',appearanceSidebar:'#050b14',appearanceText:'#f1f5f9',appearanceHeroA:'#040913',appearanceHeroB:'#0d4f58'},
   apple:     {color:'#0071e3',appearanceBg:'#f5f5f7',appearanceCard:'#ffffff',appearanceSidebar:'#141720',appearanceText:'#1d1d1f',appearanceHeroA:'#090d16',appearanceHeroB:'#162847'},
   midnight:  {color:'#0a84ff',appearanceBg:'#05070b',appearanceCard:'#151821',appearanceSidebar:'#0d1017',appearanceText:'#f5f5f7',appearanceHeroA:'#02040a',appearanceHeroB:'#0b2f55'},
   rose:      {color:'#d92d73',appearanceBg:'#fff5f8',appearanceCard:'#fdebf1',appearanceSidebar:'#30131f',appearanceText:'#29151d',appearanceHeroA:'#280b18',appearanceHeroB:'#8b2950'},
@@ -16199,11 +16522,11 @@ function applyAppearance() {
   root.style.setProperty('--card', appearanceValue('appearanceCard'));
   root.style.setProperty('--ink', appearanceValue('appearanceText'));
   var darkCard=isDarkAppearance(appearanceValue('appearanceCard'));
-  root.style.setProperty('--ink-2', darkCard?'#e5e5ea':'#3a3a3c');
-  root.style.setProperty('--ink-3', darkCard?'#aeaeb2':'#6e6e73');
-  root.style.setProperty('--ink-4', darkCard?'#74747a':'#98989f');
-  root.style.setProperty('--border', darkCard?'rgba(255,255,255,.10)':'rgba(0,0,0,.075)');
-  root.style.setProperty('--border-med', darkCard?'rgba(255,255,255,.16)':'rgba(0,0,0,.12)');
+  root.style.setProperty('--ink-2', darkCard?'#e6ecf4':'#2c3545');
+  root.style.setProperty('--ink-3', darkCard?'#a9b4c4':'#526071');
+  root.style.setProperty('--ink-4', darkCard?'#788496':'#8592a3');
+  root.style.setProperty('--border', darkCard?'rgba(255,255,255,.10)':'rgba(15,23,42,.075)');
+  root.style.setProperty('--border-med', darkCard?'rgba(255,255,255,.16)':'rgba(15,23,42,.125)');
   root.setAttribute('data-font', appearanceValue('appearanceFont'));
   var surf = appearanceValue('appearanceSurface');
   document.body.classList.remove('surface-glass', 'surface-soft', 'surface-crisp');
@@ -16295,7 +16618,7 @@ function applyAppearancePreset(name) {
   var hex=document.getElementById('cfg-color-hex');if(hex)hex.textContent=cfg.color;
   fillAppearanceControls();applyColor(cfg.color);applyAppearance();
   persistAppearanceCfg();
-  var presetLabels={apple:'Apple',midnight:'Medianoche',rose:'Rosa',emerald:'Esmeralda',warm:'Cálido',lavender:'Lavanda',oceanic:'Oceánico',champagne:'Champagne',obsidian:'Obsidiana',sage:'Salvia'};
+  var presetLabels={promax:'Clínica Pro',promaxDark:'Clínica Noche',apple:'Apple',midnight:'Medianoche',rose:'Rosa',emerald:'Esmeralda',warm:'Cálido',lavender:'Lavanda',oceanic:'Oceánico',champagne:'Champagne',obsidian:'Obsidiana',sage:'Salvia'};
   showToast('🎨 Tema ' + (presetLabels[name] || name) + ' guardado', 'green');
 }
 
@@ -22660,7 +22983,7 @@ function renderBdayList() {
 // AVISO DE ACTUALIZACIÓN — una vez por sesión o permanentemente si se elige
 // “No volver a mostrar” en este dispositivo.
 // ══════════════════════════════════════════════════════════
-var UPDATE_NOTICE_VERSION = 'dental_update_2026_11_27_studio_v7';
+var UPDATE_NOTICE_VERSION = 'dental_update_2026_11_30_studio_v7_5';
 var _updateNoticeScheduled = false;
 var _updateNoticeShownThisSession = false;
 var _updateNoticeAcknowledged = false;
@@ -30769,6 +31092,8 @@ window.addEventListener('resize', function() {
       <div class="settings-section">
         <div class="settings-section-title">🎨 Editor visual completo</div>
         <div class="appearance-presets">
+          <button type="button" class="appearance-preset" data-preset="promax" onclick="applyAppearancePreset('promax')"><span style="background:linear-gradient(135deg,#0f4c81,#0d9488)"></span>Clínica Pro</button>
+          <button type="button" class="appearance-preset" data-preset="promaxDark" onclick="applyAppearancePreset('promaxDark')"><span style="background:linear-gradient(135deg,#08111e,#14b8a6)"></span>Clínica Noche</button>
           <button type="button" class="appearance-preset" data-preset="apple" onclick="applyAppearancePreset('apple')"><span style="background:linear-gradient(135deg,#f5f5f7,#0071e3)"></span>Apple</button>
           <button type="button" class="appearance-preset" data-preset="midnight" onclick="applyAppearancePreset('midnight')"><span style="background:linear-gradient(135deg,#05070b,#0a84ff)"></span>Medianoche</button>
           <button type="button" class="appearance-preset" data-preset="rose" onclick="applyAppearancePreset('rose')"><span style="background:linear-gradient(135deg,#fff5f8,#d92d73)"></span>Rosa</button>
@@ -31646,15 +31971,15 @@ window.addEventListener('resize', function() {
       <div id="help-no-results" style="display:none;text-align:center;padding:50px 20px;color:var(--ink-3)"><div style="font-size:2rem;margin-bottom:8px">🔎</div>No encontramos ese tema. Prueba con otra palabra.</div>
 
       <section id="h-novedades" style="margin-bottom:28px">
-        <h3>✨ Novedades — Edición Studio (Noviembre 2026)</h3>
+        <h3>✨ Novedades — Edición Studio v7.5 (Noviembre 2026)</h3>
         <div style="display:grid;gap:14px;margin-top:12px;font-size:.85rem;line-height:1.55">
-          <div><h4>🎨 Nueva interfaz Studio, 10 temas y estilo independiente por dispositivo</h4><p>Toca el botón <strong>🎨 Estilo</strong> en la barra superior para cambiar al instante entre 10 temas visuales, 6 tipografías y 3 acabados de tarjetas. Tu estilo visual se guarda por separado en tu computadora y en tu celular para que puedas usar modo claro en uno y oscuro en otro sin que se sobreescriban.</p></div>
-          <div><h4>🧭 Barra lateral vectorial colapsable y buscador rápido (Ctrl + K)</h4><p>La nueva navegación lateral incluye íconos vectoriales, botón para contraerla a modo compacto con etiquetas flotantes, vista completa optimizada en celular y el buscador <strong>Ctrl + K</strong> en la barra superior para saltar de inmediato a cualquier paciente o módulo.</p></div>
-          <div><h4>🏠 Pantalla de Inicio ejecutiva y renovación de sesión sin perder portada</h4><p>El tablero de Inicio ahora cuenta con portada panorámica mejorada, tarjetas ejecutivas alineadas, accesos directos a documentos clínicos, próximas citas y expedientes recientes, conservando tu foto de portada y logotipo al renovar la sesión de Google Drive.</p></div>
-          <div><h4>🩻 Emitir órdenes de radiografías con PDF automático y datos de contacto</h4><p>Abre <strong>Radiografías</strong>, selecciona al paciente, marca los estudios y el motivo clínico y pulsa <strong>Emitir orden</strong>. Se abrirá automáticamente el documento listo para imprimir o guardar como PDF incluyendo el teléfono/WhatsApp y correo configurados en <strong>Ajustes</strong> (los cuales ahora se guardan automáticamente al escribir).</p></div>
-          <div><h4>🦷 Del odontograma al presupuesto y plantillas editables</h4><p>En el odontograma adulto o pediátrico, selecciona una pieza y pulsa <strong>Planear tratamiento</strong> para enviarlo al plan y al presupuesto. Además, en <strong>Consentimientos</strong> e <strong>Indicaciones</strong> puedes pulsar <strong>Editar</strong> para personalizar tus textos tanto en impresiones como en envíos por WhatsApp.</p></div>
-          <div><h4>🪑 Agenda simultánea por Unidades (Sillón 1–4) y Doctores</h4><p>Al agendar o editar una cita puedes elegir la <strong>Unidad / Sillón</strong> y el <strong>Doctor</strong>. Si dos pacientes están en unidades distintas o con distinto doctor, el sistema permite agendarlos en el mismo horario mostrándolos en columnas paralelas y con filtros por sillón en la cabecera de la Agenda.</p></div>
-          <div><h4>✍️ Recetario Médico Libre / Directo (Carta y Media Carta)</h4><p>En la parte superior de <strong>Recetas</strong> (o pulsando <strong>☤ Recetas médicas</strong> dentro del expediente del paciente) puedes escribir la receta libremente como en un recetario físico, usar atajos rápidos, elegir formato <strong>Media Carta</strong> o <strong>Carta</strong>, imprimir/guardar en PDF o enviarla por WhatsApp, quedando guardada en el historial del paciente.</p></div>
+          <div><h4>🛡️ Bóveda Médico-Legal y Firma Digital Táctil en Consentimientos, Recetas, Controles e Historia Clínica</h4><p>Tus pacientes ahora pueden firmar con el dedo, Apple Pencil o mouse en <strong>Consentimientos Informados, Historia Clínica, Recetas, Indicaciones Postoperatorias y Controles de Ortodoncia / Seguimiento</strong>. Cada documento emitido o firmado guarda una copia inmutable en la tarjeta <strong>🛡️ Respaldo médico-legal</strong> dentro del expediente del paciente lista para ver o descargar en PDF.</p></div>
+          <div><h4>⭐ Plantillas de "Mis Recetas" Personalizadas + ✍️ Recetario Médico Libre</h4><p>En <strong>Recetas médicas</strong> usa el botón <strong>⭐ ＋ Agregar receta personalizada</strong> (o el filtro <strong>⭐ Mis recetas</strong>) para crear tus propios protocolos con las indicaciones exactas como te gustan. También puedes redactar libremente en el <strong>Recetario Médico Directo</strong> (Media Carta o Carta) y guardarla como plantilla en 1 clic.</p></div>
+          <div><h4>🏷️ Descuentos por Tratamiento y General en Presupuestos + 💳 Planes de Mensualidades</h4><p>En <strong>Presupuestos</strong> puedes aplicar un <strong>% de descuento</strong> individual en cada tratamiento o un descuento general a todo el presupuesto; el documento impreso muestra <em>Subtotal regular, Descuento aplicado y Total final</em>. Además, en <strong>Pagos y abonos</strong> del expediente puedes activar <strong>Planes de mensualidades</strong> para cobrar cada mes en un clic directo a Caja.</p></div>
+          <div><h4>🔬 Endodoncia: Tabla de Conductometría Separada por Conductos</h4><p>Dentro de <strong>Especialidades → Endodoncia</strong> ahora cuentas con una tabla estructurada por conductos individuales (<em>MV, MV2, DV, P, ML, D, Único…</em>) para registrar por separado <strong>Longitud de trabajo, Lima maestra (LAM), Cono maestro y Referencia anatómica</strong>, con plantillas rápidas de anatomía dental.</p></div>
+          <div><h4>🔍 Buscador Inteligente Sin Tildes y Protección Anti-Duplicados</h4><p>Todos los buscadores (<strong>Agenda, Pacientes, Presupuestos, Recetas, Recibos y Ctrl+K</strong>) ahora encuentran nombres con o sin tildes/diéresis (ej. <em>"ivan" ↔ "Iván"</em>) y palabras salteadas, avisándote si intentas registrar un paciente que ya existe para evitar duplicar historias clínicas.</p></div>
+          <div><h4>🧪 Laboratorio Dental, 📦 Inventario con Alertas, 🏥 Justificantes y 🎙️ Dictado por Voz</h4><p>Nuevos módulos en el menú lateral para controlar trabajos enviados al <strong>Laboratorio Dental</strong> (con alertas en Inicio si el paciente tiene cita próxima), <strong>Inventario Dental</strong> con avisos de stock bajo y caducidad, generador de <strong>Justificantes Médicos</strong> oficiales y botones <strong>🎤 Dictar</strong> en notas clínicas.</p></div>
+          <div><h4>🪑 Agenda Multi-Unidad (1–4), 📸 Antes/Después con tu Marca y 🎨 10 Temas Independientes</h4><p>Agenda citas simultáneas en distintas unidades y doctores, exporta comparativas <strong>Antes y Después</strong> con el logotipo y datos de tu clínica para redes sociales, y personaliza 10 temas y 6 tipografías de manera independiente entre tu computadora y tu celular.</p></div>
           <div style="padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--border)"><strong>💡 ¿Sugerencias o nuevas mejoras?</strong> Si deseas proponer alguna mejora o función para futuras actualizaciones, envía un correo a <a href="mailto:dracostahector@gmail.com" style="color:var(--blue);font-weight:700">dracostahector@gmail.com</a>.</div>
         </div>
       </section>
