@@ -335,40 +335,70 @@ tbody tr:hover td { background: rgba(0,113,227,0.03); }
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .patient-header {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--r-xl); padding: 20px 24px;
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-radius: var(--r-xl); padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
   box-shadow: var(--sh-sm); margin-bottom: 14px;
 }
+.ph-top-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; width: 100%;
+}
+.ph-identity {
+  display: flex; align-items: center; gap: 14px; flex: 1 1 260px; min-width: 0;
+}
 .avatar {
-  width: 52px; height: 52px; border-radius: 50%;
+  width: 56px; height: 56px; border-radius: 50%;
   background: linear-gradient(145deg, #2997ff, #0071e3);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.15rem; font-weight: 700; color: #fff;
   flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,113,227,0.3);
-  letter-spacing: -.02em;
+  letter-spacing: -.02em; position: relative; overflow: hidden; cursor: pointer;
 }
-.ph-info { flex: 1 1 260px; min-width: 0; }
-.ph-info h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; overflow-wrap:anywhere; }
-.ph-info p  { font-size: .8rem; color: var(--ink-3); margin-top: 2px; }
+.avatar::after {
+  content: '📷'; position: absolute; inset: 0;
+  background: rgba(0,0,0,.48); display: flex; align-items: center; justify-content: center;
+  font-size: .95rem; opacity: 0; transition: opacity .16s;
+}
+.avatar:hover::after { opacity: 1; }
+#det-hc-number:empty { display: none !important; }
+.ph-info { flex: 1 1 200px; min-width: 0; }
+.ph-info h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; overflow-wrap:anywhere; }
+.ph-info p  { font-size: .8rem; color: var(--ink-3); margin-top: 3px; }
 .ph-actions {
-  width: 100%; margin-left: 68px; display: flex; gap: 8px;
-  flex-wrap: wrap; align-items: center;
+  display: flex; gap: 7px; flex-wrap: wrap; align-items: center; justify-content: flex-end;
 }
 .ph-actions .btn { white-space: nowrap; }
-.patient-modules-bar{width:calc(100% - 68px);margin-left:68px;padding-top:12px;border-top:1px solid var(--border);}
-.patient-modules-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.ph-more-wrap { position: relative; display: inline-flex; }
+.ph-more-menu {
+  display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 205px;
+  background: var(--card); border: 1px solid var(--border-med); border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.22); padding: 5px; z-index: 90;
+  flex-direction: column; gap: 2px;
+}
+.ph-more-menu.open { display: flex; }
+.ph-more-menu button {
+  width: 100%; border: none; background: transparent; color: var(--ink);
+  font: inherit; font-size: .78rem; font-weight: 600; text-align: left;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.ph-more-menu button:hover { background: var(--blue-pale); color: var(--blue); }
+.patient-modules-bar{width:100%;margin-left:0;padding-top:12px;border-top:1px solid var(--border);}
+.patient-modules-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
 .patient-modules-title{display:flex;align-items:center;gap:7px;font-size:.63rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);}
 .patient-modules-hint{font-size:.61rem;color:var(--ink-4);}
-.patient-modules-list{display:flex;flex-wrap:wrap;gap:6px;}
-.patient-module-pill{--module-color:var(--blue);--module-pale:var(--blue-pale);display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 9px;border:1px solid var(--border-med);border-radius:10px;background:var(--card);color:var(--ink-2);font:inherit;font-size:.67rem;font-weight:760;cursor:pointer;white-space:nowrap;transition:transform .14s,border-color .14s,background .14s;}
-.patient-module-pill:hover{transform:translateY(-2px);border-color:var(--module-color);background:var(--module-pale);color:var(--module-color);}
+.patient-modules-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.patient-modules-extra{display:none;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);}
+.patient-modules-extra.open{display:flex;}
+.patient-module-toggle{border-style:dashed;color:var(--blue);background:var(--blue-pale);border-color:color-mix(in srgb,var(--blue) 35%,var(--border-med));}
+.patient-module-pill{--module-color:var(--blue);--module-pale:var(--blue-pale);display:inline-flex;align-items:center;gap:6px;min-height:33px;padding:5px 9px;border:1px solid var(--border-med);border-radius:10px;background:var(--card);color:var(--ink-2);font:inherit;font-size:.68rem;font-weight:750;cursor:pointer;white-space:nowrap;transition:transform .14s,border-color .14s,background .14s;}
+.patient-module-pill:hover{transform:translateY(-1px);border-color:var(--module-color);background:var(--module-pale);color:var(--module-color);}
 .patient-module-pill.summary{background:linear-gradient(135deg,#5e5ce6,#0071e3);border-color:transparent;color:#fff;box-shadow:0 5px 13px rgba(94,92,230,.18);}
-.patient-module-icon{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--module-pale);color:var(--module-color);font-size:.72rem;}
+.patient-module-icon{width:21px;height:21px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--module-pale);color:var(--module-color);font-size:.72rem;}
 .patient-module-pill.summary .patient-module-icon{background:rgba(255,255,255,.18);color:#fff;}
-.patient-module-count{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--bg);color:var(--ink-4);display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:850;}
+.patient-module-count{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--bg);color:var(--ink-4);display:flex;align-items:center;justify-content:center;font-size:.54rem;font-weight:850;}
 .patient-module-pill.has-data .patient-module-count{background:var(--module-pale);color:var(--module-color);}
 .patient-module-pill.summary .patient-module-count{background:rgba(255,255,255,.18);color:#fff;}
-@media(max-width:760px){.patient-modules-bar{width:100%;margin-left:0}.patient-modules-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.patient-modules-list::-webkit-scrollbar{display:none}.patient-modules-hint{display:none}}
+@media(max-width:760px){.ph-actions{width:100%;justify-content:flex-start}.patient-modules-bar{width:100%;margin-left:0}.patient-modules-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.patient-modules-list::-webkit-scrollbar{display:none}.patient-modules-hint{display:none}}
 
 .alerts-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .alert-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 980px; font-size: .76rem; font-weight: 600; }
@@ -8359,6 +8389,78 @@ a:focus-visible {
   .page.active, .page.active * { opacity: 1 !important; }
   #app-privacy-footer, #studio-popover, #cmd-palette-overlay { display: none !important; }
 }
+/* ══ MEJORAS 2026: Moneda rápida, Odontograma multi-capa/ADA, Foto perfil, Agenda estatus/bloqueo, Adeudos realizados, Buscador inteligente, Fotos en presupuestos ══ */
+.quick-curr-bar{display:inline-flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--border-med);border-radius:var(--r-sm);padding:2px;flex-shrink:0}
+.quick-curr-btn{border:none;background:transparent;color:var(--ink-3);font-family:inherit;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:6px;cursor:pointer;transition:all .14s;white-space:nowrap}
+.quick-curr-btn:hover{color:var(--ink);background:var(--card)}
+.quick-curr-btn.active{background:var(--blue);color:#fff;box-shadow:0 1px 3px rgba(0,113,227,.25)}
+.quick-curr-more{border:none;background:transparent;color:var(--ink-3);font-family:inherit;font-size:.72rem;font-weight:700;padding:3px 4px;border-radius:6px;cursor:pointer;max-width:68px}
+.quick-curr-more:focus{outline:none}
+
+/* Odontograma: Selector de notación + capas múltiples */
+.odo-notation-toggle{display:inline-flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--border-med);border-radius:8px;padding:2px}
+.odo-notation-btn{border:none;background:transparent;color:var(--ink-3);font-family:inherit;font-size:.7rem;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;transition:all .14s}
+.odo-notation-btn.active{background:var(--blue);color:#fff}
+.odo-layers-wrap{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.odo-layer-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;font-size:.69rem;font-weight:700;border:1.5px solid transparent}
+.odo-layer-chip button{border:none;background:transparent;color:inherit;cursor:pointer;font-size:.72rem;line-height:1;padding:0 0 0 2px;opacity:.75}
+.odo-layer-chip button:hover{opacity:1}
+.odo-tooth-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:2px;min-height:10px}
+.odo-tooth-badge{width:7px;height:7px;border-radius:50%;border:1px solid rgba(0,0,0,.22);display:inline-block}
+.odo-whole-toggle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.odo-whole-chip{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;border:1px solid var(--border-med);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:.7rem;font-weight:650;cursor:pointer;transition:all .14s;text-align:left}
+.odo-whole-chip:hover{border-color:var(--blue)}
+.odo-whole-chip.active{background:var(--blue-pale);border-color:var(--blue);color:var(--blue);font-weight:750}
+
+/* Fotografía de perfil del paciente */
+.profile-photo-box{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-med);border-radius:var(--r-sm);margin-bottom:14px;flex-wrap:wrap}
+.profile-photo-preview{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2997ff,#0071e3);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;overflow:hidden;flex-shrink:0;border:2px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.profile-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.avatar{overflow:hidden;position:relative;cursor:pointer}
+.list-pat-cell{display:flex;align-items:center;gap:9px}
+.list-pat-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue-pale);color:var(--blue);font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;border:1px solid var(--blue-mid)}
+.list-pat-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Agenda: Estatus de flujo y bloqueo de citas */
+.cal-lock-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:var(--r-sm);border:1px solid var(--border-med);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s}
+.cal-lock-btn.locked{background:#fff4e5;border-color:#f59e0b;color:#b45309}
+.appt-status-select{padding:4px 8px;border-radius:999px;border:1px solid var(--border-med);font-family:inherit;font-size:.7rem;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer}
+.appt-lock-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:#fff4e5;color:#b45309;border:1px solid rgba(245,158,11,.35)}
+.cal-appt-locked{cursor:default !important}
+.cal-appt-locked .cal-resize-handle{display:none !important}
+
+/* Buscador inteligente de tratamientos (Presupuesto + Recibos) */
+.smart-search-wrap{position:relative;margin-bottom:10px}
+.smart-search-input{width:100%;padding:8px 32px 8px 32px;border:1.5px solid var(--border-med);border-radius:var(--r-sm);font-family:inherit;font-size:.82rem;background:var(--card);color:var(--ink);transition:border-color .15s}
+.smart-search-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.smart-search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.82rem;color:var(--ink-4);pointer-events:none}
+.smart-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--ink-4);cursor:pointer;font-size:.8rem;padding:2px 4px;display:none}
+.smart-search-dropdown{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--border-med);border-radius:var(--r-sm);box-shadow:0 10px 26px rgba(0,0,0,.14);max-height:220px;overflow-y:auto;z-index:80;display:none}
+.smart-search-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 11px;cursor:pointer;font-size:.8rem;border-bottom:1px solid var(--border)}
+.smart-search-opt:last-child{border-bottom:none}
+.smart-search-opt:hover{background:var(--blue-pale);color:var(--blue)}
+.smart-search-opt small{color:var(--ink-3);font-weight:700;white-space:nowrap}
+
+/* Presupuesto: Arrastrar / agregar fotos y Rx del radiovisiógrafo */
+.budget-photos-box{margin-bottom:10px;padding:11px;background:var(--bg);border:1px solid var(--border-med);border-radius:var(--r-sm)}
+.budget-photos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.budget-photos-title{font-size:.76rem;font-weight:750;color:var(--ink)}
+.budget-dropzone{border:1.5px dashed var(--blue-mid);border-radius:10px;background:var(--card);padding:14px 10px;text-align:center;cursor:pointer;transition:all .16s;color:var(--ink-3);font-size:.75rem}
+.budget-dropzone:hover,.budget-dropzone.drag-over{border-color:var(--blue);background:var(--blue-pale);color:var(--blue)}
+.budget-photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:9px}
+.budget-photo-card{position:relative;background:var(--card);border:1px solid var(--border-med);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.budget-photo-card img{width:100%;height:74px;object-fit:cover;display:block;background:#111}
+.budget-photo-cap{border:none;border-top:1px solid var(--border);padding:4px 6px;font-family:inherit;font-size:.66rem;background:var(--card);color:var(--ink);width:100%}
+.budget-photo-cap:focus{outline:none;background:var(--blue-pale)}
+.budget-photo-del{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(0,0,0,.68);color:#fff;font-size:.68rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.budget-photo-del:hover{background:#ff3b30}
+.bdoc-photos{margin-top:13px;border:1px solid #d9e6f7;border-radius:10px;padding:11px 12px;background:#fafcff}
+.bdoc-photos-title{font-size:.73rem;font-weight:700;color:#0071e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.bdoc-photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.bdoc-photo-item{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff;break-inside:avoid}
+.bdoc-photo-item img{width:100%;height:120px;object-fit:contain;background:#0f172a;display:block}
+.bdoc-photo-item .cap{padding:5px 7px;font-size:.68rem;color:#475569;text-align:center;font-weight:600}
 </style>
 </head>
 <body>
@@ -8431,47 +8533,47 @@ a:focus-visible {
       <div style="width:56px;height:56px;flex:0 0 auto;border-radius:16px;background:linear-gradient(145deg,var(--blue,#0071e3),#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-size:1.65rem;box-shadow:0 12px 26px -6px color-mix(in srgb,var(--blue,#0071e3) 45%,transparent)">✨</div>
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-          <span style="font-size:.65rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Gran actualización online</span>
-          <span style="font-size:.62rem;font-weight:800;color:var(--ink-3);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:999px">EDICIÓN STUDIO v7.5 · NOV 2026</span>
+          <span style="font-size:.65rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Nueva actualización disponible</span>
+          <span style="font-size:.62rem;font-weight:800;color:var(--ink-3);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:999px">EDICIÓN STUDIO v7.6 · DIC 2026</span>
         </div>
-        <h2 id="update-notice-title" style="font-size:1.38rem;line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.025em">¡Nuevas funciones clínicas, firmas legales y mejoras pedidas por colegas!</h2>
+        <h2 id="update-notice-title" style="font-size:1.38rem;line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.025em">¡Fotos y Rx en presupuestos, odontograma FDI/EUA multi-capa, moneda MXN/USD y más!</h2>
       </div>
     </div>
 
-    <p style="font-size:.85rem;color:var(--ink-2);line-height:1.55;margin:0 0 14px">Integramos todas las herramientas nuevas y las sugerencias que nos enviaron para hacer tu consulta mucho más rápida, completa y protegida en computadora, tablet y celular:</p>
+    <p style="font-size:.85rem;color:var(--ink-2);line-height:1.55;margin:0 0 14px">Incorporamos las mejoras más solicitadas por colegas para trabajar más rápido, con mayor precisión clínica y mejor control de citas, moneda y adeudos:</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:10px;margin-bottom:16px">
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🛡️ Bóveda Médico-Legal y Firma Digital en Pantalla</strong>
-        <span style="color:var(--ink-2)">Firma táctil o con mouse en <b>Consentimientos, Historia Clínica, Recetas, Indicaciones y Controles de Ortodoncia/Seguimiento</b>. Todo queda respaldado con copia inmutable en el expediente del paciente.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">📸 Fotos y Radiografías (Rx) en Presupuestos</strong>
+        <span style="color:var(--ink-2)">Arrastra, selecciona o pega con <b>Ctrl/Cmd+V</b> fotos clínicas o Rx del radiovisiógrafo al generar un presupuesto. Se muestran en la vista previa, se guardan en el historial y salen listas al imprimir o exportar en PDF.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">⭐ Plantillas de "Mis Recetas" + ✍️ Recetario Libre</strong>
-        <span style="color:var(--ink-2)">Agrega y guarda tus propias <b>recetas personalizadas</b> con todas tus indicaciones favoritas, o redacta directo como en recetario físico (Media Carta o Carta) para PDF y WhatsApp.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">💱 Cambio Rápido de Moneda (MXN / USD)</strong>
+        <span style="color:var(--ink-2)">Alterna entre <b>pesos (MXN), dólares (USD)</b> u otras divisas en 1 clic desde la barra superior o dentro de Presupuestos, ideal para consultorios en frontera o pacientes internacionales.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🏷️ Descuentos en Presupuestos (%) + 💳 Mensualidades</strong>
-        <span style="color:var(--ink-2)">Muestra <b>Subtotal, % de Descuento, Ahorro y Total final</b> por tratamiento o general en tus presupuestos, y controla planes de mensualidades con cobro en 1 clic directo a Caja.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🦷 Odontograma FDI / Universal (EUA) + Multi-Capa</strong>
+        <span style="color:var(--ink-2)">Cambia entre <b>FDI (11–48) y Universal / EUA (1–32)</b> sin perder datos. Ahora puedes <b>acumular condiciones en el mismo diente</b> (ej. Endodoncia + Corona) sin que una borre a la otra.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔬 Endodoncia: Conductometría Separada por Conductos</strong>
-        <span style="color:var(--ink-2)">Nueva tabla individual por conducto (<b>MV, MV2, DV, P, ML, D…</b>) para anotar por separado <b>Longitud de trabajo, Lima maestra, Cono maestro y Referencia</b> con plantillas en 1 clic.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🩺 8 Nuevos Diagnósticos en el Odontograma</strong>
+        <span style="color:var(--ink-2)">Se añadieron: <b>Caries incipiente, Resto radicular, Sarro (cálculo dental), Absceso, Atrición, Abrasión, Incrustación y Fluorosis dental</b>.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔍 Buscador Inteligente Sin Tildes + Anti-Duplicados</strong>
-        <span style="color:var(--ink-2)">Busca en Agenda, Pacientes, Presupuestos y <b>Ctrl+K</b> con o sin acentos (<i>"ivan" ↔ "Iván"</i>) o palabras salteadas, con alerta automática para evitar crear 2 historias clínicas del mismo paciente.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">📅 Estatus de Citas + 🔒 Bloqueo Anti-Movimientos</strong>
+        <span style="color:var(--ink-2)">Controla el flujo de pacientes con <b>Confirmado, En espera, En atención y Finalizado</b>. Además, las citas ahora cuentan con <b>bloqueo global y fijación individual (📌)</b> para evitar moverlas por error al hacer clic.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🧪 Laboratorio Dental + 📦 Inventario + 🏥 Justificantes</strong>
-        <span style="color:var(--ink-2)">Control de trabajos de laboratorio con alertas en Inicio antes de la cita, inventario con avisos de stock bajo/caducidad y generador oficial de constancias y justificantes médicos.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">💰 Adeudos Solo por Tratamientos Realizados</strong>
+        <span style="color:var(--ink-2)">Elaborar un presupuesto ya <b>no genera deuda automática</b>. El saldo pendiente se calcula únicamente al marcar tratamientos como <b>realizados (✓)</b>, diferenciando claramente lo presupuestado de lo ejecutado.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🪑 Agenda Multi-Unidad (1–4) + 📸 Antes/Después + 🎙️ Voz</strong>
-        <span style="color:var(--ink-2)">Agenda pacientes en el mismo horario en distintas unidades y doctores, descarga fotos <b>Antes y Después con tu marca</b> y dicta notas clínicas por micrófono.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔍 Buscador Inteligente en Presupuestos y Recibos</strong>
+        <span style="color:var(--ink-2)">Escribe el nombre de cualquier tratamiento o concepto para filtrarlo al instante y agregarlo en 1 clic al elaborar presupuestos o generar recibos, sin desplazarte por toda la lista.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🎨 10 Temas Independientes, Barra SVG y Autoguardado</strong>
-        <span style="color:var(--ink-2)">Tu tema en la compu y en el celular son independientes, portada estable al renovar la sesión de 60 min y autoguardado automático de tus datos en órdenes Rx y documentos.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">👤 Foto de Perfil del Paciente + Ficha Reordenada</strong>
+        <span style="color:var(--ink-2)">Agrega fotografía de perfil a cada expediente (visible también en la lista de pacientes) y disfruta una <b>cabecera del expediente más limpia</b> con menú de documentos y especialidades colapsables.</span>
       </div>
     </div>
 
@@ -8655,6 +8757,13 @@ a:focus-visible {
       <button id="pwa-install-btn" onclick="installPWA()" style="display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--r-sm);background:var(--blue-pale);border:1.5px solid var(--blue-mid);color:var(--blue);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit">
         <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Instalar app
       </button>
+      <div class="quick-curr-bar no-print" id="topbar-currency-bar" title="Cambiar moneda rápidamente (MXN / USD)">
+        <button type="button" class="quick-curr-btn" data-curr="MXN" onclick="quickSetCurrency('MXN')">🇲🇽 MXN</button>
+        <button type="button" class="quick-curr-btn" data-curr="USD" onclick="quickSetCurrency('USD')">🇺🇸 USD</button>
+        <select id="quick-currency-sel" class="quick-curr-more" aria-label="Otra moneda" onchange="if(this.value)quickSetCurrency(this.value)">
+          <option value="">Más…</option>
+        </select>
+      </div>
       <button id="studio-style-btn" type="button" onclick="toggleStudioPopover(event)" title="Personalizar tema y tipografía" aria-label="Personalizar tema y tipografía" aria-expanded="false"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9Z"/></svg> <span>Estilo</span></button>
       <button id="desktop-help-btn" onclick="openHelp()" title="Abrir ayuda y tutorial" aria-label="Abrir ayuda y tutorial"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> <span>Ayuda</span></button>
       <button class="btn btn-primary" id="btn-add" onclick="openAddForm()"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Nuevo paciente</button>
@@ -8865,6 +8974,7 @@ a:focus-visible {
                   <option value="">Todos los doctores</option>
                 </select>
               </label>
+              <button type="button" id="cal-lock-toggle-btn" class="cal-lock-btn locked" onclick="toggleAgendaGlobalLock()" title="Evita mover o modificar citas accidentalmente al hacer clic">🔒 Citas fijadas</button>
               <span class="cal-multi-hint">✓ Permite agendar pacientes a la misma hora en distinta unidad o distinto doctor</span>
             </div>
             <!-- Month view -->
@@ -9013,7 +9123,13 @@ a:focus-visible {
     <!-- BUDGET PAGE -->
     <div id="budget-page" class="page">
       <div class="card" style="margin-bottom:14px">
-        <div class="card-title">Seleccionar paciente</div>
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span>Seleccionar paciente</span>
+          <div class="quick-curr-bar" title="Moneda del presupuesto">
+            <button type="button" class="quick-curr-btn" data-curr="MXN" onclick="quickSetCurrency('MXN')">🇲🇽 MXN</button>
+            <button type="button" class="quick-curr-btn" data-curr="USD" onclick="quickSetCurrency('USD')">🇺🇸 USD</button>
+          </div>
+        </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <div style="position:relative;min-width:280px;max-width:380px">
             <input type="text" id="budget-patient-search" placeholder="🔍 Buscar o elegir paciente…" autocomplete="off"
@@ -9054,6 +9170,11 @@ a:focus-visible {
               <input type="number" id="ctx-price" placeholder="Precio $" style="width:100px">
               <button class="btn btn-primary btn-sm" onclick="addCustomTx()">Agregar</button>
             </div>
+            <div class="smart-search-wrap">
+              <span class="smart-search-ico">🔍</span>
+              <input type="text" id="budget-catalog-search" class="smart-search-input" placeholder="Buscar tratamiento o concepto (ej. resina, endodoncia, corona)…" autocomplete="off" oninput="filterBudgetCatalog(this.value)">
+              <button type="button" id="budget-catalog-search-clear" class="smart-search-clear" onclick="clearBudgetCatalogSearch()" title="Limpiar búsqueda">✕</button>
+            </div>
             <div id="catalog-container"></div>
           </div>
         </div>
@@ -9090,6 +9211,22 @@ a:focus-visible {
                 <div class="budget-visits-help">Describe qué se realizará y cuánto corresponde en cada cita. Se numeran automáticamente.</div>
                 <div id="budget-visits-list"><div class="budget-visit-empty">Sin citas agregadas</div></div>
                 <div id="budget-visits-total" class="budget-visits-total" style="display:none"></div>
+              </div>
+              <div class="budget-photos-box">
+                <div class="budget-photos-head">
+                  <span class="budget-photos-title">📸 Fotos y Rx del radiovisiógrafo <span style="font-weight:500;color:var(--ink-3)">(opcional)</span></span>
+                  <button type="button" class="btn btn-ghost btn-xs" onclick="document.getElementById('budget-photo-input').click()">＋ Agregar</button>
+                </div>
+                <div id="budget-photo-dropzone" class="budget-dropzone"
+                  onclick="document.getElementById('budget-photo-input').click()"
+                  ondragover="budgetPhotoDragOver(event)"
+                  ondragleave="budgetPhotoDragLeave(event)"
+                  ondrop="budgetPhotoDrop(event)">
+                  <strong>Arrastra aquí fotos o radiografías (Rx)</strong><br>
+                  <span>o haz clic para seleccionar · también puedes pegar con Ctrl/Cmd+V</span>
+                </div>
+                <input type="file" id="budget-photo-input" accept="image/*" multiple style="display:none" onchange="handleBudgetPhotoFiles(this.files);this.value=''">
+                <div id="budget-photos-grid" class="budget-photos-grid" style="display:none"></div>
               </div>
               <div class="fg" style="margin-bottom:10px">
                 <label>Notas adicionales</label>
@@ -10032,27 +10169,41 @@ a:focus-visible {
       <button class="btn btn-ghost btn-sm no-print" onclick="showList()" style="margin-bottom:12px">← Volver</button>
       <div id="det-alerts" class="alerts-row"></div>
       <div class="patient-header">
-        <div class="avatar" id="det-avatar">—</div>
-        <div class="ph-info">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <h2 id="det-name">—</h2>
-            <span id="det-hc-number" style="font-size:.72rem;font-weight:700;color:var(--ink-4);background:var(--bg);border:1px solid var(--border-med);border-radius:12px;padding:2px 9px"></span>
-            <span id="det-doctor" style="font-size:.72rem;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:12px;padding:2px 9px">👨‍⚕️ Sin doctor asignado</span>
+        <div class="ph-top-row">
+          <div class="ph-identity">
+            <div class="avatar" id="det-avatar" onclick="triggerDetailProfilePhoto()" title="Clic para agregar o cambiar fotografía de perfil">—</div>
+            <input type="file" id="det-profile-photo-input" accept="image/*" style="display:none" onchange="handleDetailProfilePhoto(this)">
+            <div class="ph-info">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <h2 id="det-name">—</h2>
+                <span id="det-hc-number" style="font-size:.72rem;font-weight:700;color:var(--ink-4);background:var(--bg);border:1px solid var(--border-med);border-radius:12px;padding:2px 9px"></span>
+                <span id="det-doctor" style="font-size:.72rem;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:12px;padding:2px 9px">👨‍⚕️ Sin doctor asignado</span>
+              </div>
+              <p id="det-sub">—</p>
+            </div>
           </div>
-          <p id="det-sub">—</p>
-        </div>
-        <div class="ph-actions no-print">
-          <button class="btn btn-primary btn-sm" onclick="goToPatientBudget()">💰 Presupuesto</button>
-          <button class="btn btn-success btn-sm" onclick="openWA()">💬 WhatsApp</button>
-          <button class="btn btn-ghost btn-sm" onclick="openAviso()">🔒 Aviso priv.</button>
-          <button class="btn btn-ghost btn-sm" onclick="openSignatureForHC()">✍️ Firmar expediente</button>
-          <button class="btn btn-ghost btn-sm" onclick="printHistoriaClinica()">🖨️ Imprimir expediente</button>
-          <button class="btn btn-ghost btn-sm" onclick="openPhotoModule()">📸 Fotos</button>
-          <button class="btn btn-ghost btn-sm" onclick="editCurrent()">✏️ Editar</button>
+          <div class="ph-actions no-print">
+            <button class="btn btn-primary btn-sm" onclick="goToPatientBudget()">💰 Presupuesto</button>
+            <button class="btn btn-success btn-sm" onclick="openWA()">💬 WhatsApp</button>
+            <button class="btn btn-ghost btn-sm" onclick="openPhotoModule()">📸 Fotos</button>
+            <button class="btn btn-ghost btn-sm" onclick="editCurrent()">✏️ Editar</button>
+            <div class="ph-more-wrap" id="ph-more-wrap">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="togglePatientDocsMenu(event)">📄 Documentos ▾</button>
+              <div class="ph-more-menu" id="ph-docs-menu">
+                <button type="button" onclick="closePatientDocsMenu();openSignatureForHC()">✍️ Firmar expediente</button>
+                <button type="button" onclick="closePatientDocsMenu();printHistoriaClinica()">🖨️ Imprimir expediente</button>
+                <button type="button" onclick="closePatientDocsMenu();openAviso()">🔒 Aviso de privacidad</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="patient-modules-bar no-print">
-          <div class="patient-modules-head"><div class="patient-modules-title">✦ Módulos clínicos del paciente</div><div class="patient-modules-hint">Acceso directo · el número indica registros existentes</div></div>
+          <div class="patient-modules-head">
+            <div class="patient-modules-title">✦ Módulos clínicos del paciente</div>
+            <div class="patient-modules-hint">Los módulos con actividad aparecen arriba · el resto en Especialidades</div>
+          </div>
           <div class="patient-modules-list" id="patient-modules-list"></div>
+          <div class="patient-modules-extra" id="patient-modules-extra"></div>
         </div>
       </div>
       <div class="detail-grid" style="margin-bottom:14px">
@@ -10193,7 +10344,7 @@ a:focus-visible {
             Plan de tratamiento
             <span id="txp-progress" style="font-size:.72rem;font-weight:600;color:var(--ink-3)"></span>
           </div>
-          <div style="font-size:.7rem;color:var(--ink-3);margin:-5px 0 10px;line-height:1.45">Al completar un tratamiento se registra automáticamente en la producción del doctor activo.</div>
+          <div style="font-size:.7rem;color:var(--ink-3);margin:-5px 0 10px;line-height:1.45">Marca <strong>✓</strong> cada tratamiento al realizarlo para generar su adeudo y producción. Los tratamientos solo presupuestados no generan deuda hasta realizarse.</div>
           <div id="plan-findings"></div>
           <div id="txp-list" style="margin-bottom:12px;max-height:220px;overflow-y:auto"></div>
           <div style="display:flex;gap:6px;margin-bottom:6px">
@@ -10317,6 +10468,19 @@ a:focus-visible {
       <input type="hidden" id="fp-id">
       <div class="form-sec">
         <div class="form-sec-title">Datos Generales</div>
+        <div class="profile-photo-box no-print">
+          <div class="profile-photo-preview" id="fp-photo-preview">👤</div>
+          <div style="flex:1;min-width:180px">
+            <div style="font-size:.8rem;font-weight:700;color:var(--ink)">Fotografía de perfil del paciente</div>
+            <div style="font-size:.71rem;color:var(--ink-3);margin:2px 0 8px">Facilita identificar visualmente al paciente en su expediente y en la lista.</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-xs" onclick="document.getElementById('fp-photo-input').click()">📷 Elegir foto</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="fp-photo-clear-btn" style="display:none" onclick="clearFormProfilePhoto()">✕ Quitar</button>
+            </div>
+            <input type="file" id="fp-photo-input" accept="image/*" style="display:none" onchange="handleFormProfilePhoto(this)">
+            <input type="hidden" id="fp-photo-data" value="">
+          </div>
+        </div>
         <div class="fgrid">
           <div class="fg"><label>Nombre completo *</label><input type="text" id="fp-name" required></div>
           <div class="fg"><label>No. Expediente <span style="font-size:.7rem;color:var(--ink-3);font-weight:400">(opcional, para coincidir con tu archivo físico)</span></label><input type="text" id="fp-expediente" placeholder="Ej. 001, EXP-45…"></div>
@@ -10466,6 +10630,12 @@ a:focus-visible {
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3)">Tratamientos / conceptos</div><button class="btn btn-ghost btn-xs" onclick="receiptAddLine()">＋ Agregar concepto</button></div>
+      <div class="smart-search-wrap" id="receipt-smart-search-wrap">
+        <span class="smart-search-ico">🔍</span>
+        <input type="text" id="receipt-smart-search" class="smart-search-input" placeholder="Buscador inteligente: escribe un tratamiento para agregarlo al recibo…" autocomplete="off" oninput="renderReceiptSmartDropdown(this.value)" onfocus="renderReceiptSmartDropdown(this.value)">
+        <button type="button" id="receipt-smart-search-clear" class="smart-search-clear" onclick="clearReceiptSmartSearch()" title="Limpiar">✕</button>
+        <div id="receipt-smart-dropdown" class="smart-search-dropdown"></div>
+      </div>
       <datalist id="receipt-treatment-options"></datalist>
       <div id="receipt-lines"></div>
       <div style="display:flex;justify-content:flex-end;padding:10px 2px 14px;border-top:1px solid var(--border);margin-top:10px"><span style="font-size:.75rem;color:var(--ink-3);margin-right:12px">Total del recibo</span><strong id="receipt-draft-total" style="font-size:1.25rem">$0 MXN</strong></div>
@@ -11650,6 +11820,56 @@ function getCurrency() {
   var code = (typeof cfg !== 'undefined' && cfg.currency) ? cfg.currency : 'MXN';
   return CURRENCIES[code] || CURRENCIES['MXN'];
 }
+function syncQuickCurrencyUI() {
+  var code = (typeof cfg !== 'undefined' && cfg.currency) ? cfg.currency : 'MXN';
+  document.querySelectorAll('.quick-curr-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-curr') === code);
+  });
+  var moreSel = document.getElementById('quick-currency-sel');
+  if (moreSel) {
+    if (moreSel.options.length <= 1 && typeof CURRENCIES === 'object') {
+      Object.keys(CURRENCIES).forEach(function(k) {
+        if (k === 'MXN' || k === 'USD') return;
+        var opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = k + ' (' + CURRENCIES[k].symbol + ')';
+        moreSel.appendChild(opt);
+      });
+    }
+    moreSel.value = (code !== 'MXN' && code !== 'USD' && CURRENCIES[code]) ? code : '';
+  }
+  var cfgSel = document.getElementById('cfg-currency');
+  if (cfgSel && cfgSel.value !== code) cfgSel.value = code;
+}
+function quickSetCurrency(code) {
+  if (!code || !CURRENCIES[code]) return;
+  if (typeof cfg === 'undefined') return;
+  cfg.currency = code;
+  cfg._savedAt = Date.now();
+  try {
+    if (typeof GD !== 'undefined' && GD.saveCfg) GD.saveCfg();
+    else if (typeof appStorage !== 'undefined') appStorage.setItem('dental_cfg_v1', typeof serializeConfigForLocalStorage === 'function' ? serializeConfigForLocalStorage(cfg) : JSON.stringify(cfg));
+  } catch (e) {}
+  syncQuickCurrencyUI();
+  try { if (typeof buildCatalogUI === 'function') buildCatalogUI(); } catch (e) {}
+  try { if (typeof renderBudgetPanel === 'function') renderBudgetPanel(); } catch (e) {}
+  try { if (typeof renderDashboard === 'function') renderDashboard(); } catch (e) {}
+  try { if (typeof cajaRender === 'function' && document.getElementById('caja-page') && document.getElementById('caja-page').classList.contains('active')) cajaRender(); } catch (e) {}
+  try { if (typeof renderReceiptsPage === 'function' && document.getElementById('receipts-page') && document.getElementById('receipts-page').classList.contains('active')) renderReceiptsPage(); } catch (e) {}
+  try { if (typeof renderReportePage === 'function' && document.getElementById('reporte-page') && document.getElementById('reporte-page').classList.contains('active')) renderReportePage(); } catch (e) {}
+  try {
+    if (typeof curId !== 'undefined' && curId && typeof db !== 'undefined') {
+      var curPat = (db.patients || []).find(function(x){ return String(x.id) === String(curId); });
+      if (curPat) {
+        if (typeof renderTxp === 'function') renderTxp(curPat);
+        if (typeof renderPayments === 'function') renderPayments(curPat);
+        if (typeof renderPatientBudgetInDetail === 'function') renderPatientBudgetInDetail(curPat.id);
+      }
+    }
+  } catch (e) {}
+  if (typeof showToast === 'function') showToast('💱 Moneda cambiada a ' + CURRENCIES[code].label, 'green');
+}
+document.addEventListener('DOMContentLoaded', function() { setTimeout(syncQuickCurrencyUI, 120); });
 function formatWAPhone(rawPhone) {
   var rawStr = String(rawPhone || '').trim();
   var hasPlus = rawStr.charAt(0) === '+';
@@ -11954,7 +12174,7 @@ function renderList(ps) {
     tr.className = 'patient-mobile-card';
     tr.innerHTML = `
       <td data-label="HC" style="color:var(--ink-4);font-size:.72rem;font-weight:600;white-space:nowrap">${p.expediente ? '<span title="No. Expediente personalizado">'+p.expediente+'</span>' : p.hcNumber||'—'}</td>
-      <td data-label="Paciente"><strong style="font-weight:600">${p.name}</strong><div style="font-size:.66rem;color:${p.assignedDoctorId||p.assignedDoctorName?'var(--blue)':'var(--ink-4)'};margin-top:2px">👨‍⚕️ ${escapeHTML(patientDoctorLabel(p))}</div></td>
+      <td data-label="Paciente"><div class="list-pat-cell"><span class="list-pat-avatar">${p.profilePhoto ? '<img src="' + p.profilePhoto + '" alt="' + escapeHTML(p.name) + '">' : escapeHTML(ini(p.name))}</span><div><strong style="font-weight:600">${p.name}</strong><div style="font-size:.66rem;color:${p.assignedDoctorId||p.assignedDoctorName?'var(--blue)':'var(--ink-4)'};margin-top:2px">👨‍⚕️ ${escapeHTML(patientDoctorLabel(p))}</div></div></div></td>
       <td data-label="Ciudad" style="color:var(--ink-3)">${safe(p.residence)}</td>
       <td data-label="Edad" style="color:var(--ink-3)">${age !== null ? age + ' años' : '—'}</td>
       <td data-label="Alertas">${b}</td>
@@ -12113,7 +12333,11 @@ function invoiceStatusClass(status) {
 function _renderDetailBase(id) {
   const p = db.patients.find(x => x.id == id); if (!p) return;
   curId = p.id;
-  document.getElementById('det-avatar').textContent = ini(p.name);
+  var detAvatarEl = document.getElementById('det-avatar');
+  if (detAvatarEl) {
+    if (p.profilePhoto) detAvatarEl.innerHTML = '<img src="' + p.profilePhoto + '" alt="' + escapeHTML(p.name) + '">';
+    else detAvatarEl.textContent = ini(p.name);
+  }
   document.getElementById('det-name').textContent   = p.name;
   const age = calcAge(p.dob);
   document.getElementById('det-sub').textContent = [safe(p.occupation), safe(p.residence), age ? age + ' años' : ''].filter(x => x !== '—').join(' · ');
@@ -12652,7 +12876,71 @@ window.addEventListener('pagehide', function() {
   if (_patientDraftDirty && page && page.classList.contains('active')) _writePatientDraft('editing');
 });
 const fv = id => document.getElementById(id).value;
-function clearForm() { ['fp-name','fp-phone','fp-dob','fp-sex','fp-doctor','fp-curp','fp-city','fp-email','fp-rep-legal','fp-rep-parentesco','fp-occ','fp-social','fp-height','fp-weight','fp-wnote','fp-fiscal-rfc','fp-fiscal-name','fp-fiscal-zip','fp-fiscal-regime','fp-fiscal-use','fp-fiscal-email','fp-meds','fp-allergy','fp-supps','fp-smoke','fp-subst','fp-alc','fp-soda','fp-diet','fp-snacks','fp-other','fp-brush','fp-paste','fp-floss','fp-mouth','fp-dental','fp-cie10','fp-aviso-priv','fp-expediente'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; }); }
+function _compressImageToDataURL(file, maxDim, quality, cb) {
+  if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    var img = new Image();
+    img.onload = function() {
+      var w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      try { cb(canvas.toDataURL('image/jpeg', quality || 0.82)); }
+      catch (e) { cb(ev.target.result); }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function _renderFormProfilePhoto(dataUrl, name) {
+  var prev = document.getElementById('fp-photo-preview');
+  var hidden = document.getElementById('fp-photo-data');
+  var clearBtn = document.getElementById('fp-photo-clear-btn');
+  if (hidden) hidden.value = dataUrl || '';
+  if (prev) {
+    if (dataUrl) prev.innerHTML = '<img src="' + dataUrl + '" alt="Foto de perfil">';
+    else prev.textContent = name ? ini(name) : '👤';
+  }
+  if (clearBtn) clearBtn.style.display = dataUrl ? 'inline-flex' : 'none';
+}
+function handleFormProfilePhoto(input) {
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  _compressImageToDataURL(file, 260, 0.82, function(dataUrl) {
+    _renderFormProfilePhoto(dataUrl, fv('fp-name'));
+    _schedulePatientDraft();
+  });
+  input.value = '';
+}
+function clearFormProfilePhoto() {
+  _renderFormProfilePhoto('', fv('fp-name'));
+  _schedulePatientDraft();
+}
+function triggerDetailProfilePhoto() {
+  var inp = document.getElementById('det-profile-photo-input');
+  if (inp) inp.click();
+}
+function handleDetailProfilePhoto(input) {
+  var file = input && input.files && input.files[0];
+  if (!file || !curId) return;
+  var p = db.patients.find(function(x){ return String(x.id) === String(curId); });
+  if (!p) return;
+  _compressImageToDataURL(file, 260, 0.82, function(dataUrl) {
+    p.profilePhoto = dataUrl;
+    saveDB();
+    renderDetail(p.id);
+    renderList(db.patients);
+    showToast('📸 Fotografía de perfil actualizada', 'green');
+  });
+  input.value = '';
+}
+function clearForm() { ['fp-name','fp-phone','fp-dob','fp-sex','fp-doctor','fp-curp','fp-city','fp-email','fp-rep-legal','fp-rep-parentesco','fp-occ','fp-social','fp-height','fp-weight','fp-wnote','fp-fiscal-rfc','fp-fiscal-name','fp-fiscal-zip','fp-fiscal-regime','fp-fiscal-use','fp-fiscal-email','fp-meds','fp-allergy','fp-supps','fp-smoke','fp-subst','fp-alc','fp-soda','fp-diet','fp-snacks','fp-other','fp-brush','fp-paste','fp-floss','fp-mouth','fp-dental','fp-cie10','fp-aviso-priv','fp-expediente'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; }); _renderFormProfilePhoto('', ''); }
 function fillForm(p) {
   document.getElementById('fp-id').value = p.id;
   const s = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
@@ -12673,6 +12961,7 @@ function fillForm(p) {
   s('fp-cie10',p.cie10);s('fp-pronostico',p.pronostico);s('fp-aviso-priv',p.avisoPrv);
   applyHCTemplate();
   populatePatientDoctorSelect(p.assignedDoctorId, p.assignedDoctorName, false);
+  _renderFormProfilePhoto(p.profilePhoto || '', p.name);
 }
 function savePatient() {
   const name = fv('fp-name').trim(); if (!name) { alert('El nombre es obligatorio.'); return; }
@@ -12690,7 +12979,7 @@ function savePatient() {
     }
   }
   const assignedDoctor = selectedPatientDoctor();
-  const data = { name, expediente:fv("fp-expediente"), phone:fv('fp-phone'), dob:fv('fp-dob'), sex:fv('fp-sex'), assignedDoctorId:assignedDoctor?assignedDoctor.id:null, assignedDoctorName:assignedDoctor?assignedDoctor.name:'', curp:fv('fp-curp').toUpperCase(), email:fv('fp-email'), repLegal:fv('fp-rep-legal'), repParentesco:fv('fp-rep-parentesco'), residence:fv('fp-city'), maritalStatus:fv('fp-civil'), occupation:fv('fp-occ'), contactSocial:fv('fp-social'), heightCm:fv('fp-height'), weightKg:fv('fp-weight'), weightNote:fv('fp-wnote'), hasKids:fv('fp-kids'), isPregnant:fv('fp-preg'), fiscalData:{rfc:fv('fp-fiscal-rfc').trim().toUpperCase(),name:fv('fp-fiscal-name').trim().toUpperCase(),postalCode:fv('fp-fiscal-zip').trim(),regime:fv('fp-fiscal-regime'),use:fv('fp-fiscal-use'),email:fv('fp-fiscal-email').trim()}, medsCondition:fv('fp-meds'), allergies:fv('fp-allergy'), supplements:fv('fp-supps'), smokeVape:fv('fp-smoke'), substances:fv('fp-subst'), alcohol:fv('fp-alc'), sodaCoffee:fv('fp-soda'), diet:fv('fp-diet'), snacks:fv('fp-snacks'), otherHealth:fv('fp-other'), hygieneBrushCount:fv('fp-brush'), hygienePaste:fv('fp-paste'), hygieneFloss:fv('fp-floss'), hygieneMouthwash:fv('fp-mouth'), dentalHistory:fv('fp-dental'), cie10:fv('fp-cie10'), pronostico:fv('fp-pronostico'), avisoPrv:fv('fp-aviso-priv'), customClinical:collectHCCustomValues() };
+  const data = { name, profilePhoto:(document.getElementById('fp-photo-data') ? document.getElementById('fp-photo-data').value : ''), expediente:fv("fp-expediente"), phone:fv('fp-phone'), dob:fv('fp-dob'), sex:fv('fp-sex'), assignedDoctorId:assignedDoctor?assignedDoctor.id:null, assignedDoctorName:assignedDoctor?assignedDoctor.name:'', curp:fv('fp-curp').toUpperCase(), email:fv('fp-email'), repLegal:fv('fp-rep-legal'), repParentesco:fv('fp-rep-parentesco'), residence:fv('fp-city'), maritalStatus:fv('fp-civil'), occupation:fv('fp-occ'), contactSocial:fv('fp-social'), heightCm:fv('fp-height'), weightKg:fv('fp-weight'), weightNote:fv('fp-wnote'), hasKids:fv('fp-kids'), isPregnant:fv('fp-preg'), fiscalData:{rfc:fv('fp-fiscal-rfc').trim().toUpperCase(),name:fv('fp-fiscal-name').trim().toUpperCase(),postalCode:fv('fp-fiscal-zip').trim(),regime:fv('fp-fiscal-regime'),use:fv('fp-fiscal-use'),email:fv('fp-fiscal-email').trim()}, medsCondition:fv('fp-meds'), allergies:fv('fp-allergy'), supplements:fv('fp-supps'), smokeVape:fv('fp-smoke'), substances:fv('fp-subst'), alcohol:fv('fp-alc'), sodaCoffee:fv('fp-soda'), diet:fv('fp-diet'), snacks:fv('fp-snacks'), otherHealth:fv('fp-other'), hygieneBrushCount:fv('fp-brush'), hygienePaste:fv('fp-paste'), hygieneFloss:fv('fp-floss'), hygieneMouthwash:fv('fp-mouth'), dentalHistory:fv('fp-dental'), cie10:fv('fp-cie10'), pronostico:fv('fp-pronostico'), avisoPrv:fv('fp-aviso-priv'), customClinical:collectHCCustomValues() };
   if (id) { const idx = db.patients.findIndex(x => x.id == id); db.patients[idx] = { ...db.patients[idx], ...data }; curId = parseInt(id); }
   else { data.id = Date.now(); data.orthoControls = []; data.tags = []; data.clinicalNotes = ''; db.patients.push(data); curId = data.id; assignHCNumbers(); }
   // Conservar el formulario hasta que Drive confirme la escritura. Si el token
@@ -12902,6 +13191,88 @@ function addBudgetVisit() {
   renderBudgetVisits(true);
 }
 
+var _budgetPhotos = [];
+
+function renderBudgetPhotos() {
+  var grid = document.getElementById('budget-photos-grid');
+  if (!grid) return;
+  if (!_budgetPhotos.length) {
+    grid.style.display = 'none';
+    grid.innerHTML = '';
+    return;
+  }
+  grid.style.display = 'grid';
+  grid.innerHTML = _budgetPhotos.map(function(ph, idx) {
+    return '<div class="budget-photo-card">'
+      + '<img src="' + ph.dataUrl + '" alt="Foto / Rx ' + (idx + 1) + '">'
+      + '<button type="button" class="budget-photo-del" onclick="removeBudgetPhoto(' + idx + ')" title="Quitar imagen">✕</button>'
+      + '<input type="text" class="budget-photo-cap" value="' + escapeHTML(ph.caption || '') + '" placeholder="Etiqueta (ej. Rx OD 16)…" oninput="updateBudgetPhotoCaption(' + idx + ',this.value)">'
+      + '</div>';
+  }).join('');
+}
+
+function handleBudgetPhotoFiles(fileList) {
+  if (!fileList || !fileList.length) return;
+  var files = Array.from(fileList).filter(function(f){ return f && f.type && f.type.indexOf('image/') === 0; });
+  if (!files.length) { showToast('Selecciona archivos de imagen (JPG, PNG, etc.)', 'orange'); return; }
+  files.forEach(function(file) {
+    var baseCap = String(file.name || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+    if (/^(img|image|screenshot|captura|whatsapp|photo|dcim|pasted)/i.test(baseCap)) baseCap = '';
+    _compressImageToDataURL(file, 960, 0.80, function(dataUrl) {
+      _budgetPhotos.push({ id:'bph-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), dataUrl:dataUrl, caption:baseCap });
+      renderBudgetPhotos();
+    });
+  });
+  showToast('📸 ' + files.length + (files.length === 1 ? ' imagen agregada al presupuesto' : ' imágenes agregadas al presupuesto'), 'green');
+}
+
+function budgetPhotoDragOver(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  var dz = document.getElementById('budget-photo-dropzone');
+  if (dz) dz.classList.add('drag-over');
+}
+
+function budgetPhotoDragLeave(e) {
+  e.preventDefault();
+  var dz = document.getElementById('budget-photo-dropzone');
+  if (dz) dz.classList.remove('drag-over');
+}
+
+function budgetPhotoDrop(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  var dz = document.getElementById('budget-photo-dropzone');
+  if (dz) dz.classList.remove('drag-over');
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+    handleBudgetPhotoFiles(e.dataTransfer.files);
+  }
+}
+
+function updateBudgetPhotoCaption(idx, val) {
+  if (_budgetPhotos[idx]) _budgetPhotos[idx].caption = val;
+}
+
+function removeBudgetPhoto(idx) {
+  _budgetPhotos.splice(idx, 1);
+  renderBudgetPhotos();
+}
+
+document.addEventListener('paste', function(e) {
+  var page = document.getElementById('budget-page');
+  if (!page || !page.classList.contains('active')) return;
+  var items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  var files = [];
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type && items[i].type.indexOf('image/') === 0) {
+      var f = items[i].getAsFile();
+      if (f) files.push(f);
+    }
+  }
+  if (files.length) handleBudgetPhotoFiles(files);
+});
+
 function removeBudgetVisit(index) {
   if (index < 0 || index >= _budgetVisits.length) return;
   _budgetVisits.splice(index, 1);
@@ -12914,7 +13285,8 @@ function removeBudgetVisit(index) {
 function budgetToothLabel(line) {
   if (!line.tooth) return '';
   const faces = (line.surfaces || []).map(face => ODO_SURF_LABELS[face] || face);
-  return ['FDI ' + line.tooth, ...faces].join(' · ');
+  const toothStr = typeof formatToothNumber === 'function' ? formatToothNumber(line.tooth, true) : ('FDI ' + line.tooth);
+  return [toothStr, ...faces].join(' · ');
 }
 function budgetItemHTML(line) {
   const label = budgetToothLabel(line);
@@ -13089,6 +13461,7 @@ function buildCatalogUI() {
   allCats.forEach(cat => {
     const sec = document.createElement('div');
     sec.className = 'cat-section';
+    sec.setAttribute('data-cat-name', cat.cat || '');
     sec.innerHTML = `<div class="cat-label"><span class="cat-icon">${cat.icon||'•'}</span>${cat.cat}</div><div class="tx-grid" id="cat-${cat.cat.replace(/\s/g,'_')}"></div>`;
     container.appendChild(sec);
     const grid = sec.querySelector('.tx-grid');
@@ -13096,6 +13469,7 @@ function buildCatalogUI() {
       const chip = document.createElement('div');
       chip.className = 'tx-chip' + (selectedTx[item.id] ? ' selected' : '');
       chip.id = 'chip-' + item.id;
+      chip.setAttribute('data-search-text', [cat.cat || '', item.name || '', item.note || ''].join(' '));
       chip.innerHTML = `
         <div class="tx-check">✓</div>
         <div class="tx-name">${item.name}</div>
@@ -13104,6 +13478,43 @@ function buildCatalogUI() {
       grid.appendChild(chip);
     });
   });
+  var qInp = document.getElementById('budget-catalog-search');
+  if (qInp && qInp.value.trim()) filterBudgetCatalog(qInp.value);
+}
+
+function filterBudgetCatalog(query) {
+  var q = String(query || '').trim();
+  var clearBtn = document.getElementById('budget-catalog-search-clear');
+  if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+  var container = document.getElementById('catalog-container');
+  if (!container) return;
+  var prevEmpty = document.getElementById('budget-catalog-empty');
+  if (prevEmpty) prevEmpty.remove();
+  var visibleChips = 0;
+  container.querySelectorAll('.cat-section').forEach(function(sec) {
+    var secVisible = 0;
+    sec.querySelectorAll('.tx-chip').forEach(function(chip) {
+      var text = chip.getAttribute('data-search-text') || chip.textContent || '';
+      var match = !q || matchesSearch(text, q);
+      chip.style.display = match ? '' : 'none';
+      if (match) { secVisible++; visibleChips++; }
+    });
+    sec.style.display = secVisible > 0 ? '' : 'none';
+  });
+  if (q && visibleChips === 0) {
+    var empty = document.createElement('div');
+    empty.id = 'budget-catalog-empty';
+    empty.className = 'empty';
+    empty.style.padding = '22px 10px';
+    empty.innerHTML = '<div class="empty-icon">🔍</div><p>Sin tratamientos que coincidan con “' + escapeHTML(q) + '”.</p>';
+    container.appendChild(empty);
+  }
+}
+
+function clearBudgetCatalogSearch() {
+  var inp = document.getElementById('budget-catalog-search');
+  if (inp) { inp.value = ''; inp.focus(); }
+  filterBudgetCatalog('');
 }
 
 function toggleTx(id, name, price, note) {
@@ -13243,9 +13654,11 @@ function clearBudget() {
   _budgetPatId = '';
   _budgetNotes = '';
   _budgetVisits = [];
+  _budgetPhotos = [];
   document.querySelectorAll('.tx-chip').forEach(c => c.classList.remove('selected'));
   renderBudgetPanel();
   renderBudgetVisits();
+  renderBudgetPhotos();
   _saveBudgetState();
 }
 function toggleCustom() {
@@ -13373,6 +13786,20 @@ function generateBudgetDoc() {
       </div>`
     : '';
 
+  const photos = (_budgetPhotos || []).map(function(ph) {
+    return { dataUrl: ph.dataUrl, caption: String(ph.caption || '').trim() };
+  });
+  const photosHtml = photos.length
+    ? `<div class="bdoc-photos">
+        <div class="bdoc-photos-title">📸 Fotografías y Radiografías de apoyo (${photos.length})</div>
+        <div class="bdoc-photos-grid">
+          ${photos.map(function(ph, idx) {
+            return `<div class="bdoc-photo-item"><img src="${ph.dataUrl}" alt="${escapeHTML(ph.caption || ('Imagen ' + (idx + 1)))}">${ph.caption ? `<div class="cap">${escapeHTML(ph.caption)}</div>` : ''}</div>`;
+          }).join('')}
+        </div>
+      </div>`
+    : '';
+
   let patBlock = '';
   if (p) {
     const alerts = [];
@@ -13433,6 +13860,7 @@ function generateBudgetDoc() {
       <span class="bdoc-total-amt">${fmt$(total)}</span>
     </div>
     ${visitsHtml}
+    ${photosHtml}
     ${notes ? `<div class="bdoc-note"><strong>📋 Notas:</strong>${notes}</div>` : ''}
     <div class="bdoc-note" style="margin-top:10px">
       <strong>📌 Condiciones:</strong>
@@ -13449,7 +13877,7 @@ function generateBudgetDoc() {
 
   // Guardar datos del presupuesto actual y conservarlo automáticamente
   // en el historial del expediente cuando existe un paciente seleccionado.
-  window._lastBudget = { patId, entries, total, subtotalRegular, totalDiscountAmt, notes, visits, today, folio };
+  window._lastBudget = { patId, entries, total, subtotalRegular, totalDiscountAmt, notes, visits, photos, today, folio };
   var saveBtn = document.getElementById('btn-save-budget');
   if (saveBtn) { saveBtn.style.display = patId ? 'flex' : 'none'; saveBtn.disabled=false; saveBtn.textContent='💾 Guardar en paciente'; }
   if (p) saveBudgetToPatient();
@@ -13490,6 +13918,12 @@ function printBudget() {
   .bdoc-total-amt{font-size:1.85rem;font-weight:800;letter-spacing:-.05em;color:#fff;}
   .bdoc-note{margin-top:11px;padding:11px 13px;background:#fff8ee;border:1px solid rgba(255,149,0,.3);border-radius:9px;font-size:.75rem;color:#5a3e00;line-height:1.6;}
   .bdoc-note strong{color:#a05800;display:block;margin-bottom:3px;}
+  .bdoc-photos{margin-top:13px;border:1px solid #d9e6f7;border-radius:10px;padding:11px 12px;background:#fafcff;}
+  .bdoc-photos-title{font-size:.73rem;font-weight:700;color:#0071e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;}
+  .bdoc-photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;}
+  .bdoc-photo-item{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff;break-inside:avoid;}
+  .bdoc-photo-item img{width:100%;height:125px;object-fit:contain;background:#0f172a;display:block;}
+  .bdoc-photo-item .cap{padding:5px 7px;font-size:.68rem;color:#475569;text-align:center;font-weight:600;}
   .bdoc-footer{margin-top:16px;padding-top:12px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;font-size:.68rem;color:#aeaeb2;}
   <\/style><\/head><body>${body}<\/body><\/html>`);
   w.document.close();
@@ -13872,6 +14306,48 @@ function closestGoogleCalendarColorId(hex) {
   return best.id;
 }
 
+var APPT_STATUS_META = {
+  pending:     { label:'Pendiente',   icon:'🟡', color:'#f59e0b' },
+  confirmed:   { label:'Confirmado',  icon:'🔵', color:'#0071e3' },
+  waiting:     { label:'En espera',   icon:'🟠', color:'#ea580c' },
+  in_progress: { label:'En atención', icon:'🟣', color:'#7c3aed' },
+  done:        { label:'Finalizado',  icon:'✅', color:'#248a3d' },
+  cancelled:   { label:'Cancelada',   icon:'❌', color:'#ff3b30' }
+};
+function isAgendaLocked() {
+  try { return localStorage.getItem('dental_agenda_locked') !== '0'; } catch (e) { return true; }
+}
+function syncAgendaLockUI() {
+  var locked = isAgendaLocked();
+  var btn = document.getElementById('cal-lock-toggle-btn');
+  if (btn) {
+    btn.classList.toggle('locked', locked);
+    btn.innerHTML = locked ? '🔒 Citas fijadas' : '🔓 Mover citas activo';
+    btn.title = locked
+      ? 'Las citas están bloqueadas contra movimientos accidentales. Haz clic para permitir arrastrar.'
+      : 'Puedes arrastrar citas en vista Semana/Día. Haz clic para volver a fijarlas.';
+  }
+}
+function toggleAgendaGlobalLock() {
+  var next = !isAgendaLocked();
+  try { localStorage.setItem('dental_agenda_locked', next ? '1' : '0'); } catch (e) {}
+  syncAgendaLockUI();
+  if (typeof renderCal === 'function') renderCal();
+  showToast(next ? '🔒 Agenda protegida: las citas no se moverán por accidente' : '🔓 Movimiento de citas habilitado', next ? 'green' : 'orange');
+}
+function toggleApptLock(id) {
+  var sid = String(id);
+  var a = (db.appointments || []).find(function(x){ return String(x.id) === sid; });
+  if (!a) return;
+  a.locked = !a.locked;
+  a._updatedAt = Date.now();
+  saveDB();
+  renderCal();
+  showApptDayPanel(a.date);
+  showToast(a.locked ? '📌 Cita fijada (bloqueada)' : '🔓 Cita desbloqueada', 'green');
+}
+document.addEventListener('DOMContentLoaded', function() { setTimeout(syncAgendaLockUI, 140); });
+
 function appointmentStatusColorKey(status) {
   return status === 'done' ? 'done' : status === 'cancelled' ? 'cancelled' : 'pending';
 }
@@ -13920,6 +14396,10 @@ function appointmentCalendarColorId(appt) {
 }
 
 function appointmentDisplayColor(appt) {
+  var st = appt && appt.status;
+  if (st === 'confirmed' || st === 'waiting' || st === 'in_progress') {
+    return APPT_STATUS_META[st].color;
+  }
   return googleCalendarColorDef(appointmentCalendarColorId(appt)).hex;
 }
 
@@ -14441,6 +14921,7 @@ document.addEventListener('pointerdown', function(event) {
   if (!el || event.button !== undefined && event.button !== 0) return;
   var appt = (db.appointments || []).find(function(item) { return String(item.id) === String(el.getAttribute('data-appt-id')); });
   if (!appt) return;
+  if (isAgendaLocked() || appt.locked) return;
   var slot = el.closest('.wc-slot,.dv-slot');
   if (!slot) return;
   var start = _calendarTimeMinutes(appt.time);
@@ -14490,7 +14971,8 @@ document.addEventListener('pointermove', function(event) {
   if (!state || state.pointerId !== event.pointerId) return;
   var deltaX = event.clientX - state.startX;
   var deltaY = event.clientY - state.startY;
-  if (Math.abs(deltaX) > 3 || Math.abs(deltaY) > 3) state.moved = true;
+  if (!state.moved && Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) return;
+  state.moved = true;
   var deltaMinutes = _calendarSnapMinutes(deltaY / state.rowHeight * 60);
 
   if (state.mode === 'resize') {
@@ -14678,29 +15160,35 @@ function showApptDayPanel(dateStr) {
   var appts = agendaIdx.appointmentsByDate[dateStr] || [];
   if (!appts.length) { list.innerHTML='<p style="font-size:.79rem;color:var(--ink-3)">Sin citas este día.</p>'; return; }
 
-  var stMap = {pending:'Pendiente', done:'Completada', cancelled:'Cancelada'};
-  var stIcon= {pending:'🟡', done:'✅', cancelled:'❌'};
+  var stMap = {pending:'Pendiente', confirmed:'Confirmado', waiting:'En espera', in_progress:'En atención', done:'Finalizado', cancelled:'Cancelada'};
+  var stIcon= {pending:'🟡', confirmed:'🔵', waiting:'🟠', in_progress:'🟣', done:'✅', cancelled:'❌'};
 
   list.innerHTML = appts.map(function(a) {
     var info   = resolveAppointmentContact(a);
     var p      = info.patient || agendaIdx.patientsById[String(a.patientId)];
     var nombre = p ? p.name : info.name;
     var proc   = (info.proc||'—') + (a.notes ? ' · '+a.notes : '');
-    var statusIcon = stIcon[a.status] || '';
-    var statusText = stMap[a.status] || '';
+    var curSt  = stMap[a.status] ? a.status : 'pending';
+    var statusIcon = stIcon[curSt] || '';
+    var statusText = stMap[curSt] || '';
     var sid    = String(a.id); // usar string para evitar problemas de precisión numérica
     var timeLabel = a.timeEnd ? fmtTime(a.time) + ' – ' + fmtTime(a.timeEnd) : fmtTime(a.time);
     var apptColor = appointmentDisplayColor(a);
 
-    var doneBtnHtml   = a.status==='pending'
-      ? '<button class="btn btn-success btn-xs appt-action-btn" data-appt-id="'+sid+'" data-action="done" title="Marcar completada" aria-label="Marcar completada">✓</button>' : '';
-    var cancelBtnHtml = a.status==='pending'
+    var statusSelectHtml = '<select class="appt-status-select" onchange="setApptStatus(\''+sid+'\',this.value)" title="Cambiar estatus de la cita">'
+      + ['pending','confirmed','waiting','in_progress','done','cancelled'].map(function(k){
+          return '<option value="'+k+'"'+(curSt===k?' selected':'')+'>'+stIcon[k]+' '+stMap[k]+'</option>';
+        }).join('') + '</select>';
+    var lockBtnHtml   = '<button class="btn btn-ghost btn-xs appt-action-btn" data-appt-id="'+sid+'" data-action="toggle-lock" title="'+(a.locked?'Desbloquear cita':'Fijar cita para evitar moverla por error')+'" aria-label="Fijar cita">'+(a.locked?'📌':'🔓')+'</button>';
+    var doneBtnHtml   = (curSt!=='done' && curSt!=='cancelled')
+      ? '<button class="btn btn-success btn-xs appt-action-btn" data-appt-id="'+sid+'" data-action="done" title="Marcar finalizado" aria-label="Marcar finalizado">✓</button>' : '';
+    var cancelBtnHtml = (curSt!=='done' && curSt!=='cancelled')
       ? '<button class="btn btn-danger btn-xs appt-action-btn" data-appt-id="'+sid+'" data-action="cancelled" title="Cancelar cita" aria-label="Cancelar cita">✕</button>' : '';
     var editBtnHtml   = '<button class="btn btn-ghost btn-xs appt-action-btn" data-appt-id="'+sid+'" data-action="edit" title="Editar cita" aria-label="Editar cita">✏️</button>';
     var delBtnHtml    = '<button class="btn btn-ghost btn-xs appt-action-btn" data-appt-id="'+sid+'" data-action="delete" title="Eliminar cita" aria-label="Eliminar cita">🗑</button>';
 
     var waBtnHtml = '';
-    if (a.status==='pending') {
+    if (curSt!=='done' && curSt!=='cancelled') {
       waBtnHtml = '<button class="wa-appt-btn appt-action-btn" data-appt-id="'+sid+'" data-action="wa"'
         + ' title="Enviar WhatsApp" aria-label="Enviar WhatsApp">'
         + '<svg width="13" height="13" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M.057 24l1.687-6.163C.703 16.033.156 13.988.157 11.891.16 5.335 5.495.001 12.05.001c3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>'
@@ -14712,7 +15200,8 @@ function showApptDayPanel(dateStr) {
     var procHtml = procParts.length ? '<div class="appt-day-proc">' + escapeHTML(procParts.join(' · ')) + '</div>' : '';
     var uBadgeCard = a.unit ? '<span class="appt-unit-pill">🪑 ' + escapeHTML(a.unit) + '</span>' : '';
     var docBadgeCard = a.doctorName ? '<span class="appt-day-doctor">👨‍⚕️ ' + escapeHTML(a.doctorName) + '</span>' : '';
-    var metaRowHtml = (uBadgeCard || docBadgeCard) ? '<div class="appt-day-meta">' + uBadgeCard + docBadgeCard + '</div>' : '';
+    var lockPillCard = a.locked ? '<span class="appt-lock-pill">📌 Fijada</span>' : '';
+    var metaRowHtml = (uBadgeCard || docBadgeCard || lockPillCard) ? '<div class="appt-day-meta">' + uBadgeCard + docBadgeCard + lockPillCard + '</div>' : '';
     var displayPatName = escapeHTML(nombre || a.calendarName || a.proc || 'Sin paciente');
     var nameHtml = p
       ? '<div class="appt-day-name" style="cursor:pointer" onclick="showDetail(' + p.id + ')" title="Abrir expediente">' + displayPatName + '</div>'
@@ -14721,14 +15210,14 @@ function showApptDayPanel(dateStr) {
     return '<div class="appt-day-card" style="--appt-status-color:'+apptColor+'">'
       + '<div class="appt-day-top">'
       +   '<span class="appt-day-time">🕐 '+timeLabel+'</span>'
-      +   '<span class="appt-day-status">'+statusIcon+' '+statusText+'</span>'
+      +   statusSelectHtml
       + '</div>'
       + '<div class="appt-day-info">'
       +   nameHtml
       +   procHtml
       +   metaRowHtml
       + '</div>'
-      + '<div class="appt-day-actions">'+waBtnHtml+doneBtnHtml+cancelBtnHtml+editBtnHtml+delBtnHtml+'</div>'
+      + '<div class="appt-day-actions">'+waBtnHtml+doneBtnHtml+cancelBtnHtml+lockBtnHtml+editBtnHtml+delBtnHtml+'</div>'
       + '</div>';
   }).join('');
 }
@@ -14764,6 +15253,8 @@ document.addEventListener('click', function(e) {
     if (date) showApptDayPanel(date);
     showToast('🗑️ Cita eliminada · Google Calendar actualizado', 'red');
 
+  } else if (action === 'toggle-lock') {
+    toggleApptLock(sid);
   } else if (action === 'edit') {
     openEditAppt(sid);
   } else if (action === 'wa') {
@@ -14831,8 +15322,9 @@ function setApptStatus(id, status) {
       else if (status === 'cancelled') showToast('❌ Cancelada en la app · Calendar pendiente', 'red');
     });
   } else {
-    if (status === 'done') showToast('✅ Cita completada', 'green');
+    if (status === 'done') showToast('✅ Cita finalizada', 'green');
     else if (status === 'cancelled') showToast('❌ Cita cancelada', 'red');
+    else if (APPT_STATUS_META[status]) showToast(APPT_STATUS_META[status].icon + ' Estatus: ' + APPT_STATUS_META[status].label, 'green');
   }
 }
 function delAppt(id) {
@@ -14920,36 +15412,33 @@ function patientFinancialSummary(p) {
     var amt=Math.abs(Number(x.amount)||0);
     return s+((x.type==='out'||x.type==='egr')?0:amt);
   },0);
-  // Los respaldos anteriores ya registran la deuda como "out/egr" y cada
-  // abono como "in". Si existen esos cargos, el libro de movimientos es la
-  // fuente real del saldo. Sumar además el presupuesto o el plan duplicaba la
-  // deuda al importar (por ejemplo, $64,000 aparecía como $124,000).
-  if(ledgerCharges>0){
-    return {
-      paid:ledgerCredits,
-      cost:ledgerCharges,
-      completed:0,
-      balance:ledgerCredits-ledgerCharges,
-      source:'ledger'
-    };
-  }
   var paid=ledgerCredits;
-  var budgets=patientBudgets(p),plan=p.treatmentPlan||[],cost=0,completed=0,source='none';
+  var budgets=patientBudgets(p),plan=p.treatmentPlan||[];
+  var budgetedCost=0;
   if(budgets.length){
-    cost=budgets.reduce(function(s,b){var bt=Number(b.total);if(bt>0)return s+bt;return s+(b.items||[]).reduce(function(ss,it){return ss+Math.max(1,Number(it.qty)||1)*(Number(it.price)||0);},0);},0);source='budget';
-    // Todo tratamiento realizado descuenta del saldo, aunque se haya agregado
-    // después del presupuesto o lo haya realizado un doctor distinto.
-    completed=plan.filter(function(t){return !!t.done;}).reduce(function(s,t){
-      return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);
-    },0);
+    budgetedCost=budgets.reduce(function(s,b){var bt=Number(b.total);if(bt>0)return s+bt;return s+(b.items||[]).reduce(function(ss,it){return ss+Math.max(1,Number(it.qty)||1)*(Number(it.price)||0);},0);},0);
   }else if(plan.length){
-    cost=plan.reduce(function(s,t){return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);},0);
-    completed=plan.filter(function(t){return !!t.done;}).reduce(function(s,t){return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);},0);source='plan';
+    budgetedCost=plan.reduce(function(s,t){return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);},0);
   }
-  completed=Math.min(cost,Math.max(0,completed));
-  // Un tratamiento realizado genera producción, pero no significa que el
-  // dinero ya entró. El saldo solo disminuye con pagos/abonos reales.
-  return {paid:paid,cost:cost,completed:completed,balance:paid-cost,source:source};
+  var performedCost=plan.filter(function(t){return !!t.done;}).reduce(function(s,t){
+    return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);
+  },0);
+  // Solo los tratamientos efectivamente realizados y los cargos manuales generan adeudo real.
+  // Elaborar un presupuesto ya NO genera deuda automática hasta que el tratamiento se realiza.
+  var actualCost=ledgerCharges+performedCost;
+  var source='none';
+  if(performedCost>0 && ledgerCharges>0) source='performed_ledger';
+  else if(performedCost>0) source='performed';
+  else if(ledgerCharges>0) source='ledger';
+  else if(budgetedCost>0) source='budget_only';
+  return {
+    paid:paid,
+    cost:actualCost,
+    completed:performedCost,
+    budgeted:budgetedCost,
+    balance:paid-actualCost,
+    source:source
+  };
 }
 
 function renderDashboard() {
@@ -15109,11 +15598,23 @@ function renderPayments(p) {
   const financial = patientFinancialSummary(p);
   const balance = financial.balance;
   const cls = balance<0?'owe':balance>0?'paid':'zero';
-  const label = balance<0?'Saldo pendiente':balance>0?'A favor':'Sin saldo';
+  const label = balance<0?'Saldo pendiente':balance>0?'A favor':'Sin adeudo';
+  const sourceNote = financial.source==='performed'
+    ? 'Tratamientos realizados menos abonos'
+    : financial.source==='performed_ledger'
+      ? 'Tratamientos realizados + cargos menos abonos'
+      : financial.source==='ledger'
+        ? 'Cargos menos pagos y abonos'
+        : financial.source==='budget_only'
+          ? 'Sin adeudo aún (solo presupuestado)'
+          : 'Sin tratamientos realizados ni cargos';
   sumBox.innerHTML = `<div class="pay-summary ${cls}">
-    <span class="ps-label">${label}<small style="display:block;font-size:.62rem;font-weight:500;margin-top:2px;opacity:.75">${financial.source==='budget'?'Presupuesto menos pagos y abonos':financial.source==='plan'?'Plan menos pagos y abonos':financial.source==='ledger'?'Cargos menos pagos y abonos':'Sin presupuesto ni plan'}</small></span>
+    <span class="ps-label">${label}<small style="display:block;font-size:.62rem;font-weight:500;margin-top:2px;opacity:.75">${sourceNote}</small></span>
     <span class="ps-amount" style="color:${balance<0?'var(--red)':balance>0?'#248a3d':'var(--ink-3)'}">${fmt$(Math.abs(balance))}</span>
-  </div>`;
+  </div>` + (financial.budgeted > 0 ? `<div class="pay-summary" style="margin-top:6px;background:var(--bg);border:1px dashed var(--border-med)">
+    <span class="ps-label" style="color:var(--ink-2)">Presupuestado <small style="display:block;font-size:.62rem;font-weight:500;color:var(--ink-3)">Realizado: ${fmt$(financial.completed || 0)} · No genera adeudo hasta realizarse</small></span>
+    <span class="ps-amount" style="font-size:.86rem;color:var(--ink-2)">${fmt$(financial.budgeted)}</span>
+  </div>` : '');
   const draft = liveToothLines(p);
   if (draft.length) {
     const estimate = draftTreatmentTotal(draft);
@@ -15644,6 +16145,58 @@ function receiptAddLine(item) {
   renderReceiptDraftItems();
 }
 
+function renderReceiptSmartDropdown(query) {
+  var dd = document.getElementById('receipt-smart-dropdown');
+  var clearBtn = document.getElementById('receipt-smart-search-clear');
+  if (!dd) return;
+  var q = String(query || '').trim();
+  if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+  var all = receiptSuggestionItems();
+  var matches = q ? all.filter(function(it){ return matchesSearch(it.name, q); }) : all.slice(0, 14);
+  if (!matches.length) {
+    dd.innerHTML = '<div style="padding:10px 12px;font-size:.76rem;color:var(--ink-3)">Sin coincidencias para “' + escapeHTML(q) + '”. Puedes escribirlo libremente en los campos de abajo.</div>';
+    dd.style.display = 'block';
+    return;
+  }
+  dd.innerHTML = matches.slice(0, 18).map(function(it, idx) {
+    return '<div class="smart-search-opt" data-rsmart-name="' + escapeHTML(it.name) + '" data-rsmart-price="' + (Number(it.price) || 0) + '" onclick="pickReceiptSmartItem(this)">'
+      + '<span>' + escapeHTML(it.name) + '</span>'
+      + '<small>' + escapeHTML(fmt$(it.price)) + '</small></div>';
+  }).join('');
+  dd.style.display = 'block';
+}
+
+function pickReceiptSmartItem(el) {
+  if (!el) return;
+  var name = el.getAttribute('data-rsmart-name') || '';
+  var price = parseFloat(el.getAttribute('data-rsmart-price')) || 0;
+  if (!name) return;
+  var emptyIdx = _receiptDraftItems.findIndex(function(it){ return !String(it.desc || '').trim() && !(Number(it.amount) > 0); });
+  if (emptyIdx !== -1) {
+    _receiptDraftItems[emptyIdx] = { desc: name, amount: price };
+    renderReceiptDraftItems();
+  } else {
+    receiptAddLine({ desc: name, amount: price });
+  }
+  clearReceiptSmartSearch(true);
+}
+
+function clearReceiptSmartSearch(hideOnly) {
+  var inp = document.getElementById('receipt-smart-search');
+  var dd = document.getElementById('receipt-smart-dropdown');
+  var clearBtn = document.getElementById('receipt-smart-search-clear');
+  if (inp) inp.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
+  if (dd) dd.style.display = 'none';
+  if (!hideOnly && inp) inp.focus();
+}
+
+document.addEventListener('click', function(ev) {
+  var wrap = document.getElementById('receipt-smart-search-wrap');
+  var dd = document.getElementById('receipt-smart-dropdown');
+  if (wrap && dd && !wrap.contains(ev.target)) dd.style.display = 'none';
+});
+
 function receiptRemoveLine(index) {
   _receiptDraftItems.splice(index,1);
   renderReceiptDraftItems();
@@ -15932,7 +16485,7 @@ function renderTxp(p) {
   list.innerHTML = plan.map((t,i) => `
     <div class="txp-item ${t.done?'done':''}">
       <div class="txp-check" onclick="toggleTxp(${i})">✓</div>
-      <span class="txp-name">${budgetItemHTML(t)}${Number(t.qty||1)>1?' ×'+Number(t.qty):''}${t.done&&t.completedBy?'<small style="display:block;color:var(--ink-3);font-weight:500;margin-top:2px">Realizado por '+escapeHTML(t.completedBy)+'</small>':''}</span>
+      <span class="txp-name">${budgetItemHTML(t)}${Number(t.qty||1)>1?' ×'+Number(t.qty):''}<small style="display:block;color:${t.done?'#248a3d':'var(--ink-3)'};font-weight:600;margin-top:2px">${t.done ? ('✅ Realizado' + (t.completedBy ? ' por '+escapeHTML(t.completedBy) : '') + (t.completedAt ? ' · '+escapeHTML(t.completedAt) : '')) : '📋 Presupuestado (sin adeudo aún)'}</small></span>
       <span class="txp-price">${fmt$(Number(t.price||0)*Number(t.qty||1))}</span>
       <button class="txp-del" onclick="delTxp(${i})">✕</button>
     </div>`).join('');
@@ -21037,19 +21590,74 @@ goPage = function(id, el) {
 // ══════════════════════════════════════════════════════════
 
 var ODO_CONDITIONS = [
-  { id:'sano',       label:'Sano',          color:'#e8f1fd', stroke:'#b3d0f7', text:'#0071e3' },
-  { id:'caries',     label:'Caries',        color:'#ff3b30', stroke:'#ff3b30', text:'#fff'    },
-  { id:'obturacion', label:'Obturación',    color:'#34c759', stroke:'#248a3d', text:'#fff'    },
-  { id:'corona',     label:'Corona',        color:'#ffd60a', stroke:'#a07800', text:'#5a4300' },
-  { id:'endodoncia', label:'Endodoncia',    color:'#ff9500', stroke:'#a05800', text:'#fff'    },
-  { id:'extraccion', label:'Extracción/X',  color:'#1d1d1f', stroke:'#1d1d1f', text:'#fff'   },
-  { id:'implante',   label:'Implante',      color:'#7c3aed', stroke:'#5b21b6', text:'#fff'   },
-  { id:'carilla',    label:'Carilla',       color:'#0891b2', stroke:'#0e7490', text:'#fff'   },
-  { id:'sellador',   label:'Sellador',      color:'#65a30d', stroke:'#3f6212', text:'#fff'   },
-  { id:'fractura',   label:'Fractura',      color:'#dc2626', stroke:'#991b1b', text:'#fff'   },
-  { id:'ausente',    label:'Ausente',       color:'#f5f5f7', stroke:'#aeaeb2', text:'#6e6e73'},
-  { id:'movilidad',  label:'Movilidad',     color:'#fff8ee', stroke:'#ff9500', text:'#a05800'},
+  { id:'sano',              label:'Sano',                   color:'#e8f1fd', stroke:'#b3d0f7', text:'#0071e3' },
+  { id:'caries',            label:'Caries',                 color:'#ff3b30', stroke:'#ff3b30', text:'#fff'    },
+  { id:'caries_incipiente', label:'Caries incipiente',      color:'#fb923c', stroke:'#ea580c', text:'#fff'    },
+  { id:'obturacion',        label:'Obturación',             color:'#34c759', stroke:'#248a3d', text:'#fff'    },
+  { id:'incrustacion',      label:'Incrustación',           color:'#0ea5e9', stroke:'#0369a1', text:'#fff'    },
+  { id:'corona',            label:'Corona',                 color:'#ffd60a', stroke:'#a07800', text:'#5a4300' },
+  { id:'endodoncia',        label:'Endodoncia',             color:'#ff9500', stroke:'#a05800', text:'#fff'    },
+  { id:'extraccion',        label:'Extracción/X',           color:'#1d1d1f', stroke:'#1d1d1f', text:'#fff'    },
+  { id:'resto_radicular',   label:'Resto radicular',        color:'#78350f', stroke:'#451a03', text:'#fff'    },
+  { id:'implante',          label:'Implante',               color:'#7c3aed', stroke:'#5b21b6', text:'#fff'    },
+  { id:'carilla',           label:'Carilla',                color:'#0891b2', stroke:'#0e7490', text:'#fff'    },
+  { id:'sellador',          label:'Sellador',               color:'#65a30d', stroke:'#3f6212', text:'#fff'    },
+  { id:'fractura',          label:'Fractura',               color:'#dc2626', stroke:'#991b1b', text:'#fff'    },
+  { id:'absceso',           label:'Absceso',                color:'#be123c', stroke:'#881337', text:'#fff'    },
+  { id:'sarro',             label:'Sarro (cálculo dental)', color:'#eab308', stroke:'#a16207', text:'#422006' },
+  { id:'atricion',          label:'Atrición',               color:'#a855f7', stroke:'#7e22ce', text:'#fff'    },
+  { id:'abrasion',          label:'Abrasión',               color:'#ec4899', stroke:'#be185d', text:'#fff'    },
+  { id:'fluorosis',         label:'Fluorosis dental',       color:'#14b8a6', stroke:'#0f766e', text:'#fff'    },
+  { id:'ausente',           label:'Ausente',                color:'#f5f5f7', stroke:'#aeaeb2', text:'#6e6e73' },
+  { id:'movilidad',         label:'Movilidad',              color:'#fff8ee', stroke:'#ff9500', text:'#a05800' },
 ];
+
+var FDI_TO_ADA = {
+  18:1, 17:2, 16:3, 15:4, 14:5, 13:6, 12:7, 11:8,
+  21:9, 22:10, 23:11, 24:12, 25:13, 26:14, 27:15, 28:16,
+  38:17, 37:18, 36:19, 35:20, 34:21, 33:22, 32:23, 31:24,
+  41:25, 42:26, 43:27, 44:28, 45:29, 46:30, 47:31, 48:32,
+  55:'A', 54:'B', 53:'C', 52:'D', 51:'E', 61:'F', 62:'G', 63:'H', 64:'I', 65:'J',
+  75:'K', 74:'L', 73:'M', 72:'N', 71:'O', 81:'P', 82:'Q', 83:'R', 84:'S', 85:'T'
+};
+function getOdoNotation() {
+  if (typeof cfg !== 'undefined' && (cfg.odontogramNotation === 'ADA' || cfg.odontogramNotation === 'FDI')) return cfg.odontogramNotation;
+  try {
+    var saved = localStorage.getItem('dental_odo_notation');
+    if (saved === 'ADA' || saved === 'FDI') return saved;
+  } catch (e) {}
+  return 'FDI';
+}
+function formatToothNumber(fdi, withPrefix) {
+  var n = getOdoNotation();
+  var key = String(fdi || '').trim();
+  if (n === 'ADA' && FDI_TO_ADA[key] !== undefined) {
+    return withPrefix ? ('ADA #' + FDI_TO_ADA[key]) : ('#' + FDI_TO_ADA[key]);
+  }
+  return withPrefix ? ('FDI ' + key) : key;
+}
+function setOdoNotation(mode) {
+  if (mode !== 'FDI' && mode !== 'ADA') return;
+  if (typeof cfg !== 'undefined') {
+    cfg.odontogramNotation = mode;
+    try {
+      if (typeof GD !== 'undefined' && GD.saveCfg) GD.saveCfg();
+      else if (typeof appStorage !== 'undefined') appStorage.setItem('dental_cfg_v1', typeof serializeConfigForLocalStorage === 'function' ? serializeConfigForLocalStorage(cfg) : JSON.stringify(cfg));
+    } catch (e) {}
+  }
+  try { localStorage.setItem('dental_odo_notation', mode); } catch (e) {}
+  syncOdoNotationUI();
+  if (typeof renderOdontogram === 'function') renderOdontogram();
+  if (typeof showToast === 'function') showToast(mode === 'ADA' ? '🦷 Odontograma en sistema Universal / EUA (1–32)' : '🦷 Odontograma en sistema FDI (11–48)', 'green');
+}
+function syncOdoNotationUI() {
+  var mode = getOdoNotation();
+  document.querySelectorAll('.odo-notation-btn').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-notation') === mode);
+  });
+  var sub = document.getElementById('odo-notation-label');
+  if (sub) sub.textContent = mode === 'ADA' ? 'Notación Universal / EUA (1–32)' : 'Notación FDI (11–48)';
+}
 
 var ODO_SURFACES = ['O','V','L','M','D']; // Oclusal/Incisal, Vestibular, Lingual, Mesial, Distal
 var ODO_SURF_LABELS = { O:'Oclusal/Incisal', V:'Vestibular', L:'Lingual/Palat.', M:'Mesial', D:'Distal' };
@@ -21434,13 +22042,29 @@ function _odoAdultCondition(id) {
   return ODO_CONDITIONS.find(function(c){ return c.id === id; }) || ODO_CONDITIONS[0];
 }
 function _odoAdultTooth(data, num) { return data[num] || {}; }
+function _odoAdultLayers(t) {
+  var list = [];
+  if (t && Array.isArray(t.layers)) {
+    t.layers.forEach(function(id) {
+      if (id && id !== 'sano' && list.indexOf(id) === -1) list.push(id);
+    });
+  }
+  if (t && t.whole && t.whole !== 'sano' && list.indexOf(t.whole) === -1) {
+    list.push(t.whole);
+  }
+  return list;
+}
 function _odoAdultEffective(t, surf) {
-  return (t.surfaces && Object.prototype.hasOwnProperty.call(t.surfaces, surf)) ? t.surfaces[surf] : (t.whole || 'sano');
+  if (t.surfaces && Object.prototype.hasOwnProperty.call(t.surfaces, surf)) return t.surfaces[surf];
+  var layers = _odoAdultLayers(t);
+  return layers.length ? layers[layers.length - 1] : (t.whole || 'sano');
 }
 function _odoAdultAffected(t) {
-  return ODO_SURFACES.some(function(s){ return _odoAdultEffective(t, s) !== 'sano'; }) || !!String(t.note || '').trim();
+  return _odoAdultLayers(t).length > 0 || ODO_SURFACES.some(function(s){ return _odoAdultEffective(t, s) !== 'sano'; }) || !!String(t.note || '').trim();
 }
 function _odoAdultPrimary(t) {
+  var layers = _odoAdultLayers(t);
+  if (layers.length) return _odoAdultCondition(layers[layers.length - 1]);
   var ids = ODO_SURFACES.map(function(s){ return _odoAdultEffective(t, s); }).filter(function(id){ return id !== 'sano'; });
   return _odoAdultCondition(ids[0] || 'sano');
 }
@@ -21495,6 +22119,7 @@ function closeOdoSurfPanel() { /* El editor ahora es fijo y no necesita cerrarse
 
 function renderOdontogram() {
   var data = _odoGetData();
+  syncOdoNotationUI();
   renderOdoToolbar();
   renderOdoArches();
   renderOdoLegend();
@@ -21533,8 +22158,17 @@ function _odoAdultBuildArch(teeth) {
   teeth.forEach(function(num, index){
     if (index === 8) html += '<span class="adult-odo-midline" aria-hidden="true"></span>';
     var t = _odoAdultTooth(data, num), affected = _odoAdultAffected(t), selected = String(_odoSurfTooth) === String(num), primary = _odoAdultPrimary(t);
-    html += '<button type="button" class="adult-odo-tooth'+(affected?' affected':'')+(selected?' selected':'')+'" onclick="handleOdoClick('+num+',event)" aria-pressed="'+(selected?'true':'false')+'" title="Diente '+num+' · '+escapeHTML(getToothName(num))+' · '+escapeHTML(primary.label)+'">'
-      +'<span class="adult-odo-tooth-number">'+num+'</span><span class="adult-odo-tooth-kind">'+escapeHTML(getToothName(num))+'</span>'+_odoAdultMiniSurfaces(num,t)+'</button>';
+    var layers = _odoAdultLayers(t);
+    var dispNum = formatToothNumber(num, false);
+    var layerLabels = layers.map(function(id){ return _odoAdultCondition(id).label; }).join(' + ');
+    var badgeHtml = layers.length
+      ? '<span class="odo-tooth-badges">' + layers.map(function(id){
+          var c = _odoAdultCondition(id);
+          return '<span class="odo-tooth-badge" style="background:'+c.color+';border-color:'+c.stroke+'" title="'+escapeHTML(c.label)+'"></span>';
+        }).join('') + '</span>'
+      : '';
+    html += '<button type="button" class="adult-odo-tooth'+(affected?' affected':'')+(selected?' selected':'')+'" onclick="handleOdoClick('+num+',event)" aria-pressed="'+(selected?'true':'false')+'" title="Diente '+escapeHTML(dispNum)+' · '+escapeHTML(getToothName(num))+' · '+escapeHTML(layerLabels || primary.label)+'">'
+      +'<span class="adult-odo-tooth-number">'+escapeHTML(dispNum)+'</span><span class="adult-odo-tooth-kind">'+escapeHTML(getToothName(num))+'</span>'+_odoAdultMiniSurfaces(num,t)+badgeHtml+'</button>';
   });
   return html;
 }
@@ -21583,14 +22217,14 @@ function _odoAdultSummaryCard(icon, label, value, sub) {
 
 function renderOdoSummary(data) {
   var teeth = ODO_UPPER.concat(ODO_LOWER), affected = 0, caries = 0, treated = 0, missing = 0, surfaces = 0;
-  var treatedIds = ['obturacion','corona','endodoncia','implante','carilla','sellador'];
+  var treatedIds = ['obturacion','incrustacion','corona','endodoncia','implante','carilla','sellador'];
   teeth.forEach(function(num){
-    var t = _odoAdultTooth(data,num), ids = ODO_SURFACES.map(function(s){ return _odoAdultEffective(t,s); });
+    var t = _odoAdultTooth(data,num), ids = ODO_SURFACES.map(function(s){ return _odoAdultEffective(t,s); }).concat(_odoAdultLayers(t));
     if (_odoAdultAffected(t)) affected++;
-    if (ids.indexOf('caries') !== -1) caries++;
+    if (ids.indexOf('caries') !== -1 || ids.indexOf('caries_incipiente') !== -1) caries++;
     if (ids.some(function(id){ return treatedIds.indexOf(id) !== -1; })) treated++;
-    if (ids.some(function(id){ return id === 'ausente' || id === 'extraccion'; })) missing++;
-    surfaces += ids.filter(function(id){ return id !== 'sano'; }).length;
+    if (ids.some(function(id){ return id === 'ausente' || id === 'extraccion' || id === 'resto_radicular'; })) missing++;
+    surfaces += ODO_SURFACES.map(function(s){ return _odoAdultEffective(t,s); }).filter(function(id){ return id !== 'sano'; }).length;
   });
   var el = document.getElementById('odo-summary'); if (!el) return;
   el.innerHTML = _odoAdultSummaryCard('🦷','Con hallazgos',affected,'de 32 piezas permanentes')
@@ -21612,7 +22246,16 @@ function renderOdoSurfPanel(data) {
     return;
   }
   var num = _odoSurfTooth, t = _odoAdultTooth(data,num), orient = _odoAdultOrientation(num), activeCond = _odoAdultCondition(_odoAdultEffective(t,_odoAdultActiveSurface)), primary = _odoAdultPrimary(t);
-  var html = '<div class="ped-selected-head"><div><div class="ped-selected-number">Diente '+num+'</div><div class="ped-selected-meta">'+escapeHTML(getToothName(num))+' · '+escapeHTML(_odoAdultQuadrant(num))+'</div></div><span class="ped-tool-dot" style="width:18px;height:18px;background:'+primary.color+';border-color:'+primary.stroke+'"></span></div>';
+  var layers = _odoAdultLayers(t);
+  var dispNum = formatToothNumber(num, true);
+  var html = '<div class="ped-selected-head"><div><div class="ped-selected-number">Diente '+escapeHTML(dispNum)+'</div><div class="ped-selected-meta">'+escapeHTML(getToothName(num))+' · '+escapeHTML(_odoAdultQuadrant(num))+'</div></div><span class="ped-tool-dot" style="width:18px;height:18px;background:'+primary.color+';border-color:'+primary.stroke+'"></span></div>';
+  if (layers.length) {
+    html += '<div class="ped-section-head" style="margin-top:4px"><div class="ped-section-title">Condiciones acumuladas</div><div class="ped-section-hint">Se conservan juntas</div></div>';
+    html += '<div class="odo-layers-wrap">' + layers.map(function(lid){
+      var lc = _odoAdultCondition(lid);
+      return '<span class="odo-layer-chip" style="background:'+lc.color+';border-color:'+lc.stroke+';color:'+lc.text+'">'+escapeHTML(lc.label)+'<button type="button" onclick="removeOdoLayer('+num+',\''+lid+'\')" title="Quitar '+escapeHTML(lc.label)+'">✕</button></span>';
+    }).join('') + '</div>';
+  }
   html += '<div class="ped-section-head"><div class="ped-section-title">Superficies</div><div class="ped-section-hint">Activa: '+escapeHTML(ODO_SURF_LABELS[_odoAdultActiveSurface])+'</div></div>';
   html += '<div class="adult-odo-orient">← '+(orient.left === 'M' ? 'Mesial' : 'Distal')+' · '+(orient.right === 'M' ? 'Mesial' : 'Distal')+' →</div>';
   html += '<div class="ped-surface-map">'
@@ -21624,7 +22267,7 @@ function renderOdoSurfPanel(data) {
   html += '<div class="ped-section-title">Condición para '+escapeHTML(ODO_SURF_LABELS[_odoAdultActiveSurface])+'</div><div class="ped-condition-grid">'+ODO_CONDITIONS.map(function(c){
     return '<button type="button" class="ped-condition-btn'+(activeCond.id === c.id ? ' active' : '')+'" onclick="odoAdultChooseCondition(\''+c.id+'\')"><span class="ped-condition-swatch" style="background:'+c.color+';border:1px solid '+c.stroke+'"></span>'+escapeHTML(c.label)+'</button>';
   }).join('')+'</div>';
-  html += '<div class="ped-actions"><button type="button" class="btn btn-primary btn-sm" onclick="applyOdoWhole('+num+')">Aplicar a todo</button><button type="button" class="btn btn-ghost btn-sm" onclick="odoAdultResetTooth()">Limpiar diente</button></div>';
+  html += '<div class="ped-actions"><button type="button" class="btn btn-primary btn-sm" onclick="applyOdoWhole('+num+')" title="Agrega la herramienta actual al diente sin borrar condiciones previas (ej. Endodoncia + Corona)">＋ Acumular en todo el diente</button><button type="button" class="btn btn-ghost btn-sm" onclick="odoAdultResetTooth()">Limpiar diente</button></div>';
   html += '<div class="ped-field"><label>Nota clínica del diente</label><textarea class="ped-note" id="odo-note" placeholder="Hallazgos, tratamiento indicado o seguimiento…" oninput="odoAdultSetNote('+num+',this.value)" onblur="odoAdultFlushNote(true)">'+escapeHTML(t.note || '')+'</textarea></div>';
   el.innerHTML = html + toothPlanningPanel(num,false);
 }
@@ -21656,9 +22299,32 @@ function applyOdoWhole(fdi) {
   var data = _odoGetData(); _odoAdultRemember(data);
   if (!data[fdi]) data[fdi] = {};
   var t = data[fdi], prev = t.whole || 'sano';
-  t.whole = _odoCurTool; t.surfaces = {}; t.updatedAt = Date.now();
+  var layers = _odoAdultLayers(t);
+  if (_odoCurTool === 'sano') {
+    t.layers = [];
+    t.whole = 'sano';
+    t.surfaces = {};
+  } else {
+    if (layers.indexOf(_odoCurTool) === -1) layers.push(_odoCurTool);
+    t.layers = layers;
+    t.whole = _odoCurTool;
+  }
+  t.updatedAt = Date.now();
   _odoAdultHistory(t,'todo',_odoCurTool,prev);
-  _odoAdultSaveData(data); renderOdontogram(); showToast('Condición aplicada al diente '+fdi,'green');
+  _odoAdultSaveData(data); renderOdontogram();
+  showToast(_odoCurTool === 'sano' ? 'Diente '+formatToothNumber(fdi,true)+' marcado sano' : _odoAdultCondition(_odoCurTool).label+' acumulada en diente '+formatToothNumber(fdi,true),'green');
+}
+
+function removeOdoLayer(fdi, layerId) {
+  if (!fdi || !layerId) return;
+  var data = _odoGetData(); _odoAdultRemember(data);
+  if (!data[fdi]) return;
+  var t = data[fdi];
+  var layers = _odoAdultLayers(t).filter(function(id){ return id !== layerId; });
+  t.layers = layers;
+  t.whole = layers.length ? layers[layers.length - 1] : 'sano';
+  t.updatedAt = Date.now();
+  _odoAdultSaveData(data); renderOdontogram();
 }
 
 function odoAdultResetTooth() {
@@ -21683,9 +22349,22 @@ function odoAdultFlushNote(refresh) {
 }
 
 function _odoAdultFinding(t) {
+  var parts = [];
+  var layers = _odoAdultLayers(t);
+  if (layers.length) {
+    parts.push(layers.map(function(id){ return _odoAdultCondition(id).label; }).join(' + '));
+  }
   var groups = {};
-  ODO_SURFACES.forEach(function(s){ var id = _odoAdultEffective(t,s); if (id === 'sano') return; if (!groups[id]) groups[id] = []; groups[id].push(s); });
-  return Object.keys(groups).map(function(id){ return _odoAdultCondition(id).label+' ('+groups[id].join(', ')+')'; }).join(' · ');
+  ODO_SURFACES.forEach(function(s){
+    var id = (t.surfaces && Object.prototype.hasOwnProperty.call(t.surfaces, s)) ? t.surfaces[s] : 'sano';
+    if (id === 'sano') return;
+    if (!groups[id]) groups[id] = [];
+    groups[id].push(s);
+  });
+  Object.keys(groups).forEach(function(id){
+    parts.push(_odoAdultCondition(id).label+' ('+groups[id].join(', ')+')');
+  });
+  return parts.join(' · ');
 }
 
 function renderOdoFindings(data) {
@@ -21693,7 +22372,7 @@ function renderOdoFindings(data) {
   ODO_UPPER.concat(ODO_LOWER).forEach(function(num){ var t = _odoAdultTooth(data,num), finding = _odoAdultFinding(t), note = String(t.note || '').trim(); if (finding || note) rows.push({num:num,finding:finding,note:note}); });
   var count = document.getElementById('odo-findings-count'); if (count) count.textContent = rows.length+' diente'+(rows.length === 1 ? '' : 's');
   var el = document.getElementById('odo-findings'); if (!el) return;
-  el.innerHTML = rows.length ? rows.map(function(r){ return '<div class="ped-finding"><div class="ped-finding-tooth">FDI '+r.num+'</div><div class="ped-finding-text">'+(r.finding ? escapeHTML(r.finding) : '')+(r.note ? '<div style="margin-top:2px;color:var(--ink-2)">'+escapeHTML(r.note)+'</div>' : '')+'</div></div>'; }).join('') : '<div style="font-size:.72rem;color:var(--ink-4);padding:8px 0">Sin hallazgos registrados.</div>';
+  el.innerHTML = rows.length ? rows.map(function(r){ return '<div class="ped-finding"><div class="ped-finding-tooth">'+escapeHTML(formatToothNumber(r.num,true))+'</div><div class="ped-finding-text">'+(r.finding ? escapeHTML(r.finding) : '')+(r.note ? '<div style="margin-top:2px;color:var(--ink-2)">'+escapeHTML(r.note)+'</div>' : '')+'</div></div>'; }).join('') : '<div style="font-size:.72rem;color:var(--ink-4);padding:8px 0">Sin hallazgos registrados.</div>';
 }
 
 function renderOdoHistory() {
@@ -21707,7 +22386,7 @@ function renderOdoHistory() {
   if (!rows.length) { el.innerHTML = '<div style="font-size:.72rem;color:var(--ink-4);padding:8px 0">Sin cambios registrados.</div>'; return; }
   el.innerHTML = rows.slice(0,20).map(function(r){
     var c = _odoAdultCondition(r.h.cond), surf = r.h.surf === 'todo' ? 'Todo el diente' : (ODO_SURF_LABELS[r.h.surf] || r.h.surf);
-    return '<div class="adult-odo-history-row"><span class="ped-finding-tooth">FDI '+r.fdi+'</span><span class="adult-odo-history-cond"><span class="ped-legend-dot" style="display:inline-block;vertical-align:-2px;margin-right:5px;background:'+c.color+';border-color:'+c.stroke+'"></span>'+escapeHTML(c.label)+' · '+escapeHTML(surf)+'</span><span class="adult-odo-history-date">'+escapeHTML(r.h.date || '')+'</span><button class="odo-hist-del" onclick="delOdoHistory('+r.fdi+','+r.hi+')" title="Eliminar del historial">✕</button></div>';
+    return '<div class="adult-odo-history-row"><span class="ped-finding-tooth">'+escapeHTML(formatToothNumber(r.fdi,true))+'</span><span class="adult-odo-history-cond"><span class="ped-legend-dot" style="display:inline-block;vertical-align:-2px;margin-right:5px;background:'+c.color+';border-color:'+c.stroke+'"></span>'+escapeHTML(c.label)+' · '+escapeHTML(surf)+'</span><span class="adult-odo-history-date">'+escapeHTML(r.h.date || '')+'</span><button class="odo-hist-del" onclick="delOdoHistory('+r.fdi+','+r.hi+')" title="Eliminar del historial">✕</button></div>';
   }).join('');
 }
 
@@ -21728,11 +22407,11 @@ function printOdontogram() {
   var data = _odoGetData(), meta = data._meta || {}, today = new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
   function toothBox(num){
     var t = _odoAdultTooth(data,num), orient = _odoAdultOrientation(num);
-    return '<div class="tooth"><b>'+num+'</b><div class="surfs">'+ODO_SURFACES.map(function(s){ var c = _odoAdultCondition(_odoAdultEffective(t,s)), area = s === 'M' ? (orient.mesialRight ? 'D' : 'M') : (s === 'D' ? (orient.mesialRight ? 'M' : 'D') : s); return '<i class="s" style="grid-area:'+area+';background:'+c.color+';border-color:'+c.stroke+'"></i>'; }).join('')+'</div></div>';
+    return '<div class="tooth"><b>'+escapeHTML(formatToothNumber(num,false))+'</b><div class="surfs">'+ODO_SURFACES.map(function(s){ var c = _odoAdultCondition(_odoAdultEffective(t,s)), area = s === 'M' ? (orient.mesialRight ? 'D' : 'M') : (s === 'D' ? (orient.mesialRight ? 'M' : 'D') : s); return '<i class="s" style="grid-area:'+area+';background:'+c.color+';border-color:'+c.stroke+'"></i>'; }).join('')+'</div></div>';
   }
   function arch(teeth,label){ return '<h3>'+label+'</h3><div class="arch">'+teeth.map(toothBox).join('')+'</div>'; }
   var findings = [];
-  ODO_UPPER.concat(ODO_LOWER).forEach(function(num){ var t = _odoAdultTooth(data,num), f = _odoAdultFinding(t); if (f || t.note) findings.push('<tr><td><b>'+num+'</b></td><td>'+_odoAdultText(f)+'</td><td>'+_odoAdultText(t.note)+'</td></tr>'); });
+  ODO_UPPER.concat(ODO_LOWER).forEach(function(num){ var t = _odoAdultTooth(data,num), f = _odoAdultFinding(t); if (f || t.note) findings.push('<tr><td><b>'+escapeHTML(formatToothNumber(num,true))+'</b></td><td>'+_odoAdultText(f)+'</td><td>'+_odoAdultText(t.note)+'</td></tr>'); });
   var legend = ODO_CONDITIONS.map(function(c){ return '<span><i style="background:'+c.color+';border-color:'+c.stroke+'"></i>'+_odoAdultText(c.label)+'</span>'; }).join('');
   var html = '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Odontograma · '+_odoAdultText(p.name)+'</title><style>'
     +'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#151515;padding:22px 26px;font-size:10px;max-width:1020px;margin:auto}.head{display:flex;justify-content:space-between;border-bottom:2px solid #151515;padding-bottom:9px;margin-bottom:12px}.clinic{font-size:15px;font-weight:800}.muted{color:#666}.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.meta div{border:1px solid #ddd;border-radius:7px;padding:7px}.meta b{display:block;font-size:8px;color:#777;text-transform:uppercase;margin-bottom:2px}h3{text-align:center;font-size:9px;letter-spacing:.06em;color:#666;text-transform:uppercase;margin:12px 0 6px}.arch{display:flex;justify-content:center;gap:3px}.tooth{width:42px;border:1px solid #bbb;border-radius:6px;padding:3px;text-align:center}.tooth b{font-size:8px}.surfs{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,7px);grid-template-areas:"V V V" "M O D" "L L L";gap:1px;margin-top:3px}.s{display:block;border:1px solid;border-radius:1px}.legend{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;border-top:1px solid #ddd;padding-top:8px}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:9px;height:9px;border:1px solid;border-radius:2px}table{width:100%;border-collapse:collapse;margin-top:9px}th,td{border:1px solid #ddd;padding:6px;text-align:left}th{background:#f5f5f7;color:#666;font-size:8px;text-transform:uppercase}@media print{@page{size:letter landscape;margin:9mm}body{padding:0}}</style></head><body>'
@@ -23197,10 +23876,20 @@ function renderBdayList() {
 // AVISO DE ACTUALIZACIÓN — una vez por sesión o permanentemente si se elige
 // “No volver a mostrar” en este dispositivo.
 // ══════════════════════════════════════════════════════════
-var UPDATE_NOTICE_VERSION = 'dental_update_2026_11_30_studio_v7_5';
+var UPDATE_NOTICE_VERSION = 'dental_update_2026_12_08_studio_v7_6';
 var _updateNoticeScheduled = false;
 var _updateNoticeShownThisSession = false;
 var _updateNoticeAcknowledged = false;
+var _updateNoticeRetries = 0;
+
+function openUpdateNotice() {
+  var overlay = document.getElementById('update-notice-overlay');
+  if (!overlay) return;
+  _updateNoticeShownThisSession = true;
+  var dontShow = document.getElementById('update-notice-dont-show');
+  if (dontShow) dontShow.checked = true;
+  overlay.style.display = 'flex';
+}
 
 function showUpdateNoticeOnce() {
   if (_updateNoticeAcknowledged || _updateNoticeShownThisSession) return;
@@ -23218,23 +23907,27 @@ function showUpdateNoticeOnce() {
       return;
     }
     var overlay = document.getElementById('update-notice-overlay');
+    if (!overlay) return;
     var passScreen = document.getElementById('pass-screen');
     var loginScreen = document.getElementById('gd-login-screen');
-    var waitingForGoogle = appStorage.getItem('dental_gd_mode') === 'google'
-      && (typeof GD === 'undefined' || !GD._token || !GD._token());
-    // No cubrir activación ni selección de cuenta. Se mostrará cuando la app
-    // ya esté disponible y el usuario pueda continuar normalmente.
-    if ((passScreen && passScreen.style.display !== 'none')
-        || (loginScreen && loginScreen.style.display !== 'none')
-        || waitingForGoogle) return;
-    if (overlay) {
-      _updateNoticeShownThisSession = true;
-      var dontShow = document.getElementById('update-notice-dont-show');
-      if (dontShow) dontShow.checked = true;
-      overlay.style.display = 'flex';
+    var mainEl = document.getElementById('main');
+    var passVisible = passScreen && getComputedStyle(passScreen).display !== 'none';
+    var loginVisible = loginScreen && getComputedStyle(loginScreen).display !== 'none';
+    var mainVisible = mainEl && getComputedStyle(mainEl).display !== 'none';
+    if (passVisible || loginVisible || !mainVisible) {
+      if (_updateNoticeRetries < 12) {
+        _updateNoticeRetries++;
+        setTimeout(showUpdateNoticeOnce, 1200);
+      }
+      return;
     }
-  }, 900);
+    openUpdateNotice();
+  }, 700);
 }
+
+window.addEventListener('load', function() {
+  setTimeout(showUpdateNoticeOnce, 1000);
+});
 
 function closeUpdateNotice() {
   _updateNoticeShownThisSession = true;
@@ -29469,6 +30162,9 @@ function saveBudgetToPatient() {
     subtotalRegular: lb.subtotalRegular || lb.total,
     totalDiscountAmt: lb.totalDiscountAmt || 0,
     notes: lb.notes,
+    photos: (lb.photos || []).map(function(ph) {
+      return { dataUrl: ph.dataUrl, caption: String(ph.caption || '') };
+    }),
     visits: (lb.visits || []).map(function(visit, index) {
       return {
         number:index + 1,
@@ -29562,11 +30258,20 @@ function reprintBudget(patientId, idx) {
       }).join('') + '</div>'
     : '';
 
+  var photosBlock = (b.photos && b.photos.length)
+    ? '<div class="bphotos"><div class="bphotos-title">FOTOGRAFÍAS Y RADIOGRAFÍAS DE APOYO (' + b.photos.length + ')</div><div class="bphotos-grid">'
+      + b.photos.map(function(ph, idx) {
+        return '<div class="bphoto-item"><img src="' + ph.dataUrl + '" alt="Imagen ' + (idx + 1) + '">'
+          + (ph.caption ? '<div class="bphoto-cap">' + escapeHTML(ph.caption) + '</div>' : '') + '</div>';
+      }).join('') + '</div></div>'
+    : '';
+
   var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Presupuesto #'+b.folio+'</title>'
     + '<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,sans-serif;padding:30px 40px;font-size:13px;color:#111;max-width:720px;margin:0 auto}'
     + 'table{width:100%;border-collapse:collapse}th{background:#f0f0f0;padding:8px 6px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em}'
     + '.total-box{background:#111;color:#fff;border-radius:8px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-top:14px}'
     + '.visits{margin-top:14px;border:1px solid #cfe0f5;border-radius:8px;overflow:hidden}.visits-title{padding:8px 10px;background:#e8f1fd;color:#0071e3;font-size:10px;font-weight:700}.visit-row{display:grid;grid-template-columns:58px 1fr 100px;gap:10px;padding:8px 10px;border-top:1px solid #eee;font-size:11px}.visit-row strong:first-child{color:#0071e3}.visit-row strong:last-child{text-align:right}'
+    + '.bphotos{margin-top:14px;border:1px solid #cfe0f5;border-radius:8px;padding:10px 12px;background:#fafcff}.bphotos-title{font-size:10px;font-weight:700;color:#0071e3;margin-bottom:8px}.bphotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.bphoto-item{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff;break-inside:avoid}.bphoto-item img{width:100%;height:125px;object-fit:contain;background:#0f172a;display:block}.bphoto-cap{padding:5px 7px;font-size:10px;color:#475569;text-align:center;font-weight:600}'
     + '@media print{body{padding:18px 24px}}</style></head><body>'
     + '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:20px">'
     + '<div>' + logoHtml
@@ -29587,6 +30292,7 @@ function reprintBudget(patientId, idx) {
     + '<div class="total-box"><span style="font-size:13px;font-weight:600">' + (hasAnyDisc ? 'TOTAL FINAL CON DESCUENTO' : 'TOTAL DEL PRESUPUESTO') + '</span>'
     + '<span style="font-size:22px;font-weight:900">' + fmt$(b.total||0) + '</span></div>'
     + visitsBlock
+    + photosBlock
     + (b.notes ? '<div style="margin-top:12px;padding:10px;background:#fff8e1;border-radius:6px;font-size:12px;color:#555">📌 '+b.notes+'</div>' : '')
     + '<div style="margin-top:30px;font-size:10px;color:#999;text-align:center">Presupuesto estimado · Vigencia 30 días</div>'
     + '</body></html>';
@@ -30638,25 +31344,76 @@ function openPatientSpecialty(id){
   var m=_specConfig(id);_specPatId=curId;if(!m||!_specPatient())return;
   _specCurrent=id;_specEditingId=null;_specOpenOverlay();_specSetWindowMode(m);renderSpecialtiesHub();
 }
+function togglePatientDocsMenu(e) {
+  if (e) e.stopPropagation();
+  var menu = document.getElementById('ph-docs-menu');
+  if (menu) menu.classList.toggle('open');
+}
+function closePatientDocsMenu() {
+  var menu = document.getElementById('ph-docs-menu');
+  if (menu) menu.classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  var wrap = document.getElementById('ph-more-wrap');
+  if (wrap && !wrap.contains(e.target)) closePatientDocsMenu();
+});
+
+var _patientExtraModulesOpen = false;
+function toggleExtraPatientModules() {
+  _patientExtraModulesOpen = !_patientExtraModulesOpen;
+  var extraEl = document.getElementById('patient-modules-extra');
+  var btn = document.getElementById('patient-modules-more-btn');
+  if (extraEl) extraEl.classList.toggle('open', _patientExtraModulesOpen);
+  if (btn) {
+    var count = btn.getAttribute('data-extra-count') || '0';
+    btn.innerHTML = _patientExtraModulesOpen ? '▲ Ocultar especialidades' : ('＋ Más especialidades (' + count + ') ▾');
+  }
+}
+
 function renderPatientModulesBar(patient){
-  var el=document.getElementById('patient-modules-list');if(!el||!patient)return;
+  var el=document.getElementById('patient-modules-list');
+  var extraEl=document.getElementById('patient-modules-extra');
+  if(!el||!patient)return;
   var specialtyData=patient.specialtyModules||{},specialtyTotal=0;
   SPECIALTY_MODULES.forEach(function(m){specialtyTotal+=(specialtyData[m.id]||[]).length;});
-  var integrated=[
-    {id:'recetas-libres',icon:'☤',label:'Recetas médicas',color:'#2563eb',pale:'#eff6ff',count:(patient.customPrescriptions||[]).length,action:'openFreeRxForPatient(curId)'},
-    {id:'justificantes',icon:'🏥',label:'Justificantes',color:'#0d9488',pale:'#f0fdfa',count:(patient.medicalCertificates||[]).length,action:'openJustificanteForPatient(curId)'},
-    {id:'laboratorio',icon:'🧪',label:'Laboratorio',color:'#7c3aed',pale:'#f5f3ff',count:(typeof countPatientLabOrders==='function'?countPatientLabOrders(patient.id):0),action:'openLabForPatient(curId)'},
-    {id:'radiologia',icon:'🩻',label:'Órdenes de radiografías',color:'#086d80',pale:'#e5f5f7',count:(patient.radiologyOrders||[]).length,action:'openRadiologyOrders()'},
+  var core=[
     {id:'odontograma',icon:'🦷',label:'Odontograma',color:'#0071e3',pale:'#eaf3ff',count:_patientModuleNumericCount(patient.odontogram),action:'openOdontogram()'},
-    {id:'odontopediatria',icon:'🧒',label:'Odontopediatría',color:'#d97706',pale:'#fff7e8',count:_patientModuleNumericCount(patient.odontogramaPed),action:'openOdontogramPed()'},
+    {id:'recetas-libres',icon:'☤',label:'Recetas',color:'#2563eb',pale:'#eff6ff',count:(patient.customPrescriptions||[]).length,action:'openFreeRxForPatient(curId)'},
+    {id:'radiologia',icon:'🩻',label:'Radiografías',color:'#086d80',pale:'#e5f5f7',count:(patient.radiologyOrders||[]).length,action:'openRadiologyOrders()'},
     {id:'periodoncia',icon:'📊',label:'Periodoncia',color:'#168a45',pale:'#eaf8ef',count:(patient.perioSessions||[]).length,action:'openPeriodontogram()'},
-    {id:'ortodoncia',icon:'😬',label:'Ortodoncia',color:'#db2777',pale:'#fff0f7',count:((patient.orthoData||{}).controls||[]).length,action:'openOrthoModule()'}
+    {id:'odontopediatria',icon:'🧒',label:'Odontopediatría',color:'#d97706',pale:'#fff7e8',count:_patientModuleNumericCount(patient.odontogramaPed),action:'openOdontogramPed()'},
+    {id:'ortodoncia',icon:'😬',label:'Ortodoncia',color:'#db2777',pale:'#fff0f7',count:((patient.orthoData||{}).controls||[]).length,action:'openOrthoModule()'},
+    {id:'laboratorio',icon:'🧪',label:'Laboratorio',color:'#7c3aed',pale:'#f5f3ff',count:(typeof countPatientLabOrders==='function'?countPatientLabOrders(patient.id):0),action:'openLabForPatient(curId)'},
+    {id:'justificantes',icon:'🏥',label:'Justificantes',color:'#0d9488',pale:'#f0fdfa',count:(patient.medicalCertificates||[]).length,action:'openJustificanteForPatient(curId)'}
   ];
-  var integratedTotal=integrated.reduce(function(n,m){return n+m.count;},0);
+  var integratedTotal=core.reduce(function(n,m){return n+m.count;},0);
+  function pillHTML(m, onclickStr){
+    return '<button type="button" class="patient-module-pill'+(m.count?' has-data':'')+'" style="--module-color:'+m.color+';--module-pale:'+m.pale+'" onclick="'+onclickStr+'"><span class="patient-module-icon">'+m.icon+'</span>'+escapeHTML(m.label)+'<span class="patient-module-count">'+m.count+'</span></button>';
+  }
+  // Módulos principales: siempre visibles los 5 más frecuentes + cualquiera que ya tenga registros (>0)
+  var alwaysIds=['odontograma','recetas-libres','radiologia','periodoncia','ortodoncia'];
+  var primaryPills=[], extraPills=[];
+  core.forEach(function(m){
+    if(alwaysIds.indexOf(m.id)!==-1 || m.count>0) primaryPills.push(pillHTML(m, m.action));
+    else extraPills.push(pillHTML(m, m.action));
+  });
+  SPECIALTY_MODULES.forEach(function(m){
+    var count=(specialtyData[m.id]||[]).length;
+    var item={icon:m.icon,label:m.label,color:m.color,pale:m.pale,count:count};
+    var htmlBtn=pillHTML(item, 'openPatientSpecialty(\''+m.id+'\')');
+    if(count>0) primaryPills.push(htmlBtn);
+    else extraPills.push(htmlBtn);
+  });
   var html='<button type="button" class="patient-module-pill summary" onclick="openSpecialtiesHub()"><span class="patient-module-icon">✦</span>Resumen clínico<span class="patient-module-count">'+(integratedTotal+specialtyTotal)+'</span></button>';
-  html+=integrated.map(function(m){return '<button type="button" class="patient-module-pill'+(m.count?' has-data':'')+'" style="--module-color:'+m.color+';--module-pale:'+m.pale+'" onclick="'+m.action+'"><span class="patient-module-icon">'+m.icon+'</span>'+escapeHTML(m.label)+'<span class="patient-module-count">'+m.count+'</span></button>';}).join('');
-  html+=SPECIALTY_MODULES.map(function(m){var count=(specialtyData[m.id]||[]).length;return '<button type="button" class="patient-module-pill'+(count?' has-data':'')+'" style="--module-color:'+m.color+';--module-pale:'+m.pale+'" onclick="openPatientSpecialty(\''+m.id+'\')"><span class="patient-module-icon">'+m.icon+'</span>'+escapeHTML(m.label)+'<span class="patient-module-count">'+count+'</span></button>';}).join('');
+  html+=primaryPills.join('');
+  if(extraPills.length){
+    html+='<button type="button" id="patient-modules-more-btn" data-extra-count="'+extraPills.length+'" class="patient-module-pill patient-module-toggle" onclick="toggleExtraPatientModules()">'+(_patientExtraModulesOpen?'▲ Ocultar especialidades':'＋ Más especialidades ('+extraPills.length+') ▾')+'</button>';
+  }
   el.innerHTML=html;
+  if(extraEl){
+    extraEl.innerHTML=extraPills.join('');
+    extraEl.classList.toggle('open', _patientExtraModulesOpen && extraPills.length>0);
+  }
 }
 
 function openSpecialtiesHub() {
@@ -31831,10 +32588,14 @@ window.addEventListener('resize', function() {
         <div class="adult-odo-title-icon">🦷</div>
         <div style="min-width:0">
           <h2 class="adult-odo-title" id="odo-title">Odontograma adulto</h2>
-          <div class="adult-odo-subtitle"><span id="odo-patient-name">Paciente</span> · Dentición permanente · Notación FDI</div>
+          <div class="adult-odo-subtitle"><span id="odo-patient-name">Paciente</span> · Dentición permanente · <span id="odo-notation-label">Notación FDI (11–48)</span></div>
         </div>
       </div>
       <div class="adult-odo-header-actions">
+        <div class="odo-notation-toggle" title="Elegir sistema de numeración dental">
+          <button type="button" class="odo-notation-btn active" data-notation="FDI" onclick="setOdoNotation('FDI')">FDI (11–48)</button>
+          <button type="button" class="odo-notation-btn" data-notation="ADA" onclick="setOdoNotation('ADA')">Universal / EUA (1–32)</button>
+        </div>
         <button class="btn btn-ghost btn-sm" id="odo-undo-btn" onclick="undoOdontogram()" disabled>↶ Deshacer</button>
         <button class="btn btn-ghost btn-sm adult-odo-print" onclick="printOdontogram()">🖨️ Resumen</button>
         <button class="ortho-icon-btn" onclick="closeOdontogram()" aria-label="Cerrar odontograma">✕</button>
@@ -32187,7 +32948,16 @@ window.addEventListener('resize', function() {
       <div id="help-no-results" style="display:none;text-align:center;padding:50px 20px;color:var(--ink-3)"><div style="font-size:2rem;margin-bottom:8px">🔎</div>No encontramos ese tema. Prueba con otra palabra.</div>
 
       <section id="h-novedades" style="margin-bottom:28px">
-        <h3>✨ Novedades — Edición Studio v7.5 (Noviembre 2026)</h3>
+        <h3>✨ Novedades — Edición Studio v7.6 (Diciembre 2026)</h3>
+        <div style="display:grid;gap:14px;margin-top:12px;margin-bottom:22px;font-size:.85rem;line-height:1.55">
+          <div><h4>📸 Fotos y Radiografías (Rx del Radiovisiógrafo) en Presupuestos</h4><p>En <strong>Presupuestos</strong> ahora puedes arrastrar y soltar (o pegar con <strong>Ctrl/Cmd+V</strong>) fotos intraorales y radiografías del radiovisiógrafo con etiquetas personalizadas. Aparecen en la vista previa, se guardan en el historial del paciente y salen integradas al imprimir o guardar como PDF.</p></div>
+          <div><h4>💱 Cambio Rápido de Moneda (MXN / USD y otras divisas)</h4><p>Cambia de <strong>pesos (MXN)</strong> a <strong>dólares (USD)</strong> o cualquier otra moneda en 1 clic desde la barra superior o directamente en la pantalla de Presupuestos.</p></div>
+          <div><h4>🦷 Odontograma FDI / Universal (EUA), Multi-Capa y 8 Nuevos Diagnósticos</h4><p>Alterna entre sistema <strong>FDI (11–48)</strong> y <strong>Universal / EUA (1–32)</strong> sin perder registros. Ahora puedes <strong>acumular varias condiciones en el mismo diente</strong> (por ejemplo, Endodoncia + Corona) y registrar 8 diagnósticos nuevos: <em>Caries incipiente, Resto radicular, Sarro (cálculo dental), Absceso, Atrición, Abrasión, Incrustación y Fluorosis dental</em>.</p></div>
+          <div><h4>👤 Fotografía de Perfil del Paciente y Ficha Clínica Reordenada</h4><p>Sube o cambia la foto de perfil de cada paciente desde su formulario o tocando su avatar en el expediente (también visible en la lista de pacientes). La cabecera del expediente ahora agrupa los documentos en un menú compacto y muestra primero los módulos con actividad.</p></div>
+          <div><h4>📅 Estatus de Flujo de Citas y 🔒 Bloqueo Anti-Movimientos en Agenda</h4><p>Actualiza el estatus de cada cita (<strong>Pendiente, Confirmado, En espera, En atención, Finalizado y Cancelada</strong>) y protege la agenda con el botón global <strong>🔒 Citas fijadas</strong> o el pin individual (<strong>📌</strong>) para evitar mover citas por accidente.</p></div>
+          <div><h4>💰 Adeudos Solo por Tratamientos Realizados + 🔍 Buscador Inteligente</h4><p>Generar un presupuesto ya no crea deuda automática: el saldo pendiente se calcula únicamente sobre los tratamientos marcados como <strong>realizados (✓)</strong> y cargos manuales. Además, tanto <strong>Presupuestos</strong> como <strong>Recibos</strong> cuentan con buscador inteligente de tratamientos en vivo.</p></div>
+        </div>
+        <h3 style="margin-top:6px;opacity:.82">✨ Edición Studio v7.5 (Noviembre 2026)</h3>
         <div style="display:grid;gap:14px;margin-top:12px;font-size:.85rem;line-height:1.55">
           <div><h4>🛡️ Bóveda Médico-Legal y Firma Digital Táctil en Consentimientos, Recetas, Controles e Historia Clínica</h4><p>Tus pacientes ahora pueden firmar con el dedo, Apple Pencil o mouse en <strong>Consentimientos Informados, Historia Clínica, Recetas, Indicaciones Postoperatorias y Controles de Ortodoncia / Seguimiento</strong>. Cada documento emitido o firmado guarda una copia inmutable en la tarjeta <strong>🛡️ Respaldo médico-legal</strong> dentro del expediente del paciente lista para ver o descargar en PDF.</p></div>
           <div><h4>⭐ Plantillas de "Mis Recetas" Personalizadas + ✍️ Recetario Médico Libre</h4><p>En <strong>Recetas médicas</strong> usa el botón <strong>⭐ ＋ Agregar receta personalizada</strong> (o el filtro <strong>⭐ Mis recetas</strong>) para crear tus propios protocolos con las indicaciones exactas como te gustan. También puedes redactar libremente en el <strong>Recetario Médico Directo</strong> (Media Carta o Carta) y guardarla como plantilla en 1 clic.</p></div>
