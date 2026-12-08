@@ -335,40 +335,70 @@ tbody tr:hover td { background: rgba(0,113,227,0.03); }
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .patient-header {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--r-xl); padding: 20px 24px;
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-radius: var(--r-xl); padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
   box-shadow: var(--sh-sm); margin-bottom: 14px;
 }
+.ph-top-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; width: 100%;
+}
+.ph-identity {
+  display: flex; align-items: center; gap: 14px; flex: 1 1 260px; min-width: 0;
+}
 .avatar {
-  width: 52px; height: 52px; border-radius: 50%;
+  width: 56px; height: 56px; border-radius: 50%;
   background: linear-gradient(145deg, #2997ff, #0071e3);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.15rem; font-weight: 700; color: #fff;
   flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,113,227,0.3);
-  letter-spacing: -.02em;
+  letter-spacing: -.02em; position: relative; overflow: hidden; cursor: pointer;
 }
-.ph-info { flex: 1 1 260px; min-width: 0; }
-.ph-info h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; overflow-wrap:anywhere; }
-.ph-info p  { font-size: .8rem; color: var(--ink-3); margin-top: 2px; }
+.avatar::after {
+  content: '📷'; position: absolute; inset: 0;
+  background: rgba(0,0,0,.48); display: flex; align-items: center; justify-content: center;
+  font-size: .95rem; opacity: 0; transition: opacity .16s;
+}
+.avatar:hover::after { opacity: 1; }
+#det-hc-number:empty { display: none !important; }
+.ph-info { flex: 1 1 200px; min-width: 0; }
+.ph-info h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; overflow-wrap:anywhere; }
+.ph-info p  { font-size: .8rem; color: var(--ink-3); margin-top: 3px; }
 .ph-actions {
-  width: 100%; margin-left: 68px; display: flex; gap: 8px;
-  flex-wrap: wrap; align-items: center;
+  display: flex; gap: 7px; flex-wrap: wrap; align-items: center; justify-content: flex-end;
 }
 .ph-actions .btn { white-space: nowrap; }
-.patient-modules-bar{width:calc(100% - 68px);margin-left:68px;padding-top:12px;border-top:1px solid var(--border);}
-.patient-modules-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.ph-more-wrap { position: relative; display: inline-flex; }
+.ph-more-menu {
+  display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 205px;
+  background: var(--card); border: 1px solid var(--border-med); border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.22); padding: 5px; z-index: 90;
+  flex-direction: column; gap: 2px;
+}
+.ph-more-menu.open { display: flex; }
+.ph-more-menu button {
+  width: 100%; border: none; background: transparent; color: var(--ink);
+  font: inherit; font-size: .78rem; font-weight: 600; text-align: left;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.ph-more-menu button:hover { background: var(--blue-pale); color: var(--blue); }
+.patient-modules-bar{width:100%;margin-left:0;padding-top:12px;border-top:1px solid var(--border);}
+.patient-modules-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
 .patient-modules-title{display:flex;align-items:center;gap:7px;font-size:.63rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);}
 .patient-modules-hint{font-size:.61rem;color:var(--ink-4);}
-.patient-modules-list{display:flex;flex-wrap:wrap;gap:6px;}
-.patient-module-pill{--module-color:var(--blue);--module-pale:var(--blue-pale);display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 9px;border:1px solid var(--border-med);border-radius:10px;background:var(--card);color:var(--ink-2);font:inherit;font-size:.67rem;font-weight:760;cursor:pointer;white-space:nowrap;transition:transform .14s,border-color .14s,background .14s;}
-.patient-module-pill:hover{transform:translateY(-2px);border-color:var(--module-color);background:var(--module-pale);color:var(--module-color);}
+.patient-modules-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.patient-modules-extra{display:none;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);}
+.patient-modules-extra.open{display:flex;}
+.patient-module-toggle{border-style:dashed;color:var(--blue);background:var(--blue-pale);border-color:color-mix(in srgb,var(--blue) 35%,var(--border-med));}
+.patient-module-pill{--module-color:var(--blue);--module-pale:var(--blue-pale);display:inline-flex;align-items:center;gap:6px;min-height:33px;padding:5px 9px;border:1px solid var(--border-med);border-radius:10px;background:var(--card);color:var(--ink-2);font:inherit;font-size:.68rem;font-weight:750;cursor:pointer;white-space:nowrap;transition:transform .14s,border-color .14s,background .14s;}
+.patient-module-pill:hover{transform:translateY(-1px);border-color:var(--module-color);background:var(--module-pale);color:var(--module-color);}
 .patient-module-pill.summary{background:linear-gradient(135deg,#5e5ce6,#0071e3);border-color:transparent;color:#fff;box-shadow:0 5px 13px rgba(94,92,230,.18);}
-.patient-module-icon{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--module-pale);color:var(--module-color);font-size:.72rem;}
+.patient-module-icon{width:21px;height:21px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--module-pale);color:var(--module-color);font-size:.72rem;}
 .patient-module-pill.summary .patient-module-icon{background:rgba(255,255,255,.18);color:#fff;}
-.patient-module-count{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--bg);color:var(--ink-4);display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:850;}
+.patient-module-count{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--bg);color:var(--ink-4);display:flex;align-items:center;justify-content:center;font-size:.54rem;font-weight:850;}
 .patient-module-pill.has-data .patient-module-count{background:var(--module-pale);color:var(--module-color);}
 .patient-module-pill.summary .patient-module-count{background:rgba(255,255,255,.18);color:#fff;}
-@media(max-width:760px){.patient-modules-bar{width:100%;margin-left:0}.patient-modules-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.patient-modules-list::-webkit-scrollbar{display:none}.patient-modules-hint{display:none}}
+@media(max-width:760px){.ph-actions{width:100%;justify-content:flex-start}.patient-modules-bar{width:100%;margin-left:0}.patient-modules-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.patient-modules-list::-webkit-scrollbar{display:none}.patient-modules-hint{display:none}}
 
 .alerts-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .alert-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 980px; font-size: .76rem; font-weight: 600; }
@@ -8503,47 +8533,47 @@ a:focus-visible {
       <div style="width:56px;height:56px;flex:0 0 auto;border-radius:16px;background:linear-gradient(145deg,var(--blue,#0071e3),#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-size:1.65rem;box-shadow:0 12px 26px -6px color-mix(in srgb,var(--blue,#0071e3) 45%,transparent)">✨</div>
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-          <span style="font-size:.65rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Gran actualización online</span>
-          <span style="font-size:.62rem;font-weight:800;color:var(--ink-3);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:999px">EDICIÓN STUDIO v7.5 · NOV 2026</span>
+          <span style="font-size:.65rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Nueva actualización disponible</span>
+          <span style="font-size:.62rem;font-weight:800;color:var(--ink-3);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:999px">EDICIÓN STUDIO v7.6 · DIC 2026</span>
         </div>
-        <h2 id="update-notice-title" style="font-size:1.38rem;line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.025em">¡Nuevas funciones clínicas, firmas legales y mejoras pedidas por colegas!</h2>
+        <h2 id="update-notice-title" style="font-size:1.38rem;line-height:1.2;margin:0;color:var(--ink);letter-spacing:-.025em">¡Fotos y Rx en presupuestos, odontograma FDI/EUA multi-capa, moneda MXN/USD y más!</h2>
       </div>
     </div>
 
-    <p style="font-size:.85rem;color:var(--ink-2);line-height:1.55;margin:0 0 14px">Integramos todas las herramientas nuevas y las sugerencias que nos enviaron para hacer tu consulta mucho más rápida, completa y protegida en computadora, tablet y celular:</p>
+    <p style="font-size:.85rem;color:var(--ink-2);line-height:1.55;margin:0 0 14px">Incorporamos las mejoras más solicitadas por colegas para trabajar más rápido, con mayor precisión clínica y mejor control de citas, moneda y adeudos:</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:10px;margin-bottom:16px">
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🛡️ Bóveda Médico-Legal y Firma Digital en Pantalla</strong>
-        <span style="color:var(--ink-2)">Firma táctil o con mouse en <b>Consentimientos, Historia Clínica, Recetas, Indicaciones y Controles de Ortodoncia/Seguimiento</b>. Todo queda respaldado con copia inmutable en el expediente del paciente.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">📸 Fotos y Radiografías (Rx) en Presupuestos</strong>
+        <span style="color:var(--ink-2)">Arrastra, selecciona o pega con <b>Ctrl/Cmd+V</b> fotos clínicas o Rx del radiovisiógrafo al generar un presupuesto. Se muestran en la vista previa, se guardan en el historial y salen listas al imprimir o exportar en PDF.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">⭐ Plantillas de "Mis Recetas" + ✍️ Recetario Libre</strong>
-        <span style="color:var(--ink-2)">Agrega y guarda tus propias <b>recetas personalizadas</b> con todas tus indicaciones favoritas, o redacta directo como en recetario físico (Media Carta o Carta) para PDF y WhatsApp.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">💱 Cambio Rápido de Moneda (MXN / USD)</strong>
+        <span style="color:var(--ink-2)">Alterna entre <b>pesos (MXN), dólares (USD)</b> u otras divisas en 1 clic desde la barra superior o dentro de Presupuestos, ideal para consultorios en frontera o pacientes internacionales.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🏷️ Descuentos en Presupuestos (%) + 💳 Mensualidades</strong>
-        <span style="color:var(--ink-2)">Muestra <b>Subtotal, % de Descuento, Ahorro y Total final</b> por tratamiento o general en tus presupuestos, y controla planes de mensualidades con cobro en 1 clic directo a Caja.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🦷 Odontograma FDI / Universal (EUA) + Multi-Capa</strong>
+        <span style="color:var(--ink-2)">Cambia entre <b>FDI (11–48) y Universal / EUA (1–32)</b> sin perder datos. Ahora puedes <b>acumular condiciones en el mismo diente</b> (ej. Endodoncia + Corona) sin que una borre a la otra.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔬 Endodoncia: Conductometría Separada por Conductos</strong>
-        <span style="color:var(--ink-2)">Nueva tabla individual por conducto (<b>MV, MV2, DV, P, ML, D…</b>) para anotar por separado <b>Longitud de trabajo, Lima maestra, Cono maestro y Referencia</b> con plantillas en 1 clic.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🩺 8 Nuevos Diagnósticos en el Odontograma</strong>
+        <span style="color:var(--ink-2)">Se añadieron: <b>Caries incipiente, Resto radicular, Sarro (cálculo dental), Absceso, Atrición, Abrasión, Incrustación y Fluorosis dental</b>.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔍 Buscador Inteligente Sin Tildes + Anti-Duplicados</strong>
-        <span style="color:var(--ink-2)">Busca en Agenda, Pacientes, Presupuestos y <b>Ctrl+K</b> con o sin acentos (<i>"ivan" ↔ "Iván"</i>) o palabras salteadas, con alerta automática para evitar crear 2 historias clínicas del mismo paciente.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">📅 Estatus de Citas + 🔒 Bloqueo Anti-Movimientos</strong>
+        <span style="color:var(--ink-2)">Controla el flujo de pacientes con <b>Confirmado, En espera, En atención y Finalizado</b>. Además, las citas ahora cuentan con <b>bloqueo global y fijación individual (📌)</b> para evitar moverlas por error al hacer clic.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🧪 Laboratorio Dental + 📦 Inventario + 🏥 Justificantes</strong>
-        <span style="color:var(--ink-2)">Control de trabajos de laboratorio con alertas en Inicio antes de la cita, inventario con avisos de stock bajo/caducidad y generador oficial de constancias y justificantes médicos.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">💰 Adeudos Solo por Tratamientos Realizados</strong>
+        <span style="color:var(--ink-2)">Elaborar un presupuesto ya <b>no genera deuda automática</b>. El saldo pendiente se calcula únicamente al marcar tratamientos como <b>realizados (✓)</b>, diferenciando claramente lo presupuestado de lo ejecutado.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🪑 Agenda Multi-Unidad (1–4) + 📸 Antes/Después + 🎙️ Voz</strong>
-        <span style="color:var(--ink-2)">Agenda pacientes en el mismo horario en distintas unidades y doctores, descarga fotos <b>Antes y Después con tu marca</b> y dicta notas clínicas por micrófono.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">🔍 Buscador Inteligente en Presupuestos y Recibos</strong>
+        <span style="color:var(--ink-2)">Escribe el nombre de cualquier tratamiento o concepto para filtrarlo al instante y agregarlo en 1 clic al elaborar presupuestos o generar recibos, sin desplazarte por toda la lista.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">🎨 10 Temas Independientes, Barra SVG y Autoguardado</strong>
-        <span style="color:var(--ink-2)">Tu tema en la compu y en el celular son independientes, portada estable al renovar la sesión de 60 min y autoguardado automático de tus datos en órdenes Rx y documentos.</span>
+        <strong style="display:block;color:var(--ink);margin-bottom:3px">👤 Foto de Perfil del Paciente + Ficha Reordenada</strong>
+        <span style="color:var(--ink-2)">Agrega fotografía de perfil a cada expediente (visible también en la lista de pacientes) y disfruta una <b>cabecera del expediente más limpia</b> con menú de documentos y especialidades colapsables.</span>
       </div>
     </div>
 
@@ -10139,28 +10169,41 @@ a:focus-visible {
       <button class="btn btn-ghost btn-sm no-print" onclick="showList()" style="margin-bottom:12px">← Volver</button>
       <div id="det-alerts" class="alerts-row"></div>
       <div class="patient-header">
-        <div class="avatar" id="det-avatar" onclick="triggerDetailProfilePhoto()" title="Clic para agregar o cambiar fotografía de perfil">—</div>
-        <input type="file" id="det-profile-photo-input" accept="image/*" style="display:none" onchange="handleDetailProfilePhoto(this)">
-        <div class="ph-info">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <h2 id="det-name">—</h2>
-            <span id="det-hc-number" style="font-size:.72rem;font-weight:700;color:var(--ink-4);background:var(--bg);border:1px solid var(--border-med);border-radius:12px;padding:2px 9px"></span>
-            <span id="det-doctor" style="font-size:.72rem;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:12px;padding:2px 9px">👨‍⚕️ Sin doctor asignado</span>
+        <div class="ph-top-row">
+          <div class="ph-identity">
+            <div class="avatar" id="det-avatar" onclick="triggerDetailProfilePhoto()" title="Clic para agregar o cambiar fotografía de perfil">—</div>
+            <input type="file" id="det-profile-photo-input" accept="image/*" style="display:none" onchange="handleDetailProfilePhoto(this)">
+            <div class="ph-info">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <h2 id="det-name">—</h2>
+                <span id="det-hc-number" style="font-size:.72rem;font-weight:700;color:var(--ink-4);background:var(--bg);border:1px solid var(--border-med);border-radius:12px;padding:2px 9px"></span>
+                <span id="det-doctor" style="font-size:.72rem;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:12px;padding:2px 9px">👨‍⚕️ Sin doctor asignado</span>
+              </div>
+              <p id="det-sub">—</p>
+            </div>
           </div>
-          <p id="det-sub">—</p>
-        </div>
-        <div class="ph-actions no-print">
-          <button class="btn btn-primary btn-sm" onclick="goToPatientBudget()">💰 Presupuesto</button>
-          <button class="btn btn-success btn-sm" onclick="openWA()">💬 WhatsApp</button>
-          <button class="btn btn-ghost btn-sm" onclick="openAviso()">🔒 Aviso priv.</button>
-          <button class="btn btn-ghost btn-sm" onclick="openSignatureForHC()">✍️ Firmar expediente</button>
-          <button class="btn btn-ghost btn-sm" onclick="printHistoriaClinica()">🖨️ Imprimir expediente</button>
-          <button class="btn btn-ghost btn-sm" onclick="openPhotoModule()">📸 Fotos</button>
-          <button class="btn btn-ghost btn-sm" onclick="editCurrent()">✏️ Editar</button>
+          <div class="ph-actions no-print">
+            <button class="btn btn-primary btn-sm" onclick="goToPatientBudget()">💰 Presupuesto</button>
+            <button class="btn btn-success btn-sm" onclick="openWA()">💬 WhatsApp</button>
+            <button class="btn btn-ghost btn-sm" onclick="openPhotoModule()">📸 Fotos</button>
+            <button class="btn btn-ghost btn-sm" onclick="editCurrent()">✏️ Editar</button>
+            <div class="ph-more-wrap" id="ph-more-wrap">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="togglePatientDocsMenu(event)">📄 Documentos ▾</button>
+              <div class="ph-more-menu" id="ph-docs-menu">
+                <button type="button" onclick="closePatientDocsMenu();openSignatureForHC()">✍️ Firmar expediente</button>
+                <button type="button" onclick="closePatientDocsMenu();printHistoriaClinica()">🖨️ Imprimir expediente</button>
+                <button type="button" onclick="closePatientDocsMenu();openAviso()">🔒 Aviso de privacidad</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="patient-modules-bar no-print">
-          <div class="patient-modules-head"><div class="patient-modules-title">✦ Módulos clínicos del paciente</div><div class="patient-modules-hint">Acceso directo · el número indica registros existentes</div></div>
+          <div class="patient-modules-head">
+            <div class="patient-modules-title">✦ Módulos clínicos del paciente</div>
+            <div class="patient-modules-hint">Los módulos con actividad aparecen arriba · el resto en Especialidades</div>
+          </div>
           <div class="patient-modules-list" id="patient-modules-list"></div>
+          <div class="patient-modules-extra" id="patient-modules-extra"></div>
         </div>
       </div>
       <div class="detail-grid" style="margin-bottom:14px">
@@ -23833,7 +23876,7 @@ function renderBdayList() {
 // AVISO DE ACTUALIZACIÓN — una vez por sesión o permanentemente si se elige
 // “No volver a mostrar” en este dispositivo.
 // ══════════════════════════════════════════════════════════
-var UPDATE_NOTICE_VERSION = 'dental_update_2026_11_30_studio_v7_5';
+var UPDATE_NOTICE_VERSION = 'dental_update_2026_12_08_studio_v7_6';
 var _updateNoticeScheduled = false;
 var _updateNoticeShownThisSession = false;
 var _updateNoticeAcknowledged = false;
@@ -31287,25 +31330,76 @@ function openPatientSpecialty(id){
   var m=_specConfig(id);_specPatId=curId;if(!m||!_specPatient())return;
   _specCurrent=id;_specEditingId=null;_specOpenOverlay();_specSetWindowMode(m);renderSpecialtiesHub();
 }
+function togglePatientDocsMenu(e) {
+  if (e) e.stopPropagation();
+  var menu = document.getElementById('ph-docs-menu');
+  if (menu) menu.classList.toggle('open');
+}
+function closePatientDocsMenu() {
+  var menu = document.getElementById('ph-docs-menu');
+  if (menu) menu.classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  var wrap = document.getElementById('ph-more-wrap');
+  if (wrap && !wrap.contains(e.target)) closePatientDocsMenu();
+});
+
+var _patientExtraModulesOpen = false;
+function toggleExtraPatientModules() {
+  _patientExtraModulesOpen = !_patientExtraModulesOpen;
+  var extraEl = document.getElementById('patient-modules-extra');
+  var btn = document.getElementById('patient-modules-more-btn');
+  if (extraEl) extraEl.classList.toggle('open', _patientExtraModulesOpen);
+  if (btn) {
+    var count = btn.getAttribute('data-extra-count') || '0';
+    btn.innerHTML = _patientExtraModulesOpen ? '▲ Ocultar especialidades' : ('＋ Más especialidades (' + count + ') ▾');
+  }
+}
+
 function renderPatientModulesBar(patient){
-  var el=document.getElementById('patient-modules-list');if(!el||!patient)return;
+  var el=document.getElementById('patient-modules-list');
+  var extraEl=document.getElementById('patient-modules-extra');
+  if(!el||!patient)return;
   var specialtyData=patient.specialtyModules||{},specialtyTotal=0;
   SPECIALTY_MODULES.forEach(function(m){specialtyTotal+=(specialtyData[m.id]||[]).length;});
-  var integrated=[
-    {id:'recetas-libres',icon:'☤',label:'Recetas médicas',color:'#2563eb',pale:'#eff6ff',count:(patient.customPrescriptions||[]).length,action:'openFreeRxForPatient(curId)'},
-    {id:'justificantes',icon:'🏥',label:'Justificantes',color:'#0d9488',pale:'#f0fdfa',count:(patient.medicalCertificates||[]).length,action:'openJustificanteForPatient(curId)'},
-    {id:'laboratorio',icon:'🧪',label:'Laboratorio',color:'#7c3aed',pale:'#f5f3ff',count:(typeof countPatientLabOrders==='function'?countPatientLabOrders(patient.id):0),action:'openLabForPatient(curId)'},
-    {id:'radiologia',icon:'🩻',label:'Órdenes de radiografías',color:'#086d80',pale:'#e5f5f7',count:(patient.radiologyOrders||[]).length,action:'openRadiologyOrders()'},
+  var core=[
     {id:'odontograma',icon:'🦷',label:'Odontograma',color:'#0071e3',pale:'#eaf3ff',count:_patientModuleNumericCount(patient.odontogram),action:'openOdontogram()'},
-    {id:'odontopediatria',icon:'🧒',label:'Odontopediatría',color:'#d97706',pale:'#fff7e8',count:_patientModuleNumericCount(patient.odontogramaPed),action:'openOdontogramPed()'},
+    {id:'recetas-libres',icon:'☤',label:'Recetas',color:'#2563eb',pale:'#eff6ff',count:(patient.customPrescriptions||[]).length,action:'openFreeRxForPatient(curId)'},
+    {id:'radiologia',icon:'🩻',label:'Radiografías',color:'#086d80',pale:'#e5f5f7',count:(patient.radiologyOrders||[]).length,action:'openRadiologyOrders()'},
     {id:'periodoncia',icon:'📊',label:'Periodoncia',color:'#168a45',pale:'#eaf8ef',count:(patient.perioSessions||[]).length,action:'openPeriodontogram()'},
-    {id:'ortodoncia',icon:'😬',label:'Ortodoncia',color:'#db2777',pale:'#fff0f7',count:((patient.orthoData||{}).controls||[]).length,action:'openOrthoModule()'}
+    {id:'odontopediatria',icon:'🧒',label:'Odontopediatría',color:'#d97706',pale:'#fff7e8',count:_patientModuleNumericCount(patient.odontogramaPed),action:'openOdontogramPed()'},
+    {id:'ortodoncia',icon:'😬',label:'Ortodoncia',color:'#db2777',pale:'#fff0f7',count:((patient.orthoData||{}).controls||[]).length,action:'openOrthoModule()'},
+    {id:'laboratorio',icon:'🧪',label:'Laboratorio',color:'#7c3aed',pale:'#f5f3ff',count:(typeof countPatientLabOrders==='function'?countPatientLabOrders(patient.id):0),action:'openLabForPatient(curId)'},
+    {id:'justificantes',icon:'🏥',label:'Justificantes',color:'#0d9488',pale:'#f0fdfa',count:(patient.medicalCertificates||[]).length,action:'openJustificanteForPatient(curId)'}
   ];
-  var integratedTotal=integrated.reduce(function(n,m){return n+m.count;},0);
+  var integratedTotal=core.reduce(function(n,m){return n+m.count;},0);
+  function pillHTML(m, onclickStr){
+    return '<button type="button" class="patient-module-pill'+(m.count?' has-data':'')+'" style="--module-color:'+m.color+';--module-pale:'+m.pale+'" onclick="'+onclickStr+'"><span class="patient-module-icon">'+m.icon+'</span>'+escapeHTML(m.label)+'<span class="patient-module-count">'+m.count+'</span></button>';
+  }
+  // Módulos principales: siempre visibles los 5 más frecuentes + cualquiera que ya tenga registros (>0)
+  var alwaysIds=['odontograma','recetas-libres','radiologia','periodoncia','ortodoncia'];
+  var primaryPills=[], extraPills=[];
+  core.forEach(function(m){
+    if(alwaysIds.indexOf(m.id)!==-1 || m.count>0) primaryPills.push(pillHTML(m, m.action));
+    else extraPills.push(pillHTML(m, m.action));
+  });
+  SPECIALTY_MODULES.forEach(function(m){
+    var count=(specialtyData[m.id]||[]).length;
+    var item={icon:m.icon,label:m.label,color:m.color,pale:m.pale,count:count};
+    var htmlBtn=pillHTML(item, 'openPatientSpecialty(\''+m.id+'\')');
+    if(count>0) primaryPills.push(htmlBtn);
+    else extraPills.push(htmlBtn);
+  });
   var html='<button type="button" class="patient-module-pill summary" onclick="openSpecialtiesHub()"><span class="patient-module-icon">✦</span>Resumen clínico<span class="patient-module-count">'+(integratedTotal+specialtyTotal)+'</span></button>';
-  html+=integrated.map(function(m){return '<button type="button" class="patient-module-pill'+(m.count?' has-data':'')+'" style="--module-color:'+m.color+';--module-pale:'+m.pale+'" onclick="'+m.action+'"><span class="patient-module-icon">'+m.icon+'</span>'+escapeHTML(m.label)+'<span class="patient-module-count">'+m.count+'</span></button>';}).join('');
-  html+=SPECIALTY_MODULES.map(function(m){var count=(specialtyData[m.id]||[]).length;return '<button type="button" class="patient-module-pill'+(count?' has-data':'')+'" style="--module-color:'+m.color+';--module-pale:'+m.pale+'" onclick="openPatientSpecialty(\''+m.id+'\')"><span class="patient-module-icon">'+m.icon+'</span>'+escapeHTML(m.label)+'<span class="patient-module-count">'+count+'</span></button>';}).join('');
+  html+=primaryPills.join('');
+  if(extraPills.length){
+    html+='<button type="button" id="patient-modules-more-btn" data-extra-count="'+extraPills.length+'" class="patient-module-pill patient-module-toggle" onclick="toggleExtraPatientModules()">'+(_patientExtraModulesOpen?'▲ Ocultar especialidades':'＋ Más especialidades ('+extraPills.length+') ▾')+'</button>';
+  }
   el.innerHTML=html;
+  if(extraEl){
+    extraEl.innerHTML=extraPills.join('');
+    extraEl.classList.toggle('open', _patientExtraModulesOpen && extraPills.length>0);
+  }
 }
 
 function openSpecialtiesHub() {
@@ -32840,7 +32934,16 @@ window.addEventListener('resize', function() {
       <div id="help-no-results" style="display:none;text-align:center;padding:50px 20px;color:var(--ink-3)"><div style="font-size:2rem;margin-bottom:8px">🔎</div>No encontramos ese tema. Prueba con otra palabra.</div>
 
       <section id="h-novedades" style="margin-bottom:28px">
-        <h3>✨ Novedades — Edición Studio v7.5 (Noviembre 2026)</h3>
+        <h3>✨ Novedades — Edición Studio v7.6 (Diciembre 2026)</h3>
+        <div style="display:grid;gap:14px;margin-top:12px;margin-bottom:22px;font-size:.85rem;line-height:1.55">
+          <div><h4>📸 Fotos y Radiografías (Rx del Radiovisiógrafo) en Presupuestos</h4><p>En <strong>Presupuestos</strong> ahora puedes arrastrar y soltar (o pegar con <strong>Ctrl/Cmd+V</strong>) fotos intraorales y radiografías del radiovisiógrafo con etiquetas personalizadas. Aparecen en la vista previa, se guardan en el historial del paciente y salen integradas al imprimir o guardar como PDF.</p></div>
+          <div><h4>💱 Cambio Rápido de Moneda (MXN / USD y otras divisas)</h4><p>Cambia de <strong>pesos (MXN)</strong> a <strong>dólares (USD)</strong> o cualquier otra moneda en 1 clic desde la barra superior o directamente en la pantalla de Presupuestos.</p></div>
+          <div><h4>🦷 Odontograma FDI / Universal (EUA), Multi-Capa y 8 Nuevos Diagnósticos</h4><p>Alterna entre sistema <strong>FDI (11–48)</strong> y <strong>Universal / EUA (1–32)</strong> sin perder registros. Ahora puedes <strong>acumular varias condiciones en el mismo diente</strong> (por ejemplo, Endodoncia + Corona) y registrar 8 diagnósticos nuevos: <em>Caries incipiente, Resto radicular, Sarro (cálculo dental), Absceso, Atrición, Abrasión, Incrustación y Fluorosis dental</em>.</p></div>
+          <div><h4>👤 Fotografía de Perfil del Paciente y Ficha Clínica Reordenada</h4><p>Sube o cambia la foto de perfil de cada paciente desde su formulario o tocando su avatar en el expediente (también visible en la lista de pacientes). La cabecera del expediente ahora agrupa los documentos en un menú compacto y muestra primero los módulos con actividad.</p></div>
+          <div><h4>📅 Estatus de Flujo de Citas y 🔒 Bloqueo Anti-Movimientos en Agenda</h4><p>Actualiza el estatus de cada cita (<strong>Pendiente, Confirmado, En espera, En atención, Finalizado y Cancelada</strong>) y protege la agenda con el botón global <strong>🔒 Citas fijadas</strong> o el pin individual (<strong>📌</strong>) para evitar mover citas por accidente.</p></div>
+          <div><h4>💰 Adeudos Solo por Tratamientos Realizados + 🔍 Buscador Inteligente</h4><p>Generar un presupuesto ya no crea deuda automática: el saldo pendiente se calcula únicamente sobre los tratamientos marcados como <strong>realizados (✓)</strong> y cargos manuales. Además, tanto <strong>Presupuestos</strong> como <strong>Recibos</strong> cuentan con buscador inteligente de tratamientos en vivo.</p></div>
+        </div>
+        <h3 style="margin-top:6px;opacity:.82">✨ Edición Studio v7.5 (Noviembre 2026)</h3>
         <div style="display:grid;gap:14px;margin-top:12px;font-size:.85rem;line-height:1.55">
           <div><h4>🛡️ Bóveda Médico-Legal y Firma Digital Táctil en Consentimientos, Recetas, Controles e Historia Clínica</h4><p>Tus pacientes ahora pueden firmar con el dedo, Apple Pencil o mouse en <strong>Consentimientos Informados, Historia Clínica, Recetas, Indicaciones Postoperatorias y Controles de Ortodoncia / Seguimiento</strong>. Cada documento emitido o firmado guarda una copia inmutable en la tarjeta <strong>🛡️ Respaldo médico-legal</strong> dentro del expediente del paciente lista para ver o descargar en PDF.</p></div>
           <div><h4>⭐ Plantillas de "Mis Recetas" Personalizadas + ✍️ Recetario Médico Libre</h4><p>En <strong>Recetas médicas</strong> usa el botón <strong>⭐ ＋ Agregar receta personalizada</strong> (o el filtro <strong>⭐ Mis recetas</strong>) para crear tus propios protocolos con las indicaciones exactas como te gustan. También puedes redactar libremente en el <strong>Recetario Médico Directo</strong> (Media Carta o Carta) y guardarla como plantilla en 1 clic.</p></div>
