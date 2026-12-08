@@ -23880,6 +23880,16 @@ var UPDATE_NOTICE_VERSION = 'dental_update_2026_12_08_studio_v7_6';
 var _updateNoticeScheduled = false;
 var _updateNoticeShownThisSession = false;
 var _updateNoticeAcknowledged = false;
+var _updateNoticeRetries = 0;
+
+function openUpdateNotice() {
+  var overlay = document.getElementById('update-notice-overlay');
+  if (!overlay) return;
+  _updateNoticeShownThisSession = true;
+  var dontShow = document.getElementById('update-notice-dont-show');
+  if (dontShow) dontShow.checked = true;
+  overlay.style.display = 'flex';
+}
 
 function showUpdateNoticeOnce() {
   if (_updateNoticeAcknowledged || _updateNoticeShownThisSession) return;
@@ -23897,23 +23907,27 @@ function showUpdateNoticeOnce() {
       return;
     }
     var overlay = document.getElementById('update-notice-overlay');
+    if (!overlay) return;
     var passScreen = document.getElementById('pass-screen');
     var loginScreen = document.getElementById('gd-login-screen');
-    var waitingForGoogle = appStorage.getItem('dental_gd_mode') === 'google'
-      && (typeof GD === 'undefined' || !GD._token || !GD._token());
-    // No cubrir activación ni selección de cuenta. Se mostrará cuando la app
-    // ya esté disponible y el usuario pueda continuar normalmente.
-    if ((passScreen && passScreen.style.display !== 'none')
-        || (loginScreen && loginScreen.style.display !== 'none')
-        || waitingForGoogle) return;
-    if (overlay) {
-      _updateNoticeShownThisSession = true;
-      var dontShow = document.getElementById('update-notice-dont-show');
-      if (dontShow) dontShow.checked = true;
-      overlay.style.display = 'flex';
+    var mainEl = document.getElementById('main');
+    var passVisible = passScreen && getComputedStyle(passScreen).display !== 'none';
+    var loginVisible = loginScreen && getComputedStyle(loginScreen).display !== 'none';
+    var mainVisible = mainEl && getComputedStyle(mainEl).display !== 'none';
+    if (passVisible || loginVisible || !mainVisible) {
+      if (_updateNoticeRetries < 12) {
+        _updateNoticeRetries++;
+        setTimeout(showUpdateNoticeOnce, 1200);
+      }
+      return;
     }
-  }, 900);
+    openUpdateNotice();
+  }, 700);
 }
+
+window.addEventListener('load', function() {
+  setTimeout(showUpdateNoticeOnce, 1000);
+});
 
 function closeUpdateNotice() {
   _updateNoticeShownThisSession = true;
