@@ -8564,10 +8564,6 @@ a:focus-visible {
         <span style="color:var(--ink-2)">Controla el flujo de pacientes con <b>Confirmado, En espera, En atención y Finalizado</b>. Además, las citas ahora cuentan con <b>bloqueo global y fijación individual (📌)</b> para evitar moverlas por error al hacer clic.</span>
       </div>
       <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
-        <strong style="display:block;color:var(--ink);margin-bottom:3px">💰 Adeudos Solo por Tratamientos Realizados</strong>
-        <span style="color:var(--ink-2)">Elaborar un presupuesto ya <b>no genera deuda automática</b>. El saldo pendiente se calcula únicamente al marcar tratamientos como <b>realizados (✓)</b>, diferenciando claramente lo presupuestado de lo ejecutado.</span>
-      </div>
-      <div style="padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--border);font-size:.79rem;line-height:1.48">
         <strong style="display:block;color:var(--ink);margin-bottom:3px">🔍 Buscador Inteligente en Presupuestos y Recibos</strong>
         <span style="color:var(--ink-2)">Escribe el nombre de cualquier tratamiento o concepto para filtrarlo al instante y agregarlo en 1 clic al elaborar presupuestos o generar recibos, sin desplazarte por toda la lista.</span>
       </div>
@@ -10344,7 +10340,7 @@ a:focus-visible {
             Plan de tratamiento
             <span id="txp-progress" style="font-size:.72rem;font-weight:600;color:var(--ink-3)"></span>
           </div>
-          <div style="font-size:.7rem;color:var(--ink-3);margin:-5px 0 10px;line-height:1.45">Marca <strong>✓</strong> cada tratamiento al realizarlo para generar su adeudo y producción. Los tratamientos solo presupuestados no generan deuda hasta realizarse.</div>
+          <div style="font-size:.7rem;color:var(--ink-3);margin:-5px 0 10px;line-height:1.45">Al completar un tratamiento se registra automáticamente en la producción del doctor activo.</div>
           <div id="plan-findings"></div>
           <div id="txp-list" style="margin-bottom:12px;max-height:220px;overflow-y:auto"></div>
           <div style="display:flex;gap:6px;margin-bottom:6px">
@@ -15412,33 +15408,36 @@ function patientFinancialSummary(p) {
     var amt=Math.abs(Number(x.amount)||0);
     return s+((x.type==='out'||x.type==='egr')?0:amt);
   },0);
-  var paid=ledgerCredits;
-  var budgets=patientBudgets(p),plan=p.treatmentPlan||[];
-  var budgetedCost=0;
-  if(budgets.length){
-    budgetedCost=budgets.reduce(function(s,b){var bt=Number(b.total);if(bt>0)return s+bt;return s+(b.items||[]).reduce(function(ss,it){return ss+Math.max(1,Number(it.qty)||1)*(Number(it.price)||0);},0);},0);
-  }else if(plan.length){
-    budgetedCost=plan.reduce(function(s,t){return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);},0);
+  // Los respaldos anteriores ya registran la deuda como "out/egr" y cada
+  // abono como "in". Si existen esos cargos, el libro de movimientos es la
+  // fuente real del saldo. Sumar además el presupuesto o el plan duplicaba la
+  // deuda al importar (por ejemplo, $64,000 aparecía como $124,000).
+  if(ledgerCharges>0){
+    return {
+      paid:ledgerCredits,
+      cost:ledgerCharges,
+      completed:0,
+      balance:ledgerCredits-ledgerCharges,
+      source:'ledger'
+    };
   }
-  var performedCost=plan.filter(function(t){return !!t.done;}).reduce(function(s,t){
-    return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);
-  },0);
-  // Solo los tratamientos efectivamente realizados y los cargos manuales generan adeudo real.
-  // Elaborar un presupuesto ya NO genera deuda automática hasta que el tratamiento se realiza.
-  var actualCost=ledgerCharges+performedCost;
-  var source='none';
-  if(performedCost>0 && ledgerCharges>0) source='performed_ledger';
-  else if(performedCost>0) source='performed';
-  else if(ledgerCharges>0) source='ledger';
-  else if(budgetedCost>0) source='budget_only';
-  return {
-    paid:paid,
-    cost:actualCost,
-    completed:performedCost,
-    budgeted:budgetedCost,
-    balance:paid-actualCost,
-    source:source
-  };
+  var paid=ledgerCredits;
+  var budgets=patientBudgets(p),plan=p.treatmentPlan||[],cost=0,completed=0,source='none';
+  if(budgets.length){
+    cost=budgets.reduce(function(s,b){var bt=Number(b.total);if(bt>0)return s+bt;return s+(b.items||[]).reduce(function(ss,it){return ss+Math.max(1,Number(it.qty)||1)*(Number(it.price)||0);},0);},0);source='budget';
+    // Todo tratamiento realizado descuenta del saldo, aunque se haya agregado
+    // después del presupuesto o lo haya realizado un doctor distinto.
+    completed=plan.filter(function(t){return !!t.done;}).reduce(function(s,t){
+      return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);
+    },0);
+  }else if(plan.length){
+    cost=plan.reduce(function(s,t){return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);},0);
+    completed=plan.filter(function(t){return !!t.done;}).reduce(function(s,t){return s+Math.max(1,Number(t.qty)||1)*(Number(t.price)||0);},0);source='plan';
+  }
+  completed=Math.min(cost,Math.max(0,completed));
+  // Un tratamiento realizado genera producción, pero no significa que el
+  // dinero ya entró. El saldo solo disminuye con pagos/abonos reales.
+  return {paid:paid,cost:cost,completed:completed,balance:paid-cost,source:source};
 }
 
 function renderDashboard() {
@@ -15598,23 +15597,11 @@ function renderPayments(p) {
   const financial = patientFinancialSummary(p);
   const balance = financial.balance;
   const cls = balance<0?'owe':balance>0?'paid':'zero';
-  const label = balance<0?'Saldo pendiente':balance>0?'A favor':'Sin adeudo';
-  const sourceNote = financial.source==='performed'
-    ? 'Tratamientos realizados menos abonos'
-    : financial.source==='performed_ledger'
-      ? 'Tratamientos realizados + cargos menos abonos'
-      : financial.source==='ledger'
-        ? 'Cargos menos pagos y abonos'
-        : financial.source==='budget_only'
-          ? 'Sin adeudo aún (solo presupuestado)'
-          : 'Sin tratamientos realizados ni cargos';
+  const label = balance<0?'Saldo pendiente':balance>0?'A favor':'Sin saldo';
   sumBox.innerHTML = `<div class="pay-summary ${cls}">
-    <span class="ps-label">${label}<small style="display:block;font-size:.62rem;font-weight:500;margin-top:2px;opacity:.75">${sourceNote}</small></span>
+    <span class="ps-label">${label}<small style="display:block;font-size:.62rem;font-weight:500;margin-top:2px;opacity:.75">${financial.source==='budget'?'Presupuesto menos pagos y abonos':financial.source==='plan'?'Plan menos pagos y abonos':financial.source==='ledger'?'Cargos menos pagos y abonos':'Sin presupuesto ni plan'}</small></span>
     <span class="ps-amount" style="color:${balance<0?'var(--red)':balance>0?'#248a3d':'var(--ink-3)'}">${fmt$(Math.abs(balance))}</span>
-  </div>` + (financial.budgeted > 0 ? `<div class="pay-summary" style="margin-top:6px;background:var(--bg);border:1px dashed var(--border-med)">
-    <span class="ps-label" style="color:var(--ink-2)">Presupuestado <small style="display:block;font-size:.62rem;font-weight:500;color:var(--ink-3)">Realizado: ${fmt$(financial.completed || 0)} · No genera adeudo hasta realizarse</small></span>
-    <span class="ps-amount" style="font-size:.86rem;color:var(--ink-2)">${fmt$(financial.budgeted)}</span>
-  </div>` : '');
+  </div>`;
   const draft = liveToothLines(p);
   if (draft.length) {
     const estimate = draftTreatmentTotal(draft);
@@ -16485,7 +16472,7 @@ function renderTxp(p) {
   list.innerHTML = plan.map((t,i) => `
     <div class="txp-item ${t.done?'done':''}">
       <div class="txp-check" onclick="toggleTxp(${i})">✓</div>
-      <span class="txp-name">${budgetItemHTML(t)}${Number(t.qty||1)>1?' ×'+Number(t.qty):''}<small style="display:block;color:${t.done?'#248a3d':'var(--ink-3)'};font-weight:600;margin-top:2px">${t.done ? ('✅ Realizado' + (t.completedBy ? ' por '+escapeHTML(t.completedBy) : '') + (t.completedAt ? ' · '+escapeHTML(t.completedAt) : '')) : '📋 Presupuestado (sin adeudo aún)'}</small></span>
+      <span class="txp-name">${budgetItemHTML(t)}${Number(t.qty||1)>1?' ×'+Number(t.qty):''}${t.done&&t.completedBy?'<small style="display:block;color:var(--ink-3);font-weight:500;margin-top:2px">Realizado por '+escapeHTML(t.completedBy)+'</small>':''}</span>
       <span class="txp-price">${fmt$(Number(t.price||0)*Number(t.qty||1))}</span>
       <button class="txp-del" onclick="delTxp(${i})">✕</button>
     </div>`).join('');
@@ -32955,7 +32942,7 @@ window.addEventListener('resize', function() {
           <div><h4>🦷 Odontograma FDI / Universal (EUA), Multi-Capa y 8 Nuevos Diagnósticos</h4><p>Alterna entre sistema <strong>FDI (11–48)</strong> y <strong>Universal / EUA (1–32)</strong> sin perder registros. Ahora puedes <strong>acumular varias condiciones en el mismo diente</strong> (por ejemplo, Endodoncia + Corona) y registrar 8 diagnósticos nuevos: <em>Caries incipiente, Resto radicular, Sarro (cálculo dental), Absceso, Atrición, Abrasión, Incrustación y Fluorosis dental</em>.</p></div>
           <div><h4>👤 Fotografía de Perfil del Paciente y Ficha Clínica Reordenada</h4><p>Sube o cambia la foto de perfil de cada paciente desde su formulario o tocando su avatar en el expediente (también visible en la lista de pacientes). La cabecera del expediente ahora agrupa los documentos en un menú compacto y muestra primero los módulos con actividad.</p></div>
           <div><h4>📅 Estatus de Flujo de Citas y 🔒 Bloqueo Anti-Movimientos en Agenda</h4><p>Actualiza el estatus de cada cita (<strong>Pendiente, Confirmado, En espera, En atención, Finalizado y Cancelada</strong>) y protege la agenda con el botón global <strong>🔒 Citas fijadas</strong> o el pin individual (<strong>📌</strong>) para evitar mover citas por accidente.</p></div>
-          <div><h4>💰 Adeudos Solo por Tratamientos Realizados + 🔍 Buscador Inteligente</h4><p>Generar un presupuesto ya no crea deuda automática: el saldo pendiente se calcula únicamente sobre los tratamientos marcados como <strong>realizados (✓)</strong> y cargos manuales. Además, tanto <strong>Presupuestos</strong> como <strong>Recibos</strong> cuentan con buscador inteligente de tratamientos en vivo.</p></div>
+          <div><h4>🔍 Buscador Inteligente en Presupuestos y Recibos</h4><p>Tanto <strong>Presupuestos</strong> como <strong>Recibos</strong> cuentan con buscador inteligente de tratamientos en vivo para encontrar y agregar cualquier concepto sin desplazarte por toda la lista.</p></div>
         </div>
         <h3 style="margin-top:6px;opacity:.82">✨ Edición Studio v7.5 (Noviembre 2026)</h3>
         <div style="display:grid;gap:14px;margin-top:12px;font-size:.85rem;line-height:1.55">
