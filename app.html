@@ -26100,6 +26100,7 @@ var GD = (function() {
       if (typeof renderReportePage === 'function') renderReportePage();
     }
     if (activeId === 'caja-page' && typeof cajaRender === 'function') cajaRender();
+    if (activeId === 'receipts-page' && typeof renderReceiptsPage === 'function') renderReceiptsPage();
     if (activeId === 'rad-page') refreshRadiologyPage(document.getElementById('rad-select').value, true);
     if (activeId === 'rx-page' && typeof renderRxGrid === 'function') renderRxGrid();
     if (activeId === 'ci-page' && typeof initCIPage === 'function') initCIPage();
@@ -30492,11 +30493,13 @@ function filterHelp(query){
   sections.forEach(function(s){var show=!nq||matchesSearch(s.textContent, nq);s.style.display=show?'':'none';if(show)visible++;});
   var empty=document.getElementById('help-no-results');if(empty)empty.style.display=visible?'none':'block';
 }
-function scrollHelp(el) {
-  el.preventDefault ? el.preventDefault() : (el.returnValue = false);
+function scrollHelp(el, ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  else if (window.event && window.event.preventDefault) window.event.preventDefault();
   var q=document.getElementById('help-search');if(q&&q.value){q.value='';filterHelp('');}
   var target = document.getElementById(el.getAttribute('href').replace('#',''));
   if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return false;
 }
 // Cerrar con Escape
 document.addEventListener('keydown', function(e) {
@@ -32172,6 +32175,11 @@ window.addEventListener('resize', function() {
             <input type="file" accept=".json" style="display:none" onchange="importData(this)">
           </label>
 
+          <!-- Recuperar versiones de Google Drive -->
+          <button type="button" class="btn btn-primary" onclick="openDriveRecoveryModal()" style="justify-content:center;border-radius:var(--r-sm);width:100%">
+            🛟 Recuperar versiones anteriores de Google Drive
+          </button>
+
           <!-- Reset -->
           <button class="btn btn-danger" onclick="resetAllData()" style="justify-content:center;border-radius:var(--r-sm);width:100%;margin-top:4px">
             🗑️ Borrar todos los datos y empezar desde cero
@@ -32188,6 +32196,27 @@ window.addEventListener('resize', function() {
 </div>
 
 
+
+<!-- MODAL RECUPERACIÓN GOOGLE DRIVE -->
+<div class="overlay" id="drive-recovery-overlay" onclick="if(event.target===this)closeDriveRecoveryModal()" style="z-index:9650">
+  <div class="overlay-box" style="max-width:640px">
+    <div class="ob-header">
+      <div>
+        <h2>🛟 Recuperar copias anteriores de Google Drive</h2>
+        <p style="font-size:.75rem;color:var(--ink-3);margin-top:3px">Escanea el historial de versiones, espejos por dispositivo y copias ocultas en tu cuenta de Google Drive.</p>
+      </div>
+      <button class="ob-close" onclick="closeDriveRecoveryModal()">✕</button>
+    </div>
+    <div class="ob-body">
+      <div id="drive-recovery-status" style="font-size:.8rem;color:var(--ink-2);margin-bottom:12px">Preparando búsqueda…</div>
+      <div id="drive-recovery-list" style="display:flex;flex-direction:column;gap:9px;max-height:55vh;overflow-y:auto"></div>
+    </div>
+    <div class="ob-footer">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="scanDriveRecoverySnapshots()">🔄 Volver a escanear</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeDriveRecoveryModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
 
 <!-- ORTODONCIA OVERLAY -->
 <div class="ortho-overlay" id="ortho-overlay" onclick="if(event.target===this)closeOrthoModule()">
@@ -36365,6 +36394,201 @@ function renderSavedEndoCanalMiniTable(canalJson, forPrint) {
           + '<td style="padding:4px 7px;color:var(--ink-3)">' + escapeHTML(r.ref || '—') + '</td></tr>';
       }).join('')
     + '</table></div>';
+}
+var _driveRecoveryItems = [];
+
+function openDriveRecoveryModal() {
+  var overlay = document.getElementById('drive-recovery-overlay');
+  if (!overlay) return;
+  overlay.classList.add('open');
+  scanDriveRecoverySnapshots();
+}
+
+function closeDriveRecoveryModal() {
+  var overlay = document.getElementById('drive-recovery-overlay');
+  if (overlay) overlay.classList.remove('open');
+}
+
+async function scanDriveRecoverySnapshots() {
+  var statusEl = document.getElementById('drive-recovery-status');
+  var listEl = document.getElementById('drive-recovery-list');
+  if (!statusEl || !listEl) return;
+  _driveRecoveryItems = [];
+  listEl.innerHTML = '';
+
+  var tok = (typeof GD !== 'undefined' && GD._token) ? GD._token() : null;
+  if (!tok) {
+    statusEl.innerHTML = '<span style="color:var(--red);font-weight:700">⚠️ Conecta primero tu cuenta de Google Drive para poder buscar tus copias anteriores.</span>';
+    return;
+  }
+
+  statusEl.textContent = '🔍 Buscando archivos, espejos de dispositivos y versiones anteriores en Google Drive…';
+  var headers = { Authorization: 'Bearer ' + tok };
+
+  async function fetchJsonSafe(url) {
+    try {
+      var r = await fetch(url, { headers: headers, cache: 'no-store' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; }
+  }
+
+  var found = [];
+  function pushCandidate(meta, data) {
+    if (!data || typeof data !== 'object') return;
+    var pats = Array.isArray(data.patients) ? data.patients : [];
+    var appts = Array.isArray(data.appointments) ? data.appointments : [];
+    var sample = pats.slice(0, 4).map(function(p){ return p && p.name ? p.name : ''; }).filter(Boolean);
+    found.push({
+      key: meta.key,
+      source: meta.source,
+      fileName: meta.fileName || '',
+      modifiedTime: meta.modifiedTime || '',
+      patientCount: pats.length,
+      apptCount: appts.length,
+      sample: sample,
+      data: data
+    });
+  }
+
+  // 1) Buscar todos los archivos JSON en appDataFolder
+  var appDataRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=100&fields=files(id,name,modifiedTime,size)');
+  var appFiles = (appDataRes && Array.isArray(appDataRes.files)) ? appDataRes.files : [];
+  var dbAppFiles = appFiles.filter(function(f){
+    return f && f.name && (f.name === 'consultorio_dental_db.json' || f.name.indexOf('consultorio_dental_device_') === 0);
+  });
+
+  for (var i = 0; i < dbAppFiles.length; i++) {
+    var f = dbAppFiles[i];
+    var isMirror = f.name.indexOf('consultorio_dental_device_') === 0;
+    var curData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media&ack=' + Date.now());
+    pushCandidate({
+      key: 'app-' + f.id,
+      source: isMirror ? '📱 Espejo de dispositivo (appDataFolder)' : '☁️ Base principal actual (appDataFolder)',
+      fileName: f.name,
+      modifiedTime: f.modifiedTime,
+    }, curData);
+
+    var revRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '/revisions?pageSize=30&fields=revisions(id,modifiedTime,size)');
+    var revs = (revRes && Array.isArray(revRes.revisions)) ? revRes.revisions.slice().reverse().slice(0, 15) : [];
+    for (var r = 0; r < revs.length; r++) {
+      var rev = revs[r];
+      var revData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '/revisions/' + rev.id + '?alt=media');
+      pushCandidate({
+        key: 'rev-' + f.id + '-' + rev.id,
+        source: isMirror ? '🕒 Versión anterior de espejo' : '🕒 Versión anterior de base en Drive',
+        fileName: f.name + ' (rev)',
+        modifiedTime: rev.modifiedTime,
+      }, revData);
+    }
+  }
+
+  // 2) Buscar también en Drive visible (incluyendo Papelera)
+  var regQ = encodeURIComponent("name='consultorio_dental_db.json'");
+  var regRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?q=' + regQ + '&pageSize=20&fields=files(id,name,modifiedTime,trashed,size)');
+  var regFiles = (regRes && Array.isArray(regRes.files)) ? regRes.files : [];
+  for (var j = 0; j < regFiles.length; j++) {
+    var rf = regFiles[j];
+    var rfData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '?alt=media&ack=' + Date.now());
+    pushCandidate({
+      key: 'reg-' + rf.id,
+      source: rf.trashed ? '🗑️ Copia en Papelera de Drive' : '📁 Carpeta Consultorio Dental (Drive)',
+      fileName: rf.name,
+      modifiedTime: rf.modifiedTime,
+    }, rfData);
+    var regRevRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '/revisions?pageSize=20&fields=revisions(id,modifiedTime,size)');
+    var regRevs = (regRevRes && Array.isArray(regRevRes.revisions)) ? regRevRes.revisions.slice().reverse().slice(0, 10) : [];
+    for (var rr = 0; rr < regRevs.length; rr++) {
+      var rrev = regRevs[rr];
+      var rrevData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '/revisions/' + rrev.id + '?alt=media');
+      pushCandidate({
+        key: 'regrev-' + rf.id + '-' + rrev.id,
+        source: '🕒 Versión anterior en Carpeta Drive',
+        fileName: rf.name + ' (rev)',
+        modifiedTime: rrev.modifiedTime,
+      }, rrevData);
+    }
+  }
+
+  found.sort(function(a, b) {
+    if (b.patientCount !== a.patientCount) return b.patientCount - a.patientCount;
+    return String(b.modifiedTime || '').localeCompare(String(a.modifiedTime || ''));
+  });
+
+  var seen = {};
+  _driveRecoveryItems = found.filter(function(item) {
+    var sig = item.patientCount + '|' + item.apptCount + '|' + item.sample.join(',') + '|' + String(item.modifiedTime || '').slice(0, 16);
+    if (seen[sig]) return false;
+    seen[sig] = true;
+    return true;
+  });
+
+  if (!_driveRecoveryItems.length) {
+    statusEl.innerHTML = 'No se encontraron copias anteriores de <code>consultorio_dental_db.json</code> en esta cuenta de Google Drive.';
+    return;
+  }
+
+  statusEl.innerHTML = '✅ Se encontraron <strong>' + _driveRecoveryItems.length + '</strong> copias/versiones en tu Google Drive (ordenadas de mayor a menor número de pacientes):';
+  listEl.innerHTML = _driveRecoveryItems.map(function(item, idx) {
+    var dt = item.modifiedTime ? new Date(item.modifiedTime).toLocaleString('es-MX', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'Sin fecha';
+    var highlight = item.patientCount > (db.patients || []).length ? 'border-color:var(--blue);background:var(--blue-pale)' : 'background:var(--bg)';
+    return '<div style="padding:12px 14px;border:1.5px solid var(--border-med);border-radius:12px;' + highlight + '">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+      +   '<strong style="font-size:.82rem;color:var(--ink)">' + escapeHTML(item.source) + '</strong>'
+      +   '<span style="font-size:.72rem;color:var(--ink-3)">' + escapeHTML(dt) + '</span>'
+      + '</div>'
+      + '<div style="margin:6px 0;font-size:.82rem;font-weight:750;color:var(--blue)">👥 ' + item.patientCount + ' pacientes · 📅 ' + item.apptCount + ' citas</div>'
+      + (item.sample.length ? '<div style="font-size:.72rem;color:var(--ink-3);margin-bottom:8px">Ejemplos: ' + escapeHTML(item.sample.join(', ')) + (item.patientCount > item.sample.length ? '…' : '') + '</div>' : '')
+      + '<div style="display:flex;gap:7px;flex-wrap:wrap">'
+      +   '<button type="button" class="btn btn-primary btn-xs" onclick="restoreDriveRecoverySnapshot(' + idx + ')">✅ Restaurar esta copia</button>'
+      +   '<button type="button" class="btn btn-ghost btn-xs" onclick="downloadDriveRecoverySnapshot(' + idx + ')">⬇️ Descargar JSON</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+function downloadDriveRecoverySnapshot(idx) {
+  var item = _driveRecoveryItems[idx];
+  if (!item || !item.data) return;
+  var blob = new Blob([JSON.stringify(item.data, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'recuperacion_consultorio_' + item.patientCount + '_pacientes.json';
+  a.click();
+}
+
+function restoreDriveRecoverySnapshot(idx) {
+  var item = _driveRecoveryItems[idx];
+  if (!item || !item.data) return;
+  if (!confirm('¿Restaurar esta copia con ' + item.patientCount + ' pacientes y ' + item.apptCount + ' citas?\n\nSe combinará con los pacientes nuevos que ya tengas registrados para no perder nada.')) return;
+  try {
+    if (typeof savePatientTombstones === 'function') savePatientTombstones({});
+    else appStorage.setItem('dental_patient_tombstones_v1', '{}');
+  } catch (e) {}
+  var recoveredPatients = Array.isArray(item.data.patients) ? item.data.patients : [];
+  var currentPatients = Array.isArray(db.patients) ? db.patients : [];
+  var byId = {};
+  recoveredPatients.forEach(function(p) { if (p && p.id !== undefined) byId[String(p.id)] = p; });
+  currentPatients.forEach(function(p) {
+    if (p && p.id !== undefined && !byId[String(p.id)]) byId[String(p.id)] = p;
+  });
+  db.patients = Object.keys(byId).map(function(k){ return byId[k]; });
+  var recoveredAppts = Array.isArray(item.data.appointments) ? item.data.appointments : [];
+  var currentAppts = Array.isArray(db.appointments) ? db.appointments : [];
+  var apptById = {};
+  recoveredAppts.forEach(function(a) { if (a && a.id !== undefined) apptById[String(a.id)] = a; });
+  currentAppts.forEach(function(a) { if (a && a.id !== undefined && !apptById[String(a.id)]) apptById[String(a.id)] = a; });
+  db.appointments = Object.keys(apptById).map(function(k){ return apptById[k]; });
+  if (typeof assignHCNumbers === 'function') assignHCNumbers();
+  saveDB();
+  if (typeof updateTopStats === 'function') updateTopStats();
+  if (typeof populateCityFilter === 'function') populateCityFilter();
+  if (typeof renderList === 'function') renderList(db.patients);
+  if (typeof renderDashboard === 'function') renderDashboard();
+  if (typeof renderCal === 'function') renderCal();
+  if (typeof renderReceiptsPage === 'function') renderReceiptsPage();
+  closeDriveRecoveryModal();
+  showToast('✅ ¡Recuperados! Ahora tienes ' + db.patients.length + ' pacientes guardados en Drive', 'green');
 }
 </script>
 </body>
