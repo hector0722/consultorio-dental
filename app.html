@@ -20036,7 +20036,9 @@ function resetAllData() {
   setActiveDoctor(defaultDoctor);
   // Persistir también el estado vacío en Drive para que no reaparezcan los
   // registros anteriores al volver a abrir la aplicación.
+  window._allowEmptyDriveReset = true;
   saveDB();
+  setTimeout(function(){ window._allowEmptyDriveReset = false; }, 6000);
   if (typeof GD !== 'undefined' && GD.saveCfg) GD.saveCfg();
 
   // Reset catálogo
@@ -25788,9 +25790,10 @@ var GD = (function() {
       setBadge('syncing', 'Integrando cambios de otro dispositivo…');
       return _loadDB(true).then(function() { return true; });
     }).catch(function(error) {
-      // Cada dispositivo mantiene su propio espejo antes de escribir la base
-      // principal. Si solo falla la comprobación, guardar el cambio actual es
-      // más seguro que dejarlo únicamente en la pestaña abierta.
+      // Si la comprobación previa falla por red y todavía no tenemos confirmada
+      // una lectura inicial de Drive, abortar el guardado para evitar sobrescribir
+      // la base remota con una copia incompleta o vacía.
+      if (_lastRemotePatientCount === null) throw error;
       console.warn('Comprobación previa de Drive omitida:', error);
       return false;
     });
@@ -25812,6 +25815,26 @@ var GD = (function() {
     if (!_dirty || _saving) return;
     if (!_hasUsableToken()) return;
     if (_dbSaving) return;
+    // Candado 1: nunca sobrescribir Google Drive si aún no se completó la carga
+    // inicial de la base en esta sesión (salvo reinicio explícito).
+    if (_lastRemotePatientCount === null && !window._allowEmptyDriveReset) {
+      console.warn('Guardado pospuesto: aún no finaliza la carga inicial de Drive.');
+      return;
+    }
+    // Candado 2: protección anti-sobrescritura vacía. Si Drive tenía >2 pacientes
+    // y el paquete a subir cayó drásticamente sin borrados explícitos, abortar.
+    var curPatCount = Array.isArray(db && db.patients) ? db.patients.length : 0;
+    if (!window._allowEmptyDriveReset && _lastRemotePatientCount > 2 && curPatCount <= 1) {
+      var tombCount = 0;
+      try { tombCount = Object.keys(typeof loadPatientTombstones === 'function' ? loadPatientTombstones() : {}).length; } catch (e) {}
+      if (tombCount < (_lastRemotePatientCount - curPatCount)) {
+        console.error('Guardado bloqueado por protección anti-pérdida: Drive tenía ' + _lastRemotePatientCount + ' pacientes y memoria tiene ' + curPatCount);
+        _dirty = false;
+        showToast('🛡️ Protección activada: se evitó sobrescribir tus ' + _lastRemotePatientCount + ' pacientes en Drive. Recargando…', 'orange');
+        _loadDB(true);
+        return;
+      }
+    }
     // Las fotos se suben como archivos independientes. Mientras se arma el
     // lote, no recargar la base desde Drive: eso reemplazaría el objeto del
     // paciente y podría dejar fotos subidas sin referencia en su expediente.
@@ -36500,28 +36523,37 @@ async function scanDriveRecoverySnapshots() {
       pickedIds[rv.id] = true;
       picked.push(rv);
     }
-    // 1) Las 12 revisiones MÁS GRANDES en bytes (las que tienen más pacientes)
-    revs.slice().sort(function(a, b) { return (Number(b.size) || 0) - (Number(a.size) || 0); }).slice(0, 12).forEach(addRev);
-    // 2) La revisión más antigua disponible y 1 revisión más grande por cada día distinto
-    var byDay = {};
+    // 1) Las 10 revisiones MÁS GRANDES en bytes (si Drive reporta size)
+    revs.slice().sort(function(a, b) { return (Number(b.size) || 0) - (Number(a.size) || 0); }).slice(0, 10).forEach(addRev);
+    // 2) La revisión más antigua, y puntos distribuidos a lo largo de TODO el historial
+    addRev(revs[0]);
+    if (revs.length > 2) {
+      [0.15, 0.3, 0.5, 0.7, 0.85].forEach(function(pct) {
+        addRev(revs[Math.floor((revs.length - 1) * pct)]);
+      });
+    }
+    // 3) 1 revisión por cada día distinto (preferiendo la más grande de cada día) + primera del día de hoy
+    var byDay = {}, firstByDay = {};
     revs.forEach(function(rv) {
       var day = String(rv.modifiedTime || '').slice(0, 10) || 'unknown';
+      if (!firstByDay[day]) firstByDay[day] = rv;
       if (!byDay[day] || (Number(rv.size) || 0) > (Number(byDay[day].size) || 0)) byDay[day] = rv;
     });
-    Object.keys(byDay).sort().reverse().slice(0, 15).forEach(function(d){ addRev(byDay[d]); });
-    addRev(revs[0]);
-    return picked.slice(0, 22);
+    Object.keys(byDay).sort().reverse().slice(0, 12).forEach(function(d){ addRev(byDay[d]); addRev(firstByDay[d]); });
+    return picked.slice(0, 28);
   }
 
-  // 1) Buscar todos los archivos JSON en appDataFolder
-  var appDataRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=100&fields=files(id,name,modifiedTime,size)');
+  // 1) Buscar TODOS los archivos JSON en appDataFolder
+  var appDataRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=100&fields=files(id,name,modifiedTime,size,trashed)');
   var appFiles = (appDataRes && Array.isArray(appDataRes.files)) ? appDataRes.files : [];
   var dbAppFiles = appFiles.filter(function(f){
-    return f && f.name && (f.name === 'consultorio_dental_db.json' || f.name.indexOf('consultorio_dental_device_') === 0);
+    return f && f.name && (f.name === 'consultorio_dental_db.json' || f.name.indexOf('consultorio_dental_device_') === 0 || f.name.indexOf('dental') !== -1);
   });
+  var diagLines = [];
 
   for (var i = 0; i < dbAppFiles.length; i++) {
     var f = dbAppFiles[i];
+    if (f.name === 'consultorio_dental_cfg.json' || f.name === 'consultorio_dental_catalog.json') continue;
     var isMirror = f.name.indexOf('consultorio_dental_device_') === 0;
     statusEl.textContent = '🔍 Analizando historial completo de ' + f.name + ' (' + (i + 1) + '/' + dbAppFiles.length + ')…';
     var curData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media&ack=' + Date.now());
@@ -36533,6 +36565,9 @@ async function scanDriveRecoverySnapshots() {
     }, curData);
 
     var allRevs = await fetchAllRevisions(f.id);
+    var firstRevDate = allRevs.length ? String(allRevs[0].modifiedTime || '').slice(0, 16).replace('T', ' ') : '—';
+    var lastRevDate = allRevs.length ? String(allRevs[allRevs.length - 1].modifiedTime || '').slice(0, 16).replace('T', ' ') : '—';
+    diagLines.push(f.name + ': ' + allRevs.length + ' rev (' + firstRevDate + ' → ' + lastRevDate + ')');
     var revs = pickBestRevisions(allRevs);
     for (var r = 0; r < revs.length; r++) {
       var rev = revs[r];
@@ -36591,7 +36626,8 @@ async function scanDriveRecoverySnapshots() {
     return;
   }
 
-  statusEl.innerHTML = '✅ Se encontraron <strong>' + _driveRecoveryItems.length + '</strong> copias/versiones en tu Google Drive (ordenadas de mayor a menor número de pacientes):';
+  statusEl.innerHTML = '✅ Se encontraron <strong>' + _driveRecoveryItems.length + '</strong> copias/versiones en tu Google Drive (ordenadas de mayor a menor número de pacientes):'
+    + (diagLines.length ? '<div style="margin-top:6px;padding:7px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:.68rem;color:var(--ink-3);font-family:monospace">' + escapeHTML(diagLines.join(' | ')) + '</div>' : '');;
   listEl.innerHTML = _driveRecoveryItems.map(function(item, idx) {
     var dt = item.modifiedTime ? new Date(item.modifiedTime).toLocaleString('es-MX', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'Sin fecha';
     var highlight = item.patientCount > (db.patients || []).length ? 'border-color:var(--blue);background:var(--blue-pale)' : 'background:var(--bg)';
