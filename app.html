@@ -36451,6 +36451,68 @@ async function scanDriveRecoverySnapshots() {
     });
   }
 
+  // 0) Revisar copias locales guardadas en este navegador/dispositivo (tablet/PC)
+  try {
+    var localKeys = [];
+    for (var lk = 0; lk < localStorage.length; lk++) {
+      var kName = localStorage.key(lk);
+      if (kName && (kName.indexOf('dental_v4') !== -1 || kName.indexOf('autobackup') !== -1 || kName.indexOf('pre_drive') !== -1 || kName.indexOf('snapshot') !== -1)) {
+        localKeys.push(kName);
+      }
+    }
+    localKeys.forEach(function(kName) {
+      try {
+        var raw = localStorage.getItem(kName);
+        if (!raw || raw.indexOf('"patients"') === -1) return;
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.patients) && parsed.patients.length) {
+          pushCandidate({
+            key: 'local-' + kName,
+            source: '💾 Copia local en este dispositivo (' + kName.slice(0, 26) + ')',
+            fileName: kName,
+            modifiedTime: parsed._savedAt ? new Date(parsed._savedAt).toISOString() : ''
+          }, parsed);
+        }
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  async function fetchAllRevisions(fileId) {
+    var all = [], pageToken = '', guard = 0;
+    while (guard < 8) {
+      guard++;
+      var url = 'https://www.googleapis.com/drive/v3/files/' + fileId + '/revisions?pageSize=200&fields=nextPageToken,revisions(id,modifiedTime,size)'
+        + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+      var res = await fetchJsonSafe(url);
+      if (!res || !Array.isArray(res.revisions)) break;
+      all = all.concat(res.revisions);
+      if (!res.nextPageToken) break;
+      pageToken = res.nextPageToken;
+    }
+    return all;
+  }
+
+  function pickBestRevisions(revs) {
+    if (!revs.length) return [];
+    var picked = [], pickedIds = {};
+    function addRev(rv) {
+      if (!rv || !rv.id || pickedIds[rv.id]) return;
+      pickedIds[rv.id] = true;
+      picked.push(rv);
+    }
+    // 1) Las 12 revisiones MÁS GRANDES en bytes (las que tienen más pacientes)
+    revs.slice().sort(function(a, b) { return (Number(b.size) || 0) - (Number(a.size) || 0); }).slice(0, 12).forEach(addRev);
+    // 2) La revisión más antigua disponible y 1 revisión más grande por cada día distinto
+    var byDay = {};
+    revs.forEach(function(rv) {
+      var day = String(rv.modifiedTime || '').slice(0, 10) || 'unknown';
+      if (!byDay[day] || (Number(rv.size) || 0) > (Number(byDay[day].size) || 0)) byDay[day] = rv;
+    });
+    Object.keys(byDay).sort().reverse().slice(0, 15).forEach(function(d){ addRev(byDay[d]); });
+    addRev(revs[0]);
+    return picked.slice(0, 22);
+  }
+
   // 1) Buscar todos los archivos JSON en appDataFolder
   var appDataRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=100&fields=files(id,name,modifiedTime,size)');
   var appFiles = (appDataRes && Array.isArray(appDataRes.files)) ? appDataRes.files : [];
@@ -36461,6 +36523,7 @@ async function scanDriveRecoverySnapshots() {
   for (var i = 0; i < dbAppFiles.length; i++) {
     var f = dbAppFiles[i];
     var isMirror = f.name.indexOf('consultorio_dental_device_') === 0;
+    statusEl.textContent = '🔍 Analizando historial completo de ' + f.name + ' (' + (i + 1) + '/' + dbAppFiles.length + ')…';
     var curData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media&ack=' + Date.now());
     pushCandidate({
       key: 'app-' + f.id,
@@ -36469,14 +36532,14 @@ async function scanDriveRecoverySnapshots() {
       modifiedTime: f.modifiedTime,
     }, curData);
 
-    var revRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '/revisions?pageSize=30&fields=revisions(id,modifiedTime,size)');
-    var revs = (revRes && Array.isArray(revRes.revisions)) ? revRes.revisions.slice().reverse().slice(0, 15) : [];
+    var allRevs = await fetchAllRevisions(f.id);
+    var revs = pickBestRevisions(allRevs);
     for (var r = 0; r < revs.length; r++) {
       var rev = revs[r];
       var revData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '/revisions/' + rev.id + '?alt=media');
       pushCandidate({
         key: 'rev-' + f.id + '-' + rev.id,
-        source: isMirror ? '🕒 Versión anterior de espejo' : '🕒 Versión anterior de base en Drive',
+        source: (isMirror ? '🕒 Versión anterior de espejo' : '🕒 Versión anterior de base en Drive') + (rev.size ? ' (' + Math.round(Number(rev.size)/1024) + ' KB)' : ''),
         fileName: f.name + ' (rev)',
         modifiedTime: rev.modifiedTime,
       }, revData);
@@ -36496,14 +36559,14 @@ async function scanDriveRecoverySnapshots() {
       fileName: rf.name,
       modifiedTime: rf.modifiedTime,
     }, rfData);
-    var regRevRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '/revisions?pageSize=20&fields=revisions(id,modifiedTime,size)');
-    var regRevs = (regRevRes && Array.isArray(regRevRes.revisions)) ? regRevRes.revisions.slice().reverse().slice(0, 10) : [];
+    var allRegRevs = await fetchAllRevisions(rf.id);
+    var regRevs = pickBestRevisions(allRegRevs);
     for (var rr = 0; rr < regRevs.length; rr++) {
       var rrev = regRevs[rr];
       var rrevData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '/revisions/' + rrev.id + '?alt=media');
       pushCandidate({
         key: 'regrev-' + rf.id + '-' + rrev.id,
-        source: '🕒 Versión anterior en Carpeta Drive',
+        source: '🕒 Versión anterior en Carpeta Drive' + (rrev.size ? ' (' + Math.round(Number(rrev.size)/1024) + ' KB)' : ''),
         fileName: rf.name + ' (rev)',
         modifiedTime: rrev.modifiedTime,
       }, rrevData);
