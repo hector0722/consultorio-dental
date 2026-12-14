@@ -11019,6 +11019,17 @@ function imageFreeClone(value) {
   var clean = {};
   Object.keys(value).forEach(function(key) {
     var item = value[key];
+    // Conservar foto de perfil (comprimida ~15KB) y fotos/Rx adjuntas en presupuestos
+    if (key === 'profilePhoto') {
+      clean[key] = typeof item === 'string' ? item : '';
+      return;
+    }
+    if (key === 'photos' && Array.isArray(item) && item.length && item[0] && typeof item[0].dataUrl === 'string' && !item[0].driveId) {
+      clean[key] = item.map(function(ph) {
+        return { dataUrl: typeof ph.dataUrl === 'string' ? ph.dataUrl : '', caption: String(ph.caption || '') };
+      });
+      return;
+    }
     if (isInlineImageValue(item)) {
       // Conservar el campo vacío por compatibilidad, nunca los bytes.
       clean[key] = '';
@@ -24533,8 +24544,8 @@ var GD = (function() {
             if (!Array.isArray(db.appointments)) db.appointments = [];
             appStorage.setItem('dental_v4', serializeDatabaseForLocalStorage(db));
             appStorage.setItem('dental_local_updated_at', Date.now().toString());
-            _lastRemotePatientCount = db.patients.length;
           }
+          _lastRemotePatientCount = Array.isArray(db && db.patients) ? db.patients.length : 0;
           _needsAppDataMigration = true;
           _preferLocalAfterReconnect = !!(db && ((db.patients && db.patients.length)
             || (db.appointments && db.appointments.length)));
@@ -25815,11 +25826,16 @@ var GD = (function() {
     if (!_dirty || _saving) return;
     if (!_hasUsableToken()) return;
     if (_dbSaving) return;
-    // Candado 1: nunca sobrescribir Google Drive si aún no se completó la carga
-    // inicial de la base en esta sesión (salvo reinicio explícito).
+    // Candado 1: si aún está corriendo la carga inicial de Drive, reintentar en
+    // breve sin descartar el guardado pendiente.
     if (_lastRemotePatientCount === null && !window._allowEmptyDriveReset) {
-      console.warn('Guardado pospuesto: aún no finaliza la carga inicial de Drive.');
-      return;
+      if (_saving) {
+        _dirty = true;
+        if (_syncTimer) clearTimeout(_syncTimer);
+        _syncTimer = setTimeout(_doSave, 1200);
+        return;
+      }
+      _lastRemotePatientCount = Array.isArray(db && db.patients) ? db.patients.length : 0;
     }
     // Candado 2: protección anti-sobrescritura vacía. Si Drive tenía >2 pacientes
     // y el paquete a subir cayó drásticamente sin borrados explícitos, abortar.
@@ -25844,10 +25860,8 @@ var GD = (function() {
     }
     _dbSaving = true;
     _dirty = false;
-    // Mantener el estado sereno durante el autoguardado. Solo un error requiere
-    // interrumpir visualmente al usuario; la acción manual Sincronizar conserva
-    // su propia confirmación.
-    setBadge('synced', 'Drive conectado');
+    // Mostrar claramente que el cambio está subiendo a Drive hasta que quede verificado.
+    setBadge('syncing', 'Guardando en Drive…');
     var expectedRevision = '';
     var expectedPatientCount = 0;
     var expectedContentSignature = '';
@@ -26529,11 +26543,15 @@ var GD = (function() {
   }
 
   function saveNow() {
-    if (!_hasUsableToken() || _saving) {
+    var usable = _hasUsableToken();
+    if (!usable || _saving) {
       saveLocalWithAutoBackup();
       _dirty = true;
       _preferLocalAfterReconnect = true;
-      if (!_token) _showReconnectRequired('Reconecta Drive para guardar tus cambios');
+      if (!usable) {
+        _showReconnectRequired('Tu sesión de Google venció · reconecta para guardar tus cambios');
+        showToast('⚠️ Sesión vencida: reconecta Google Drive para guardar este cambio', 'red');
+      }
       return;
     }
     saveLocalWithAutoBackup();
