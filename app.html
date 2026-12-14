@@ -12,6 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="Consultorio">
 <!-- Google Identity Services + Drive API -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<!-- Studio Aesthetic Motion Libraries (Anime.js + Lottie-Web, async con fallback nativo offline) -->
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -8461,6 +8464,427 @@ a:focus-visible {
 .bdoc-photo-item{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff;break-inside:avoid}
 .bdoc-photo-item img{width:100%;height:120px;object-fit:contain;background:#0f172a;display:block}
 .bdoc-photo-item .cap{padding:5px 7px;font-size:.68rem;color:#475569;text-align:center;font-weight:600}
+/* ══ STUDIO MOTION & AESTHETIC ENGINE (inspired by Motion, AffectUI & Anime.js) ══ */
+:root {
+  --spring-snappy: cubic-bezier(.22, 1, .36, 1);
+  --spring-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --spring-smooth: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Custom sleek macOS-like scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink-4) 38%, transparent); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink-3) 62%, transparent); }
+
+/* Ambient hero shimmer & glass topbar polish */
+.topbar {
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  transition: box-shadow .25s var(--spring-smooth), background .25s var(--spring-smooth);
+}
+@keyframes studioHeroFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.dash-hero, .receipt-hero {
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s var(--spring-snappy), box-shadow .35s var(--spring-snappy);
+}
+.dash-hero::after, .receipt-hero::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 46%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s var(--spring-smooth);
+}
+.dash-hero:hover::after, .receipt-hero:hover::after { opacity: 1; }
+
+/* Page entrance choreography */
+@keyframes studioPageIn {
+  from { opacity: 0; transform: translateY(10px) scale(.994); filter: blur(2px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.page.active {
+  animation: studioPageIn .36s var(--spring-snappy) both;
+}
+
+/* Staggered card & widget entrance */
+@keyframes studioCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.986); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.studio-stagger-in {
+  animation: studioCardIn .42s var(--spring-snappy) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Cursor-tracking spotlight sheen + tactile lift on cards */
+.stat-card, .card, .receipt-kpi, .patient-header, .budget-panel, .cal-main {
+  transition: transform .26s var(--spring-snappy), box-shadow .26s var(--spring-snappy), border-color .22s ease;
+}
+.stat-card, .receipt-kpi {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before, .receipt-kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 12%, transparent), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+.stat-card:hover::before, .receipt-kpi:hover::before { opacity: 1; }
+.stat-card:hover, .receipt-kpi:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .14), 0 0 0 1px color-mix(in srgb, var(--blue) 22%, var(--border));
+}
+.stat-card:active { transform: translateY(-1px) scale(.985); }
+
+/* Tactile spring buttons & sidebar nav */
+.btn, .nav-item, .tx-chip, .patient-module-pill, .quick-curr-btn, .odo-notation-btn, .vault-action-pill {
+  transition: transform .2s var(--spring-bounce), background .18s ease, border-color .18s ease, box-shadow .22s var(--spring-snappy), color .16s ease;
+}
+.btn { position: relative; overflow: hidden; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(.965) !important; }
+.btn-primary:hover {
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--blue) 52%, transparent);
+}
+.btn-success:hover {
+  box-shadow: 0 8px 20px -6px rgba(52, 199, 89, .45);
+}
+.nav-item {
+  position: relative;
+}
+.nav-item:hover { transform: translateX(3px); }
+.nav-item:active { transform: scale(.975); }
+.nav-item.active {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 18px -8px color-mix(in srgb, var(--blue) 48%, transparent);
+}
+
+/* Tactile ripple effect */
+@keyframes studioRipple {
+  from { transform: translate(-50%, -50%) scale(0); opacity: .36; }
+  to   { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+.studio-ripple {
+  position: absolute;
+  border-radius: 50%;
+  width: 90px; height: 90px;
+  background: radial-gradient(circle, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  animation: studioRipple .55s var(--spring-smooth) forwards;
+}
+
+/* Smooth modal & overlay spring pop */
+@keyframes studioModalIn {
+  from { opacity: 0; transform: translateY(16px) scale(.955); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes studioBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.overlay.open, .odo-overlay.open, .ortho-overlay.open {
+  animation: studioBackdropIn .22s ease-out both;
+}
+.overlay.open > .overlay-box,
+.odo-overlay.open > .odo-box,
+.ortho-overlay.open > .ortho-box,
+#update-notice-overlay[style*="flex"] > div {
+  animation: studioModalIn .34s var(--spring-snappy) both;
+}
+
+/* Dropdown & menu spring reveal */
+@keyframes studioMenuIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ph-more-menu.open, .smart-search-dropdown[style*="block"] {
+  animation: studioMenuIn .2s var(--spring-snappy) both;
+  transform-origin: top right;
+}
+
+/* Treatment chips, patient rows & odontogram teeth micro-lift */
+.tx-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .18);
+}
+.tx-chip.selected {
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--blue) 42%, transparent);
+}
+.adult-odo-tooth {
+  transition: transform .18s var(--spring-bounce), box-shadow .18s ease, border-color .18s ease !important;
+}
+.adult-odo-tooth:hover {
+  transform: translateY(-3px) scale(1.04);
+  z-index: 2;
+}
+.adult-odo-tooth.selected {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--blue) 45%, transparent);
+}
+#patient-tbody tr.patient-mobile-card {
+  transition: background .16s ease, transform .18s var(--spring-snappy);
+}
+#patient-tbody tr.patient-mobile-card:hover {
+  background: color-mix(in srgb, var(--blue) 5%, transparent);
+}
+.today-appt, .bday-item, .appt-day-card {
+  transition: transform .2s var(--spring-snappy), box-shadow .2s var(--spring-snappy), border-color .18s ease;
+}
+.today-appt:hover, .bday-item:hover, .appt-day-card:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .16);
+}
+
+/* Avatar subtle glow ring on hover */
+.avatar {
+  transition: transform .24s var(--spring-bounce), box-shadow .24s ease;
+}
+.avatar:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px -4px color-mix(in srgb, var(--blue) 48%, transparent);
+}
+
+/* ══ FULL AESTHETIC MODERNIZATION v2 (Glass Bento · Specular Edges · Sliding Pill · Aurora Canvas · Tabular Numerals) ══ */
+.stat-card .stat-num, .receipt-kpi strong, .bt-amount, .pay-amount, .ps-amount, .caja-bal-amount, #gd-session-label {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sliding Motion Pill in Sidebar (layoutId spring glide) */
+#sidebar nav, #sidebar .nav-scroll { position: relative; }
+#studio-nav-pill {
+  position: absolute;
+  left: 10px; right: 10px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 22%, transparent), color-mix(in srgb, #6366f1 16%, transparent));
+  border: 1px solid color-mix(in srgb, var(--blue) 36%, rgba(255,255,255,.14));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 20px -10px color-mix(in srgb, var(--blue) 55%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform .36s var(--spring-snappy), height .28s var(--spring-snappy), opacity .22s ease;
+}
+#sidebar .nav-item { z-index: 1; }
+
+/* Specular Bento Cards & Frosted Surfaces */
+.card, .stat-card, .patient-header, .budget-panel, .cal-main, .receipt-kpi {
+  border-color: color-mix(in srgb, var(--border-med) 82%, rgba(255,255,255,.18));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 4px 20px -8px rgba(15, 23, 42, .08);
+}
+html.dark .card, html.dark .stat-card, html.dark .patient-header, html.dark .budget-panel, html.dark .cal-main, html.dark .receipt-kpi {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 30px -12px rgba(0, 0, 0, .48);
+  border-color: rgba(255,255,255,.09);
+}
+
+/* 3D Perspective Container for Tactile Tilt */
+.stats-row, .receipt-kpis { perspective: 1000px; }
+.stat-card, .receipt-kpi {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Ambient Aurora Canvas Layer inside Hero & Login */
+.studio-aurora-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .55;
+  mix-blend-mode: screen;
+}
+.dash-hero > *:not(.studio-aurora-canvas),
+.receipt-hero > *:not(.studio-aurora-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Breathing luminous pulse on Drive Connected badge */
+@keyframes studioBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, .32); }
+  50%      { box-shadow: 0 0 0 5px rgba(52, 199, 89, 0); }
+}
+#gd-sync-badge.synced {
+  animation: studioBreath 3.2s ease-in-out infinite;
+}
+
+/* Frosted Command Search Bar */
+#cmd-search-trigger {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform .22s var(--spring-snappy), border-color .2s ease, box-shadow .22s ease;
+}
+#cmd-search-trigger:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--border-med));
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--blue) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Modern Inputs & Selects Glow Focus */
+input[type="text"]:focus, input[type="search"]:focus, input[type="email"]:focus,
+input[type="tel"]:focus, input[type="number"]:focus, input[type="date"]:focus,
+textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 16%, transparent) !important;
+  transition: border-color .16s ease, box-shadow .18s var(--spring-snappy);
+}
+
+/* Modern Lottie Sparkle Container inside Toast */
+.studio-lottie-dot {
+  width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ══ STUDIO MOTION MAX v3: Route Bar · Magnetic Buttons · Button Sheen · Wave Staggers · Sparkle Bursts · Ambient Float ══ */
+#studio-route-bar {
+  position: fixed;
+  top: 0; left: 0; height: 2.5px; width: 0%;
+  background: linear-gradient(90deg, #38bdf8, var(--blue, #0071e3), #818cf8, #c084fc);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--blue, #0071e3) 75%, transparent);
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  transition: width .32s var(--spring-snappy), opacity .25s ease;
+}
+
+/* Ambient breathing glow on main background */
+@keyframes studioAmbientShift {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+#main {
+  background-image:
+    radial-gradient(620px circle at 12% 8%, color-mix(in srgb, var(--blue) 6%, transparent), transparent 60%),
+    radial-gradient(540px circle at 88% 18%, color-mix(in srgb, #6366f1 5%, transparent), transparent 58%);
+  background-size: 140% 140%;
+  animation: studioAmbientShift 18s ease-in-out infinite;
+}
+
+/* Diagonal sheen sweep on primary buttons */
+@keyframes studioBtnSheen {
+  0%   { transform: translateX(-140%) skewX(-24deg); }
+  100% { transform: translateX(260%) skewX(-24deg); }
+}
+.btn-primary::after, .btn-success::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 42%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
+}
+.btn-primary:hover::after, .btn-success:hover::after {
+  animation: studioBtnSheen .75s var(--spring-smooth);
+}
+
+/* Floating subtle logo emblem */
+@keyframes studioLogoFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-2.5px) rotate(-2deg); }
+}
+.brand-logo:hover, .sidebar-logo:hover, .adult-odo-title-icon {
+  animation: studioLogoFloat 2.6s ease-in-out infinite;
+}
+
+/* Patient list row slide-in stagger */
+@keyframes studioRowIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.studio-row-in {
+  animation: studioRowIn .34s var(--spring-snappy) both;
+  animation-delay: var(--row-delay, 0ms);
+}
+
+/* Elastic pop for selected chips, checkboxes & tooth clicks */
+@keyframes studioElasticPop {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.09); }
+  68%  { transform: scale(.96); }
+  100% { transform: scale(1); }
+}
+.studio-pop {
+  animation: studioElasticPop .38s var(--spring-bounce) both !important;
+}
+
+/* Calendar appointment card micro-pop */
+@keyframes studioApptIn {
+  from { opacity: 0; transform: translateY(6px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.wc-appt, .dv-appt, .appt-day-card, .mc-pill {
+  animation: studioApptIn .28s var(--spring-snappy) both;
+}
+
+/* 3D subtle modal unfold */
+@keyframes studioModal3D {
+  from { opacity: 0; transform: perspective(1000px) translateY(20px) scale(.94) rotateX(4deg); }
+  to   { opacity: 1; transform: perspective(1000px) translateY(0) scale(1) rotateX(0deg); }
+}
+.overlay.open > .overlay-box,
+.odo-overlay.open > .odo-box,
+.ortho-overlay.open > .ortho-box,
+#update-notice-overlay[style*="flex"] > div {
+  animation: studioModal3D .38s var(--spring-snappy) both;
+}
+
+/* Floating sparkle particle */
+@keyframes studioSparkleFly {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -36px)) scale(0.15) rotate(140deg); }
+}
+.studio-sparkle {
+  position: fixed;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  animation: studioSparkleFly .62s var(--spring-smooth) forwards;
+}
+
+/* Patient module pills wave hover */
+.patient-module-pill.has-data {
+  box-shadow: 0 3px 12px -5px color-mix(in srgb, var(--module-color, var(--blue)) 45%, transparent);
+}
+.patient-module-pill:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--module-color, var(--blue)) 55%, transparent);
+}
+
+/* Subtle pulsing dot on active badges */
+.badge.b-red, .badge.b-green, .badge.b-blue {
+  transition: transform .18s var(--spring-bounce), box-shadow .18s ease;
+}
+.badge:hover { transform: scale(1.06); }
+
+/* Reduced motion & print safety */
+@media (prefers-reduced-motion: reduce) {
+  .page.active, .studio-stagger-in, .studio-row-in, .studio-pop, .overlay.open,
+  .overlay.open > .overlay-box, .odo-overlay.open > .odo-box, .studio-ripple,
+  .ph-more-menu.open, #gd-sync-badge.synced, #main, .wc-appt, .dv-appt, .appt-day-card {
+    animation: none !important;
+  }
+  .studio-aurora-canvas, #studio-route-bar, .studio-sparkle { display: none !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+@media print {
+  .studio-aurora-canvas, #studio-nav-pill, #studio-route-bar, .studio-ripple, .studio-sparkle { display: none !important; }
+  #main { animation: none !important; background-image: none !important; }
+}
 </style>
 </head>
 <body>
@@ -36707,6 +37131,381 @@ function restoreDriveRecoverySnapshot(idx) {
   closeDriveRecoveryModal();
   showToast('✅ ¡Recuperados! Ahora tienes ' + db.patients.length + ' pacientes guardados en Drive', 'green');
 }
+// ══════════════════════════════════════════════════════════
+// ★ STUDIO MOTION CHOREOGRAPHY ENGINE v2
+// Integra Anime.js + Lottie-Web (con fallback nativo offline),
+// píldora deslizante estilo Motion, inclinación 3D AffectUI y Aurora Canvas
+// ══════════════════════════════════════════════════════════
+(function initStudioMotionEngine() {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  // 1) Spotlight táctil + inclinación 3D sutil estilo AffectUI en tarjetas KPI
+  document.addEventListener('pointermove', function(e) {
+    var target = e.target && e.target.closest ? e.target.closest('.stat-card, .receipt-kpi, .dash-hero, .receipt-hero') : null;
+    if (!target) return;
+    var r = target.getBoundingClientRect();
+    var x = e.clientX - r.left;
+    var y = e.clientY - r.top;
+    target.style.setProperty('--mx', x + 'px');
+    target.style.setProperty('--my', y + 'px');
+    if (target.classList.contains('stat-card') || target.classList.contains('receipt-kpi')) {
+      var rx = ((y / r.height) - 0.5) * -5.5;
+      var ry = ((x / r.width) - 0.5) * 5.5;
+      target.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerout', function(e) {
+    var target = e.target && e.target.closest ? e.target.closest('.stat-card, .receipt-kpi') : null;
+    if (!target) return;
+    if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+    target.style.transform = '';
+  }, { passive: true });
+
+  // 2) Ripple táctil sutil en botones principales
+  document.addEventListener('pointerdown', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-success') : null;
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    var rip = document.createElement('span');
+    rip.className = 'studio-ripple';
+    rip.style.left = (e.clientX - r.left) + 'px';
+    rip.style.top = (e.clientY - r.top) + 'px';
+    btn.appendChild(rip);
+    setTimeout(function() { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 580);
+  }, { passive: true });
+
+  // 3) Píldora deslizante estilo Motion (layoutId) en la barra lateral
+  var navPill = null;
+  function updateSidebarPill() {
+    var active = document.querySelector('#sidebar .nav-item.active');
+    if (!active || !active.offsetParent) return;
+    var host = active.offsetParent;
+    if (!navPill) {
+      navPill = document.createElement('div');
+      navPill.id = 'studio-nav-pill';
+    }
+    if (navPill.parentNode !== host) {
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.insertBefore(navPill, host.firstChild);
+    }
+    navPill.style.opacity = '1';
+    navPill.style.height = active.offsetHeight + 'px';
+    navPill.style.transform = 'translateY(' + active.offsetTop + 'px)';
+  }
+
+  // 4) Cascada (stagger) con Anime.js (si cargó) o CSS spring nativo
+  function animatePageStagger(pageEl) {
+    if (!pageEl) return;
+    var items = Array.prototype.slice.call(
+      pageEl.querySelectorAll(':scope > .stat-card, :scope > .card, :scope > .patient-header, .stats-row > .stat-card, .dash-grid > .card, .detail-grid > .card, .receipt-kpis > .receipt-kpi'),
+      0, 12
+    );
+    if (!items.length) return;
+    if (typeof window.anime === 'function') {
+      window.anime.remove(items);
+      items.forEach(function(el) { el.style.opacity = '0'; el.style.transform = 'translateY(14px) scale(0.985)'; });
+      window.anime({
+        targets: items,
+        opacity: [0, 1],
+        translateY: [14, 0],
+        scale: [0.985, 1],
+        delay: window.anime.stagger(36),
+        duration: 460,
+        easing: 'easeOutExpo',
+        complete: function() {
+          items.forEach(function(el) { el.style.transform = ''; el.style.opacity = ''; });
+        }
+      });
+    } else {
+      items.forEach(function(el, idx) {
+        el.classList.remove('studio-stagger-in');
+        el.style.setProperty('--stagger-delay', Math.min(idx * 38, 280) + 'ms');
+        void el.offsetWidth;
+        el.classList.add('studio-stagger-in');
+      });
+    }
+  }
+
+  // 5) Contadores animados con Anime.js o fallback rAF
+  function animateCounterEl(el) {
+    if (!el) return;
+    var raw = String(el.textContent || '').trim();
+    if (!/^\d+$/.test(raw)) return;
+    var target = parseInt(raw, 10);
+    if (!target || target <= 1 || el.getAttribute('data-counted-val') === raw) return;
+    el.setAttribute('data-counted-val', raw);
+    if (typeof window.anime === 'function') {
+      var obj = { val: 0 };
+      window.anime({
+        targets: obj,
+        val: target,
+        round: 1,
+        duration: Math.min(620, 260 + target * 8),
+        easing: 'easeOutExpo',
+        update: function() { el.textContent = String(obj.val); },
+        complete: function() { el.textContent = raw; }
+      });
+      return;
+    }
+    var start = performance.now();
+    var duration = Math.min(520, 220 + target * 8);
+    function step(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runPageCounters(pageEl) {
+    if (!pageEl) return;
+    ['dash-today','dash-total','dash-done','dash-owe','st-total','st-allergy','st-smoke','st-sys'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && pageEl.contains(el)) animateCounterEl(el);
+    });
+  }
+
+  // 6) Aurora Canvas ambiental ultra-ligero en portadas (pausa automática en segundo plano)
+  function attachAuroraCanvas(container) {
+    if (!container || container.querySelector('.studio-aurora-canvas')) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'studio-aurora-canvas';
+    container.insertBefore(canvas, container.firstChild);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var orbs = [
+      { x: 0.2, y: 0.3, r: 0.55, vx: 0.0005, vy: 0.00035, color: 'rgba(56, 189, 248, 0.34)' },
+      { x: 0.8, y: 0.7, r: 0.60, vx: -0.00042, vy: -0.0003, color: 'rgba(129, 140, 248, 0.30)' },
+      { x: 0.5, y: 0.2, r: 0.45, vx: 0.00032, vy: -0.0004, color: 'rgba(45, 212, 191, 0.22)' }
+    ];
+    function resize() {
+      var w = container.clientWidth || 600, h = container.clientHeight || 220;
+      canvas.width = Math.max(120, Math.round(w * 0.5));
+      canvas.height = Math.max(60, Math.round(h * 0.5));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    function frame() {
+      if (!document.hidden && container.offsetParent) {
+        var w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < orbs.length; i++) {
+          var o = orbs[i];
+          o.x += o.vx; o.y += o.vy;
+          if (o.x < 0.05 || o.x > 0.95) o.vx *= -1;
+          if (o.y < 0.05 || o.y > 0.95) o.vy *= -1;
+          var gx = o.x * w, gy = o.y * h, gr = o.r * Math.max(w, h);
+          var g = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+          g.addColorStop(0, o.color);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // 7) Micro-animación vectorial Lottie (sparkle check) disponible globalmente
+  var LOTTIE_CHECK_JSON = {
+    v:'5.7.4', fr:30, ip:0, op:26, w:40, h:40, nm:'check', ddd:0, assets:[],
+    layers:[{
+      ddd:0, ind:1, ty:4, nm:'tick', sr:1, ks:{o:{a:0,k:100},r:{a:0,k:0},p:{a:0,k:[20,20,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},
+      shapes:[
+        {ty:'sh',ks:{a:0,k:{i:[[0,0],[0,0],[0,0]],o:[[0,0],[0,0],[0,0]],v:[[-10,1],[-3,8],[11,-8]],c:false}}},
+        {ty:'st',c:{a:0,k:[0.2,0.78,0.35,1]},o:{a:0,k:100},w:{a:0,k:4},lc:2,lj:2},
+        {ty:'tm',s:{a:0,k:0},e:{a:1,k:[{t:0,s:[0],e:[100]},{t:18,s:[100]}]},o:{a:0,k:0}}
+      ],
+      ip:0, op:26, st:0
+    }]
+  };
+  window.playStudioLottieCheck = function(container) {
+    if (!container || typeof window.lottie === 'undefined') return;
+    try {
+      window.lottie.loadAnimation({
+        container: container, renderer: 'svg', loop: false, autoplay: true,
+        animationData: JSON.parse(JSON.stringify(LOTTIE_CHECK_JSON))
+      });
+    } catch (e) {}
+  };
+
+  // 8) Barra superior luminosa al navegar entre secciones (#studio-route-bar)
+  var routeBar = document.createElement('div');
+  routeBar.id = 'studio-route-bar';
+  var routeTimer = null;
+  function pulseRouteBar() {
+    if (!routeBar.parentNode && document.body) document.body.appendChild(routeBar);
+    clearTimeout(routeTimer);
+    routeBar.style.transition = 'none';
+    routeBar.style.opacity = '1';
+    routeBar.style.width = '18%';
+    void routeBar.offsetWidth;
+    routeBar.style.transition = 'width .32s var(--spring-snappy), opacity .25s ease';
+    routeBar.style.width = '100%';
+    routeTimer = setTimeout(function() {
+      routeBar.style.opacity = '0';
+      setTimeout(function() { routeBar.style.width = '0%'; }, 240);
+    }, 310);
+  }
+
+  // 9) Micro-explosión de chispas elegantes al completar acciones (tratamiento, chip, guardar)
+  var SPARKLE_COLORS = ['#38bdf8', '#0071e3', '#818cf8', '#34c759', '#f59e0b', '#c084fc'];
+  function spawnSparkleBurst(x, y, count) {
+    count = count || 10;
+    for (var i = 0; i < count; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'studio-sparkle';
+      var angle = (Math.PI * 2 * i / count) + (Math.random() * 0.45);
+      var dist = 24 + Math.random() * 34;
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      sp.style.background = SPARKLE_COLORS[i % SPARKLE_COLORS.length];
+      sp.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      sp.style.setProperty('--ty', (Math.sin(angle) * dist - 12).toFixed(1) + 'px');
+      document.body.appendChild(sp);
+      (function(node) {
+        setTimeout(function() { if (node.parentNode) node.parentNode.removeChild(node); }, 660);
+      })(sp);
+    }
+  }
+
+  // 10) Efecto magnético sutil en botones principales (.btn-primary, .btn-success)
+  document.addEventListener('pointermove', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-success') : null;
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    var dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+    var dy = ((e.clientY - r.top) / r.height - 0.5) * 4;
+    btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + (dy - 1).toFixed(1) + 'px)';
+  }, { passive: true });
+  document.addEventListener('pointerout', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-success') : null;
+    if (!btn) return;
+    if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+    btn.style.transform = '';
+  }, { passive: true });
+
+  // 11) Pop elástico + chispas al seleccionar tratamientos, marcar realizados o tocar dientes
+  document.addEventListener('click', function(e) {
+    var popTarget = e.target && e.target.closest ? e.target.closest('.tx-chip, .txp-check, .adult-odo-tooth, .quick-curr-btn, .odo-notation-btn, .patient-module-pill') : null;
+    if (popTarget) {
+      popTarget.classList.remove('studio-pop');
+      void popTarget.offsetWidth;
+      popTarget.classList.add('studio-pop');
+      if (popTarget.classList.contains('txp-check') || popTarget.classList.contains('tx-chip')) {
+        spawnSparkleBurst(e.clientX, e.clientY, 8);
+      }
+    }
+  }, true);
+
+  // 12) Cascada en lista de pacientes y ola animada en Odontograma al abrirse
+  function animatePatientRows() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#patient-tbody tr.patient-mobile-card'), 0, 24);
+    if (!rows.length) return;
+    if (typeof window.anime === 'function') {
+      window.anime.remove(rows);
+      window.anime({
+        targets: rows,
+        opacity: [0, 1],
+        translateX: [-14, 0],
+        delay: window.anime.stagger(22),
+        duration: 340,
+        easing: 'easeOutExpo',
+        complete: function() { rows.forEach(function(r){ r.style.transform = ''; r.style.opacity = ''; }); }
+      });
+    } else {
+      rows.forEach(function(r, idx) {
+        r.classList.remove('studio-row-in');
+        r.style.setProperty('--row-delay', Math.min(idx * 24, 340) + 'ms');
+        void r.offsetWidth;
+        r.classList.add('studio-row-in');
+      });
+    }
+  }
+
+  function animateOdontogramWave() {
+    var teeth = Array.prototype.slice.call(document.querySelectorAll('#odo-upper .adult-odo-tooth, #odo-lower .adult-odo-tooth'));
+    if (!teeth.length) return;
+    if (typeof window.anime === 'function') {
+      window.anime.remove(teeth);
+      window.anime({
+        targets: teeth,
+        opacity: [0, 1],
+        scale: [0.82, 1],
+        translateY: [10, 0],
+        delay: window.anime.stagger(14),
+        duration: 380,
+        easing: 'easeOutBack',
+        complete: function() { teeth.forEach(function(t){ t.style.transform = ''; t.style.opacity = ''; }); }
+      });
+    }
+  }
+
+  function animateSidebarEntrance() {
+    var navs = Array.prototype.slice.call(document.querySelectorAll('#sidebar .nav-item'));
+    if (!navs.length || typeof window.anime !== 'function') return;
+    window.anime({
+      targets: navs,
+      opacity: [0, 1],
+      translateX: [-10, 0],
+      delay: window.anime.stagger(22),
+      duration: 380,
+      easing: 'easeOutExpo',
+      complete: function() { navs.forEach(function(n){ n.style.transform = ''; n.style.opacity = ''; }); updateSidebarPill(); }
+    });
+  }
+
+  // Observar cambios de página activa, navegación lateral y apertura de odontograma
+  var observer = new MutationObserver(function(muts) {
+    var navChanged = false;
+    muts.forEach(function(m) {
+      if (m.type === 'attributes' && m.attributeName === 'class') {
+        var el = m.target;
+        if (el.classList && el.classList.contains('page') && el.classList.contains('active')) {
+          pulseRouteBar();
+          animatePageStagger(el);
+          setTimeout(function() { runPageCounters(el); }, 50);
+          el.querySelectorAll('.dash-hero, .receipt-hero').forEach(attachAuroraCanvas);
+          if (el.id === 'list-page') setTimeout(animatePatientRows, 40);
+        }
+        if (el.id === 'odo-overlay' && el.classList.contains('open')) {
+          setTimeout(animateOdontogramWave, 60);
+        }
+        if (el.classList && el.classList.contains('nav-item')) navChanged = true;
+      }
+    });
+    if (navChanged) requestAnimationFrame(updateSidebarPill);
+  });
+
+  function attachPageObservers() {
+    document.querySelectorAll('.page').forEach(function(p) {
+      observer.observe(p, { attributes: true, attributeFilter: ['class'] });
+      if (p.classList.contains('active')) {
+        animatePageStagger(p);
+        setTimeout(function() { runPageCounters(p); }, 140);
+        p.querySelectorAll('.dash-hero, .receipt-hero').forEach(attachAuroraCanvas);
+      }
+    });
+    var odoOv = document.getElementById('odo-overlay');
+    if (odoOv) observer.observe(odoOv, { attributes: true, attributeFilter: ['class'] });
+    var loginSc = document.getElementById('gd-login-screen');
+    if (loginSc) attachAuroraCanvas(loginSc);
+    document.querySelectorAll('#sidebar .nav-item').forEach(function(n) {
+      observer.observe(n, { attributes: true, attributeFilter: ['class'] });
+    });
+    setTimeout(animateSidebarEntrance, 120);
+    setTimeout(updateSidebarPill, 180);
+    window.addEventListener('resize', updateSidebarPill, { passive: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachPageObservers);
+  else attachPageObservers();
+})();
 </script>
 </body>
 </html>
