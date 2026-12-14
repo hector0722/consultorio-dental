@@ -12,6 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="Consultorio">
 <!-- Google Identity Services + Drive API -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<!-- Studio Aesthetic Motion Libraries (Anime.js + Lottie-Web, async con fallback nativo offline) -->
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -8461,6 +8464,302 @@ a:focus-visible {
 .bdoc-photo-item{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff;break-inside:avoid}
 .bdoc-photo-item img{width:100%;height:120px;object-fit:contain;background:#0f172a;display:block}
 .bdoc-photo-item .cap{padding:5px 7px;font-size:.68rem;color:#475569;text-align:center;font-weight:600}
+/* ══ STUDIO MOTION & AESTHETIC ENGINE (inspired by Motion, AffectUI & Anime.js) ══ */
+:root {
+  --spring-snappy: cubic-bezier(.22, 1, .36, 1);
+  --spring-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --spring-smooth: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Custom sleek macOS-like scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink-4) 38%, transparent); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink-3) 62%, transparent); }
+
+/* Ambient hero shimmer & glass topbar polish */
+.topbar {
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  transition: box-shadow .25s var(--spring-smooth), background .25s var(--spring-smooth);
+}
+@keyframes studioHeroFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.dash-hero, .receipt-hero {
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s var(--spring-snappy), box-shadow .35s var(--spring-snappy);
+}
+.dash-hero::after, .receipt-hero::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 46%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s var(--spring-smooth);
+}
+.dash-hero:hover::after, .receipt-hero:hover::after { opacity: 1; }
+
+/* Page entrance choreography */
+@keyframes studioPageIn {
+  from { opacity: 0; transform: translateY(10px) scale(.994); filter: blur(2px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.page.active {
+  animation: studioPageIn .36s var(--spring-snappy) both;
+}
+
+/* Staggered card & widget entrance */
+@keyframes studioCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.986); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.studio-stagger-in {
+  animation: studioCardIn .42s var(--spring-snappy) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Cursor-tracking spotlight sheen + tactile lift on cards */
+.stat-card, .card, .receipt-kpi, .patient-header, .budget-panel, .cal-main {
+  transition: transform .26s var(--spring-snappy), box-shadow .26s var(--spring-snappy), border-color .22s ease;
+}
+.stat-card, .receipt-kpi {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before, .receipt-kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 12%, transparent), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+.stat-card:hover::before, .receipt-kpi:hover::before { opacity: 1; }
+.stat-card:hover, .receipt-kpi:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .14), 0 0 0 1px color-mix(in srgb, var(--blue) 22%, var(--border));
+}
+.stat-card:active { transform: translateY(-1px) scale(.985); }
+
+/* Tactile spring buttons & sidebar nav */
+.btn, .nav-item, .tx-chip, .patient-module-pill, .quick-curr-btn, .odo-notation-btn, .vault-action-pill {
+  transition: transform .2s var(--spring-bounce), background .18s ease, border-color .18s ease, box-shadow .22s var(--spring-snappy), color .16s ease;
+}
+.btn { position: relative; overflow: hidden; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(.965) !important; }
+.btn-primary:hover {
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--blue) 52%, transparent);
+}
+.btn-success:hover {
+  box-shadow: 0 8px 20px -6px rgba(52, 199, 89, .45);
+}
+.nav-item {
+  position: relative;
+}
+.nav-item:hover { transform: translateX(3px); }
+.nav-item:active { transform: scale(.975); }
+.nav-item.active {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 18px -8px color-mix(in srgb, var(--blue) 48%, transparent);
+}
+
+/* Tactile ripple effect */
+@keyframes studioRipple {
+  from { transform: translate(-50%, -50%) scale(0); opacity: .36; }
+  to   { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+.studio-ripple {
+  position: absolute;
+  border-radius: 50%;
+  width: 90px; height: 90px;
+  background: radial-gradient(circle, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  animation: studioRipple .55s var(--spring-smooth) forwards;
+}
+
+/* Smooth modal & overlay spring pop */
+@keyframes studioModalIn {
+  from { opacity: 0; transform: translateY(16px) scale(.955); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes studioBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.overlay.open, .odo-overlay.open, .ortho-overlay.open {
+  animation: studioBackdropIn .22s ease-out both;
+}
+.overlay.open > .overlay-box,
+.odo-overlay.open > .odo-box,
+.ortho-overlay.open > .ortho-box,
+#update-notice-overlay[style*="flex"] > div {
+  animation: studioModalIn .34s var(--spring-snappy) both;
+}
+
+/* Dropdown & menu spring reveal */
+@keyframes studioMenuIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ph-more-menu.open, .smart-search-dropdown[style*="block"] {
+  animation: studioMenuIn .2s var(--spring-snappy) both;
+  transform-origin: top right;
+}
+
+/* Treatment chips, patient rows & odontogram teeth micro-lift */
+.tx-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .18);
+}
+.tx-chip.selected {
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--blue) 42%, transparent);
+}
+.adult-odo-tooth {
+  transition: transform .18s var(--spring-bounce), box-shadow .18s ease, border-color .18s ease !important;
+}
+.adult-odo-tooth:hover {
+  transform: translateY(-3px) scale(1.04);
+  z-index: 2;
+}
+.adult-odo-tooth.selected {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--blue) 45%, transparent);
+}
+#patient-tbody tr.patient-mobile-card {
+  transition: background .16s ease, transform .18s var(--spring-snappy);
+}
+#patient-tbody tr.patient-mobile-card:hover {
+  background: color-mix(in srgb, var(--blue) 5%, transparent);
+}
+.today-appt, .bday-item, .appt-day-card {
+  transition: transform .2s var(--spring-snappy), box-shadow .2s var(--spring-snappy), border-color .18s ease;
+}
+.today-appt:hover, .bday-item:hover, .appt-day-card:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .16);
+}
+
+/* Avatar subtle glow ring on hover */
+.avatar {
+  transition: transform .24s var(--spring-bounce), box-shadow .24s ease;
+}
+.avatar:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px -4px color-mix(in srgb, var(--blue) 48%, transparent);
+}
+
+/* ══ FULL AESTHETIC MODERNIZATION v2 (Glass Bento · Specular Edges · Sliding Pill · Aurora Canvas · Tabular Numerals) ══ */
+.stat-card .stat-num, .receipt-kpi strong, .bt-amount, .pay-amount, .ps-amount, .caja-bal-amount, #gd-session-label {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sliding Motion Pill in Sidebar (layoutId spring glide) */
+#sidebar nav, #sidebar .nav-scroll { position: relative; }
+#studio-nav-pill {
+  position: absolute;
+  left: 10px; right: 10px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 22%, transparent), color-mix(in srgb, #6366f1 16%, transparent));
+  border: 1px solid color-mix(in srgb, var(--blue) 36%, rgba(255,255,255,.14));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 20px -10px color-mix(in srgb, var(--blue) 55%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform .36s var(--spring-snappy), height .28s var(--spring-snappy), opacity .22s ease;
+}
+#sidebar .nav-item { z-index: 1; }
+
+/* Specular Bento Cards & Frosted Surfaces */
+.card, .stat-card, .patient-header, .budget-panel, .cal-main, .receipt-kpi {
+  border-color: color-mix(in srgb, var(--border-med) 82%, rgba(255,255,255,.18));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 4px 20px -8px rgba(15, 23, 42, .08);
+}
+html.dark .card, html.dark .stat-card, html.dark .patient-header, html.dark .budget-panel, html.dark .cal-main, html.dark .receipt-kpi {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 30px -12px rgba(0, 0, 0, .48);
+  border-color: rgba(255,255,255,.09);
+}
+
+/* 3D Perspective Container for Tactile Tilt */
+.stats-row, .receipt-kpis { perspective: 1000px; }
+.stat-card, .receipt-kpi {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Ambient Aurora Canvas Layer inside Hero & Login */
+.studio-aurora-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .55;
+  mix-blend-mode: screen;
+}
+.dash-hero > *:not(.studio-aurora-canvas),
+.receipt-hero > *:not(.studio-aurora-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Breathing luminous pulse on Drive Connected badge */
+@keyframes studioBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, .32); }
+  50%      { box-shadow: 0 0 0 5px rgba(52, 199, 89, 0); }
+}
+#gd-sync-badge.synced {
+  animation: studioBreath 3.2s ease-in-out infinite;
+}
+
+/* Frosted Command Search Bar */
+#cmd-search-trigger {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform .22s var(--spring-snappy), border-color .2s ease, box-shadow .22s ease;
+}
+#cmd-search-trigger:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--border-med));
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--blue) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Modern Inputs & Selects Glow Focus */
+input[type="text"]:focus, input[type="search"]:focus, input[type="email"]:focus,
+input[type="tel"]:focus, input[type="number"]:focus, input[type="date"]:focus,
+textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 16%, transparent) !important;
+  transition: border-color .16s ease, box-shadow .18s var(--spring-snappy);
+}
+
+/* Modern Lottie Sparkle Container inside Toast */
+.studio-lottie-dot {
+  width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Reduced motion & print safety */
+@media (prefers-reduced-motion: reduce) {
+  .page.active, .studio-stagger-in, .overlay.open, .overlay.open > .overlay-box,
+  .odo-overlay.open > .odo-box, .studio-ripple, .ph-more-menu.open, #gd-sync-badge.synced {
+    animation: none !important;
+  }
+  .studio-aurora-canvas { display: none !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+@media print {
+  .studio-aurora-canvas, #studio-nav-pill, .studio-ripple { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -11019,6 +11318,17 @@ function imageFreeClone(value) {
   var clean = {};
   Object.keys(value).forEach(function(key) {
     var item = value[key];
+    // Conservar foto de perfil (comprimida ~15KB) y fotos/Rx adjuntas en presupuestos
+    if (key === 'profilePhoto') {
+      clean[key] = typeof item === 'string' ? item : '';
+      return;
+    }
+    if (key === 'photos' && Array.isArray(item) && item.length && item[0] && typeof item[0].dataUrl === 'string' && !item[0].driveId) {
+      clean[key] = item.map(function(ph) {
+        return { dataUrl: typeof ph.dataUrl === 'string' ? ph.dataUrl : '', caption: String(ph.caption || '') };
+      });
+      return;
+    }
     if (isInlineImageValue(item)) {
       // Conservar el campo vacío por compatibilidad, nunca los bytes.
       clean[key] = '';
@@ -20036,7 +20346,9 @@ function resetAllData() {
   setActiveDoctor(defaultDoctor);
   // Persistir también el estado vacío en Drive para que no reaparezcan los
   // registros anteriores al volver a abrir la aplicación.
+  window._allowEmptyDriveReset = true;
   saveDB();
+  setTimeout(function(){ window._allowEmptyDriveReset = false; }, 6000);
   if (typeof GD !== 'undefined' && GD.saveCfg) GD.saveCfg();
 
   // Reset catálogo
@@ -24531,8 +24843,8 @@ var GD = (function() {
             if (!Array.isArray(db.appointments)) db.appointments = [];
             appStorage.setItem('dental_v4', serializeDatabaseForLocalStorage(db));
             appStorage.setItem('dental_local_updated_at', Date.now().toString());
-            _lastRemotePatientCount = db.patients.length;
           }
+          _lastRemotePatientCount = Array.isArray(db && db.patients) ? db.patients.length : 0;
           _needsAppDataMigration = true;
           _preferLocalAfterReconnect = !!(db && ((db.patients && db.patients.length)
             || (db.appointments && db.appointments.length)));
@@ -25788,9 +26100,10 @@ var GD = (function() {
       setBadge('syncing', 'Integrando cambios de otro dispositivo…');
       return _loadDB(true).then(function() { return true; });
     }).catch(function(error) {
-      // Cada dispositivo mantiene su propio espejo antes de escribir la base
-      // principal. Si solo falla la comprobación, guardar el cambio actual es
-      // más seguro que dejarlo únicamente en la pestaña abierta.
+      // Si la comprobación previa falla por red y todavía no tenemos confirmada
+      // una lectura inicial de Drive, abortar el guardado para evitar sobrescribir
+      // la base remota con una copia incompleta o vacía.
+      if (_lastRemotePatientCount === null) throw error;
       console.warn('Comprobación previa de Drive omitida:', error);
       return false;
     });
@@ -25812,6 +26125,31 @@ var GD = (function() {
     if (!_dirty || _saving) return;
     if (!_hasUsableToken()) return;
     if (_dbSaving) return;
+    // Candado 1: si aún está corriendo la carga inicial de Drive, reintentar en
+    // breve sin descartar el guardado pendiente.
+    if (_lastRemotePatientCount === null && !window._allowEmptyDriveReset) {
+      if (_saving) {
+        _dirty = true;
+        if (_syncTimer) clearTimeout(_syncTimer);
+        _syncTimer = setTimeout(_doSave, 1200);
+        return;
+      }
+      _lastRemotePatientCount = Array.isArray(db && db.patients) ? db.patients.length : 0;
+    }
+    // Candado 2: protección anti-sobrescritura vacía. Si Drive tenía >2 pacientes
+    // y el paquete a subir cayó drásticamente sin borrados explícitos, abortar.
+    var curPatCount = Array.isArray(db && db.patients) ? db.patients.length : 0;
+    if (!window._allowEmptyDriveReset && _lastRemotePatientCount > 2 && curPatCount <= 1) {
+      var tombCount = 0;
+      try { tombCount = Object.keys(typeof loadPatientTombstones === 'function' ? loadPatientTombstones() : {}).length; } catch (e) {}
+      if (tombCount < (_lastRemotePatientCount - curPatCount)) {
+        console.error('Guardado bloqueado por protección anti-pérdida: Drive tenía ' + _lastRemotePatientCount + ' pacientes y memoria tiene ' + curPatCount);
+        _dirty = false;
+        showToast('🛡️ Protección activada: se evitó sobrescribir tus ' + _lastRemotePatientCount + ' pacientes en Drive. Recargando…', 'orange');
+        _loadDB(true);
+        return;
+      }
+    }
     // Las fotos se suben como archivos independientes. Mientras se arma el
     // lote, no recargar la base desde Drive: eso reemplazaría el objeto del
     // paciente y podría dejar fotos subidas sin referencia en su expediente.
@@ -25821,10 +26159,8 @@ var GD = (function() {
     }
     _dbSaving = true;
     _dirty = false;
-    // Mantener el estado sereno durante el autoguardado. Solo un error requiere
-    // interrumpir visualmente al usuario; la acción manual Sincronizar conserva
-    // su propia confirmación.
-    setBadge('synced', 'Drive conectado');
+    // Mostrar claramente que el cambio está subiendo a Drive hasta que quede verificado.
+    setBadge('syncing', 'Guardando en Drive…');
     var expectedRevision = '';
     var expectedPatientCount = 0;
     var expectedContentSignature = '';
@@ -26100,6 +26436,7 @@ var GD = (function() {
       if (typeof renderReportePage === 'function') renderReportePage();
     }
     if (activeId === 'caja-page' && typeof cajaRender === 'function') cajaRender();
+    if (activeId === 'receipts-page' && typeof renderReceiptsPage === 'function') renderReceiptsPage();
     if (activeId === 'rad-page') refreshRadiologyPage(document.getElementById('rad-select').value, true);
     if (activeId === 'rx-page' && typeof renderRxGrid === 'function') renderRxGrid();
     if (activeId === 'ci-page' && typeof initCIPage === 'function') initCIPage();
@@ -26505,11 +26842,15 @@ var GD = (function() {
   }
 
   function saveNow() {
-    if (!_hasUsableToken() || _saving) {
+    var usable = _hasUsableToken();
+    if (!usable || _saving) {
       saveLocalWithAutoBackup();
       _dirty = true;
       _preferLocalAfterReconnect = true;
-      if (!_token) _showReconnectRequired('Reconecta Drive para guardar tus cambios');
+      if (!usable) {
+        _showReconnectRequired('Tu sesión de Google venció · reconecta para guardar tus cambios');
+        showToast('⚠️ Sesión vencida: reconecta Google Drive para guardar este cambio', 'red');
+      }
       return;
     }
     saveLocalWithAutoBackup();
@@ -30492,11 +30833,13 @@ function filterHelp(query){
   sections.forEach(function(s){var show=!nq||matchesSearch(s.textContent, nq);s.style.display=show?'':'none';if(show)visible++;});
   var empty=document.getElementById('help-no-results');if(empty)empty.style.display=visible?'none':'block';
 }
-function scrollHelp(el) {
-  el.preventDefault ? el.preventDefault() : (el.returnValue = false);
+function scrollHelp(el, ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  else if (window.event && window.event.preventDefault) window.event.preventDefault();
   var q=document.getElementById('help-search');if(q&&q.value){q.value='';filterHelp('');}
   var target = document.getElementById(el.getAttribute('href').replace('#',''));
   if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return false;
 }
 // Cerrar con Escape
 document.addEventListener('keydown', function(e) {
@@ -32172,6 +32515,11 @@ window.addEventListener('resize', function() {
             <input type="file" accept=".json" style="display:none" onchange="importData(this)">
           </label>
 
+          <!-- Recuperar versiones de Google Drive -->
+          <button type="button" class="btn btn-primary" onclick="openDriveRecoveryModal()" style="justify-content:center;border-radius:var(--r-sm);width:100%">
+            🛟 Recuperar versiones anteriores de Google Drive
+          </button>
+
           <!-- Reset -->
           <button class="btn btn-danger" onclick="resetAllData()" style="justify-content:center;border-radius:var(--r-sm);width:100%;margin-top:4px">
             🗑️ Borrar todos los datos y empezar desde cero
@@ -32188,6 +32536,27 @@ window.addEventListener('resize', function() {
 </div>
 
 
+
+<!-- MODAL RECUPERACIÓN GOOGLE DRIVE -->
+<div class="overlay" id="drive-recovery-overlay" onclick="if(event.target===this)closeDriveRecoveryModal()" style="z-index:9650">
+  <div class="overlay-box" style="max-width:640px">
+    <div class="ob-header">
+      <div>
+        <h2>🛟 Recuperar copias anteriores de Google Drive</h2>
+        <p style="font-size:.75rem;color:var(--ink-3);margin-top:3px">Escanea el historial de versiones, espejos por dispositivo y copias ocultas en tu cuenta de Google Drive.</p>
+      </div>
+      <button class="ob-close" onclick="closeDriveRecoveryModal()">✕</button>
+    </div>
+    <div class="ob-body">
+      <div id="drive-recovery-status" style="font-size:.8rem;color:var(--ink-2);margin-bottom:12px">Preparando búsqueda…</div>
+      <div id="drive-recovery-list" style="display:flex;flex-direction:column;gap:9px;max-height:55vh;overflow-y:auto"></div>
+    </div>
+    <div class="ob-footer">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="scanDriveRecoverySnapshots()">🔄 Volver a escanear</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeDriveRecoveryModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
 
 <!-- ORTODONCIA OVERLAY -->
 <div class="ortho-overlay" id="ortho-overlay" onclick="if(event.target===this)closeOrthoModule()">
@@ -36366,6 +36735,516 @@ function renderSavedEndoCanalMiniTable(canalJson, forPrint) {
       }).join('')
     + '</table></div>';
 }
+var _driveRecoveryItems = [];
+
+function openDriveRecoveryModal() {
+  var overlay = document.getElementById('drive-recovery-overlay');
+  if (!overlay) return;
+  overlay.classList.add('open');
+  scanDriveRecoverySnapshots();
+}
+
+function closeDriveRecoveryModal() {
+  var overlay = document.getElementById('drive-recovery-overlay');
+  if (overlay) overlay.classList.remove('open');
+}
+
+async function scanDriveRecoverySnapshots() {
+  var statusEl = document.getElementById('drive-recovery-status');
+  var listEl = document.getElementById('drive-recovery-list');
+  if (!statusEl || !listEl) return;
+  _driveRecoveryItems = [];
+  listEl.innerHTML = '';
+
+  var tok = (typeof GD !== 'undefined' && GD._token) ? GD._token() : null;
+  if (!tok) {
+    statusEl.innerHTML = '<span style="color:var(--red);font-weight:700">⚠️ Conecta primero tu cuenta de Google Drive para poder buscar tus copias anteriores.</span>';
+    return;
+  }
+
+  statusEl.textContent = '🔍 Buscando archivos, espejos de dispositivos y versiones anteriores en Google Drive…';
+  var headers = { Authorization: 'Bearer ' + tok };
+
+  async function fetchJsonSafe(url) {
+    try {
+      var r = await fetch(url, { headers: headers, cache: 'no-store' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; }
+  }
+
+  var found = [];
+  function pushCandidate(meta, data) {
+    if (!data || typeof data !== 'object') return;
+    var pats = Array.isArray(data.patients) ? data.patients : [];
+    var appts = Array.isArray(data.appointments) ? data.appointments : [];
+    var sample = pats.slice(0, 4).map(function(p){ return p && p.name ? p.name : ''; }).filter(Boolean);
+    found.push({
+      key: meta.key,
+      source: meta.source,
+      fileName: meta.fileName || '',
+      modifiedTime: meta.modifiedTime || '',
+      patientCount: pats.length,
+      apptCount: appts.length,
+      sample: sample,
+      data: data
+    });
+  }
+
+  // 0) Revisar copias locales guardadas en este navegador/dispositivo (tablet/PC)
+  try {
+    var localKeys = [];
+    for (var lk = 0; lk < localStorage.length; lk++) {
+      var kName = localStorage.key(lk);
+      if (kName && (kName.indexOf('dental_v4') !== -1 || kName.indexOf('autobackup') !== -1 || kName.indexOf('pre_drive') !== -1 || kName.indexOf('snapshot') !== -1)) {
+        localKeys.push(kName);
+      }
+    }
+    localKeys.forEach(function(kName) {
+      try {
+        var raw = localStorage.getItem(kName);
+        if (!raw || raw.indexOf('"patients"') === -1) return;
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.patients) && parsed.patients.length) {
+          pushCandidate({
+            key: 'local-' + kName,
+            source: '💾 Copia local en este dispositivo (' + kName.slice(0, 26) + ')',
+            fileName: kName,
+            modifiedTime: parsed._savedAt ? new Date(parsed._savedAt).toISOString() : ''
+          }, parsed);
+        }
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  async function fetchAllRevisions(fileId) {
+    var all = [], pageToken = '', guard = 0;
+    while (guard < 8) {
+      guard++;
+      var url = 'https://www.googleapis.com/drive/v3/files/' + fileId + '/revisions?pageSize=200&fields=nextPageToken,revisions(id,modifiedTime,size)'
+        + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+      var res = await fetchJsonSafe(url);
+      if (!res || !Array.isArray(res.revisions)) break;
+      all = all.concat(res.revisions);
+      if (!res.nextPageToken) break;
+      pageToken = res.nextPageToken;
+    }
+    return all;
+  }
+
+  function pickBestRevisions(revs) {
+    if (!revs.length) return [];
+    var picked = [], pickedIds = {};
+    function addRev(rv) {
+      if (!rv || !rv.id || pickedIds[rv.id]) return;
+      pickedIds[rv.id] = true;
+      picked.push(rv);
+    }
+    // 1) Las 10 revisiones MÁS GRANDES en bytes (si Drive reporta size)
+    revs.slice().sort(function(a, b) { return (Number(b.size) || 0) - (Number(a.size) || 0); }).slice(0, 10).forEach(addRev);
+    // 2) La revisión más antigua, y puntos distribuidos a lo largo de TODO el historial
+    addRev(revs[0]);
+    if (revs.length > 2) {
+      [0.15, 0.3, 0.5, 0.7, 0.85].forEach(function(pct) {
+        addRev(revs[Math.floor((revs.length - 1) * pct)]);
+      });
+    }
+    // 3) 1 revisión por cada día distinto (preferiendo la más grande de cada día) + primera del día de hoy
+    var byDay = {}, firstByDay = {};
+    revs.forEach(function(rv) {
+      var day = String(rv.modifiedTime || '').slice(0, 10) || 'unknown';
+      if (!firstByDay[day]) firstByDay[day] = rv;
+      if (!byDay[day] || (Number(rv.size) || 0) > (Number(byDay[day].size) || 0)) byDay[day] = rv;
+    });
+    Object.keys(byDay).sort().reverse().slice(0, 12).forEach(function(d){ addRev(byDay[d]); addRev(firstByDay[d]); });
+    return picked.slice(0, 28);
+  }
+
+  // 1) Buscar TODOS los archivos JSON en appDataFolder
+  var appDataRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=100&fields=files(id,name,modifiedTime,size,trashed)');
+  var appFiles = (appDataRes && Array.isArray(appDataRes.files)) ? appDataRes.files : [];
+  var dbAppFiles = appFiles.filter(function(f){
+    return f && f.name && (f.name === 'consultorio_dental_db.json' || f.name.indexOf('consultorio_dental_device_') === 0 || f.name.indexOf('dental') !== -1);
+  });
+  var diagLines = [];
+
+  for (var i = 0; i < dbAppFiles.length; i++) {
+    var f = dbAppFiles[i];
+    if (f.name === 'consultorio_dental_cfg.json' || f.name === 'consultorio_dental_catalog.json') continue;
+    var isMirror = f.name.indexOf('consultorio_dental_device_') === 0;
+    statusEl.textContent = '🔍 Analizando historial completo de ' + f.name + ' (' + (i + 1) + '/' + dbAppFiles.length + ')…';
+    var curData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media&ack=' + Date.now());
+    pushCandidate({
+      key: 'app-' + f.id,
+      source: isMirror ? '📱 Espejo de dispositivo (appDataFolder)' : '☁️ Base principal actual (appDataFolder)',
+      fileName: f.name,
+      modifiedTime: f.modifiedTime,
+    }, curData);
+
+    var allRevs = await fetchAllRevisions(f.id);
+    var firstRevDate = allRevs.length ? String(allRevs[0].modifiedTime || '').slice(0, 16).replace('T', ' ') : '—';
+    var lastRevDate = allRevs.length ? String(allRevs[allRevs.length - 1].modifiedTime || '').slice(0, 16).replace('T', ' ') : '—';
+    diagLines.push(f.name + ': ' + allRevs.length + ' rev (' + firstRevDate + ' → ' + lastRevDate + ')');
+    var revs = pickBestRevisions(allRevs);
+    for (var r = 0; r < revs.length; r++) {
+      var rev = revs[r];
+      var revData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + f.id + '/revisions/' + rev.id + '?alt=media');
+      pushCandidate({
+        key: 'rev-' + f.id + '-' + rev.id,
+        source: (isMirror ? '🕒 Versión anterior de espejo' : '🕒 Versión anterior de base en Drive') + (rev.size ? ' (' + Math.round(Number(rev.size)/1024) + ' KB)' : ''),
+        fileName: f.name + ' (rev)',
+        modifiedTime: rev.modifiedTime,
+      }, revData);
+    }
+  }
+
+  // 2) Buscar también en Drive visible (incluyendo Papelera)
+  var regQ = encodeURIComponent("name='consultorio_dental_db.json'");
+  var regRes = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files?q=' + regQ + '&pageSize=20&fields=files(id,name,modifiedTime,trashed,size)');
+  var regFiles = (regRes && Array.isArray(regRes.files)) ? regRes.files : [];
+  for (var j = 0; j < regFiles.length; j++) {
+    var rf = regFiles[j];
+    var rfData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '?alt=media&ack=' + Date.now());
+    pushCandidate({
+      key: 'reg-' + rf.id,
+      source: rf.trashed ? '🗑️ Copia en Papelera de Drive' : '📁 Carpeta Consultorio Dental (Drive)',
+      fileName: rf.name,
+      modifiedTime: rf.modifiedTime,
+    }, rfData);
+    var allRegRevs = await fetchAllRevisions(rf.id);
+    var regRevs = pickBestRevisions(allRegRevs);
+    for (var rr = 0; rr < regRevs.length; rr++) {
+      var rrev = regRevs[rr];
+      var rrevData = await fetchJsonSafe('https://www.googleapis.com/drive/v3/files/' + rf.id + '/revisions/' + rrev.id + '?alt=media');
+      pushCandidate({
+        key: 'regrev-' + rf.id + '-' + rrev.id,
+        source: '🕒 Versión anterior en Carpeta Drive' + (rrev.size ? ' (' + Math.round(Number(rrev.size)/1024) + ' KB)' : ''),
+        fileName: rf.name + ' (rev)',
+        modifiedTime: rrev.modifiedTime,
+      }, rrevData);
+    }
+  }
+
+  found.sort(function(a, b) {
+    if (b.patientCount !== a.patientCount) return b.patientCount - a.patientCount;
+    return String(b.modifiedTime || '').localeCompare(String(a.modifiedTime || ''));
+  });
+
+  var seen = {};
+  _driveRecoveryItems = found.filter(function(item) {
+    var sig = item.patientCount + '|' + item.apptCount + '|' + item.sample.join(',') + '|' + String(item.modifiedTime || '').slice(0, 16);
+    if (seen[sig]) return false;
+    seen[sig] = true;
+    return true;
+  });
+
+  if (!_driveRecoveryItems.length) {
+    statusEl.innerHTML = 'No se encontraron copias anteriores de <code>consultorio_dental_db.json</code> en esta cuenta de Google Drive.';
+    return;
+  }
+
+  statusEl.innerHTML = '✅ Se encontraron <strong>' + _driveRecoveryItems.length + '</strong> copias/versiones en tu Google Drive (ordenadas de mayor a menor número de pacientes):'
+    + (diagLines.length ? '<div style="margin-top:6px;padding:7px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:.68rem;color:var(--ink-3);font-family:monospace">' + escapeHTML(diagLines.join(' | ')) + '</div>' : '');;
+  listEl.innerHTML = _driveRecoveryItems.map(function(item, idx) {
+    var dt = item.modifiedTime ? new Date(item.modifiedTime).toLocaleString('es-MX', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'Sin fecha';
+    var highlight = item.patientCount > (db.patients || []).length ? 'border-color:var(--blue);background:var(--blue-pale)' : 'background:var(--bg)';
+    return '<div style="padding:12px 14px;border:1.5px solid var(--border-med);border-radius:12px;' + highlight + '">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+      +   '<strong style="font-size:.82rem;color:var(--ink)">' + escapeHTML(item.source) + '</strong>'
+      +   '<span style="font-size:.72rem;color:var(--ink-3)">' + escapeHTML(dt) + '</span>'
+      + '</div>'
+      + '<div style="margin:6px 0;font-size:.82rem;font-weight:750;color:var(--blue)">👥 ' + item.patientCount + ' pacientes · 📅 ' + item.apptCount + ' citas</div>'
+      + (item.sample.length ? '<div style="font-size:.72rem;color:var(--ink-3);margin-bottom:8px">Ejemplos: ' + escapeHTML(item.sample.join(', ')) + (item.patientCount > item.sample.length ? '…' : '') + '</div>' : '')
+      + '<div style="display:flex;gap:7px;flex-wrap:wrap">'
+      +   '<button type="button" class="btn btn-primary btn-xs" onclick="restoreDriveRecoverySnapshot(' + idx + ')">✅ Restaurar esta copia</button>'
+      +   '<button type="button" class="btn btn-ghost btn-xs" onclick="downloadDriveRecoverySnapshot(' + idx + ')">⬇️ Descargar JSON</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+function downloadDriveRecoverySnapshot(idx) {
+  var item = _driveRecoveryItems[idx];
+  if (!item || !item.data) return;
+  var blob = new Blob([JSON.stringify(item.data, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'recuperacion_consultorio_' + item.patientCount + '_pacientes.json';
+  a.click();
+}
+
+function restoreDriveRecoverySnapshot(idx) {
+  var item = _driveRecoveryItems[idx];
+  if (!item || !item.data) return;
+  if (!confirm('¿Restaurar esta copia con ' + item.patientCount + ' pacientes y ' + item.apptCount + ' citas?\n\nSe combinará con los pacientes nuevos que ya tengas registrados para no perder nada.')) return;
+  try {
+    if (typeof savePatientTombstones === 'function') savePatientTombstones({});
+    else appStorage.setItem('dental_patient_tombstones_v1', '{}');
+  } catch (e) {}
+  var recoveredPatients = Array.isArray(item.data.patients) ? item.data.patients : [];
+  var currentPatients = Array.isArray(db.patients) ? db.patients : [];
+  var byId = {};
+  recoveredPatients.forEach(function(p) { if (p && p.id !== undefined) byId[String(p.id)] = p; });
+  currentPatients.forEach(function(p) {
+    if (p && p.id !== undefined && !byId[String(p.id)]) byId[String(p.id)] = p;
+  });
+  db.patients = Object.keys(byId).map(function(k){ return byId[k]; });
+  var recoveredAppts = Array.isArray(item.data.appointments) ? item.data.appointments : [];
+  var currentAppts = Array.isArray(db.appointments) ? db.appointments : [];
+  var apptById = {};
+  recoveredAppts.forEach(function(a) { if (a && a.id !== undefined) apptById[String(a.id)] = a; });
+  currentAppts.forEach(function(a) { if (a && a.id !== undefined && !apptById[String(a.id)]) apptById[String(a.id)] = a; });
+  db.appointments = Object.keys(apptById).map(function(k){ return apptById[k]; });
+  if (typeof assignHCNumbers === 'function') assignHCNumbers();
+  saveDB();
+  if (typeof updateTopStats === 'function') updateTopStats();
+  if (typeof populateCityFilter === 'function') populateCityFilter();
+  if (typeof renderList === 'function') renderList(db.patients);
+  if (typeof renderDashboard === 'function') renderDashboard();
+  if (typeof renderCal === 'function') renderCal();
+  if (typeof renderReceiptsPage === 'function') renderReceiptsPage();
+  closeDriveRecoveryModal();
+  showToast('✅ ¡Recuperados! Ahora tienes ' + db.patients.length + ' pacientes guardados en Drive', 'green');
+}
+// ══════════════════════════════════════════════════════════
+// ★ STUDIO MOTION CHOREOGRAPHY ENGINE v2
+// Integra Anime.js + Lottie-Web (con fallback nativo offline),
+// píldora deslizante estilo Motion, inclinación 3D AffectUI y Aurora Canvas
+// ══════════════════════════════════════════════════════════
+(function initStudioMotionEngine() {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  // 1) Spotlight táctil + inclinación 3D sutil estilo AffectUI en tarjetas KPI
+  document.addEventListener('pointermove', function(e) {
+    var target = e.target && e.target.closest ? e.target.closest('.stat-card, .receipt-kpi, .dash-hero, .receipt-hero') : null;
+    if (!target) return;
+    var r = target.getBoundingClientRect();
+    var x = e.clientX - r.left;
+    var y = e.clientY - r.top;
+    target.style.setProperty('--mx', x + 'px');
+    target.style.setProperty('--my', y + 'px');
+    if (target.classList.contains('stat-card') || target.classList.contains('receipt-kpi')) {
+      var rx = ((y / r.height) - 0.5) * -5.5;
+      var ry = ((x / r.width) - 0.5) * 5.5;
+      target.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerout', function(e) {
+    var target = e.target && e.target.closest ? e.target.closest('.stat-card, .receipt-kpi') : null;
+    if (!target) return;
+    if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+    target.style.transform = '';
+  }, { passive: true });
+
+  // 2) Ripple táctil sutil en botones principales
+  document.addEventListener('pointerdown', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-success') : null;
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    var rip = document.createElement('span');
+    rip.className = 'studio-ripple';
+    rip.style.left = (e.clientX - r.left) + 'px';
+    rip.style.top = (e.clientY - r.top) + 'px';
+    btn.appendChild(rip);
+    setTimeout(function() { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 580);
+  }, { passive: true });
+
+  // 3) Píldora deslizante estilo Motion (layoutId) en la barra lateral
+  var navPill = null;
+  function updateSidebarPill() {
+    var active = document.querySelector('#sidebar .nav-item.active');
+    if (!active || !active.offsetParent) return;
+    var host = active.offsetParent;
+    if (!navPill) {
+      navPill = document.createElement('div');
+      navPill.id = 'studio-nav-pill';
+    }
+    if (navPill.parentNode !== host) {
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.insertBefore(navPill, host.firstChild);
+    }
+    navPill.style.opacity = '1';
+    navPill.style.height = active.offsetHeight + 'px';
+    navPill.style.transform = 'translateY(' + active.offsetTop + 'px)';
+  }
+
+  // 4) Cascada (stagger) con Anime.js (si cargó) o CSS spring nativo
+  function animatePageStagger(pageEl) {
+    if (!pageEl) return;
+    var items = Array.prototype.slice.call(
+      pageEl.querySelectorAll(':scope > .stat-card, :scope > .card, :scope > .patient-header, .stats-row > .stat-card, .dash-grid > .card, .detail-grid > .card, .receipt-kpis > .receipt-kpi'),
+      0, 12
+    );
+    if (!items.length) return;
+    if (typeof window.anime === 'function') {
+      window.anime.remove(items);
+      items.forEach(function(el) { el.style.opacity = '0'; el.style.transform = 'translateY(14px) scale(0.985)'; });
+      window.anime({
+        targets: items,
+        opacity: [0, 1],
+        translateY: [14, 0],
+        scale: [0.985, 1],
+        delay: window.anime.stagger(36),
+        duration: 460,
+        easing: 'easeOutExpo',
+        complete: function() {
+          items.forEach(function(el) { el.style.transform = ''; el.style.opacity = ''; });
+        }
+      });
+    } else {
+      items.forEach(function(el, idx) {
+        el.classList.remove('studio-stagger-in');
+        el.style.setProperty('--stagger-delay', Math.min(idx * 38, 280) + 'ms');
+        void el.offsetWidth;
+        el.classList.add('studio-stagger-in');
+      });
+    }
+  }
+
+  // 5) Contadores animados con Anime.js o fallback rAF
+  function animateCounterEl(el) {
+    if (!el) return;
+    var raw = String(el.textContent || '').trim();
+    if (!/^\d+$/.test(raw)) return;
+    var target = parseInt(raw, 10);
+    if (!target || target <= 1 || el.getAttribute('data-counted-val') === raw) return;
+    el.setAttribute('data-counted-val', raw);
+    if (typeof window.anime === 'function') {
+      var obj = { val: 0 };
+      window.anime({
+        targets: obj,
+        val: target,
+        round: 1,
+        duration: Math.min(620, 260 + target * 8),
+        easing: 'easeOutExpo',
+        update: function() { el.textContent = String(obj.val); },
+        complete: function() { el.textContent = raw; }
+      });
+      return;
+    }
+    var start = performance.now();
+    var duration = Math.min(520, 220 + target * 8);
+    function step(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runPageCounters(pageEl) {
+    if (!pageEl) return;
+    ['dash-today','dash-total','dash-done','dash-owe','st-total','st-allergy','st-smoke','st-sys'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && pageEl.contains(el)) animateCounterEl(el);
+    });
+  }
+
+  // 6) Aurora Canvas ambiental ultra-ligero en portadas (pausa automática en segundo plano)
+  function attachAuroraCanvas(container) {
+    if (!container || container.querySelector('.studio-aurora-canvas')) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'studio-aurora-canvas';
+    container.insertBefore(canvas, container.firstChild);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var orbs = [
+      { x: 0.2, y: 0.3, r: 0.55, vx: 0.0005, vy: 0.00035, color: 'rgba(56, 189, 248, 0.34)' },
+      { x: 0.8, y: 0.7, r: 0.60, vx: -0.00042, vy: -0.0003, color: 'rgba(129, 140, 248, 0.30)' },
+      { x: 0.5, y: 0.2, r: 0.45, vx: 0.00032, vy: -0.0004, color: 'rgba(45, 212, 191, 0.22)' }
+    ];
+    function resize() {
+      var w = container.clientWidth || 600, h = container.clientHeight || 220;
+      canvas.width = Math.max(120, Math.round(w * 0.5));
+      canvas.height = Math.max(60, Math.round(h * 0.5));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    function frame() {
+      if (!document.hidden && container.offsetParent) {
+        var w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < orbs.length; i++) {
+          var o = orbs[i];
+          o.x += o.vx; o.y += o.vy;
+          if (o.x < 0.05 || o.x > 0.95) o.vx *= -1;
+          if (o.y < 0.05 || o.y > 0.95) o.vy *= -1;
+          var gx = o.x * w, gy = o.y * h, gr = o.r * Math.max(w, h);
+          var g = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+          g.addColorStop(0, o.color);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // 7) Micro-animación vectorial Lottie (sparkle check) disponible globalmente
+  var LOTTIE_CHECK_JSON = {
+    v:'5.7.4', fr:30, ip:0, op:26, w:40, h:40, nm:'check', ddd:0, assets:[],
+    layers:[{
+      ddd:0, ind:1, ty:4, nm:'tick', sr:1, ks:{o:{a:0,k:100},r:{a:0,k:0},p:{a:0,k:[20,20,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},
+      shapes:[
+        {ty:'sh',ks:{a:0,k:{i:[[0,0],[0,0],[0,0]],o:[[0,0],[0,0],[0,0]],v:[[-10,1],[-3,8],[11,-8]],c:false}}},
+        {ty:'st',c:{a:0,k:[0.2,0.78,0.35,1]},o:{a:0,k:100},w:{a:0,k:4},lc:2,lj:2},
+        {ty:'tm',s:{a:0,k:0},e:{a:1,k:[{t:0,s:[0],e:[100]},{t:18,s:[100]}]},o:{a:0,k:0}}
+      ],
+      ip:0, op:26, st:0
+    }]
+  };
+  window.playStudioLottieCheck = function(container) {
+    if (!container || typeof window.lottie === 'undefined') return;
+    try {
+      window.lottie.loadAnimation({
+        container: container, renderer: 'svg', loop: false, autoplay: true,
+        animationData: JSON.parse(JSON.stringify(LOTTIE_CHECK_JSON))
+      });
+    } catch (e) {}
+  };
+
+  // Observar cambios de página activa y navegación lateral
+  var observer = new MutationObserver(function(muts) {
+    var navChanged = false;
+    muts.forEach(function(m) {
+      if (m.type === 'attributes' && m.attributeName === 'class') {
+        var el = m.target;
+        if (el.classList && el.classList.contains('page') && el.classList.contains('active')) {
+          animatePageStagger(el);
+          setTimeout(function() { runPageCounters(el); }, 50);
+          el.querySelectorAll('.dash-hero, .receipt-hero').forEach(attachAuroraCanvas);
+        }
+        if (el.classList && el.classList.contains('nav-item')) navChanged = true;
+      }
+    });
+    if (navChanged) requestAnimationFrame(updateSidebarPill);
+  });
+
+  function attachPageObservers() {
+    document.querySelectorAll('.page').forEach(function(p) {
+      observer.observe(p, { attributes: true, attributeFilter: ['class'] });
+      if (p.classList.contains('active')) {
+        animatePageStagger(p);
+        setTimeout(function() { runPageCounters(p); }, 140);
+        p.querySelectorAll('.dash-hero, .receipt-hero').forEach(attachAuroraCanvas);
+      }
+    });
+    document.querySelectorAll('#sidebar .nav-item').forEach(function(n) {
+      observer.observe(n, { attributes: true, attributeFilter: ['class'] });
+    });
+    setTimeout(updateSidebarPill, 150);
+    window.addEventListener('resize', updateSidebarPill, { passive: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachPageObservers);
+  else attachPageObservers();
+})();
 </script>
 </body>
 </html>
