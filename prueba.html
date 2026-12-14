@@ -8748,17 +8748,142 @@ textarea:focus, select:focus {
   flex-shrink: 0;
 }
 
+/* ══ STUDIO MOTION MAX v3: Route Bar · Magnetic Buttons · Button Sheen · Wave Staggers · Sparkle Bursts · Ambient Float ══ */
+#studio-route-bar {
+  position: fixed;
+  top: 0; left: 0; height: 2.5px; width: 0%;
+  background: linear-gradient(90deg, #38bdf8, var(--blue, #0071e3), #818cf8, #c084fc);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--blue, #0071e3) 75%, transparent);
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  transition: width .32s var(--spring-snappy), opacity .25s ease;
+}
+
+/* Ambient breathing glow on main background */
+@keyframes studioAmbientShift {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+#main {
+  background-image:
+    radial-gradient(620px circle at 12% 8%, color-mix(in srgb, var(--blue) 6%, transparent), transparent 60%),
+    radial-gradient(540px circle at 88% 18%, color-mix(in srgb, #6366f1 5%, transparent), transparent 58%);
+  background-size: 140% 140%;
+  animation: studioAmbientShift 18s ease-in-out infinite;
+}
+
+/* Diagonal sheen sweep on primary buttons */
+@keyframes studioBtnSheen {
+  0%   { transform: translateX(-140%) skewX(-24deg); }
+  100% { transform: translateX(260%) skewX(-24deg); }
+}
+.btn-primary::after, .btn-success::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 42%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
+}
+.btn-primary:hover::after, .btn-success:hover::after {
+  animation: studioBtnSheen .75s var(--spring-smooth);
+}
+
+/* Floating subtle logo emblem */
+@keyframes studioLogoFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-2.5px) rotate(-2deg); }
+}
+.brand-logo:hover, .sidebar-logo:hover, .adult-odo-title-icon {
+  animation: studioLogoFloat 2.6s ease-in-out infinite;
+}
+
+/* Patient list row slide-in stagger */
+@keyframes studioRowIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.studio-row-in {
+  animation: studioRowIn .34s var(--spring-snappy) both;
+  animation-delay: var(--row-delay, 0ms);
+}
+
+/* Elastic pop for selected chips, checkboxes & tooth clicks */
+@keyframes studioElasticPop {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.09); }
+  68%  { transform: scale(.96); }
+  100% { transform: scale(1); }
+}
+.studio-pop {
+  animation: studioElasticPop .38s var(--spring-bounce) both !important;
+}
+
+/* Calendar appointment card micro-pop */
+@keyframes studioApptIn {
+  from { opacity: 0; transform: translateY(6px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.wc-appt, .dv-appt, .appt-day-card, .mc-pill {
+  animation: studioApptIn .28s var(--spring-snappy) both;
+}
+
+/* 3D subtle modal unfold */
+@keyframes studioModal3D {
+  from { opacity: 0; transform: perspective(1000px) translateY(20px) scale(.94) rotateX(4deg); }
+  to   { opacity: 1; transform: perspective(1000px) translateY(0) scale(1) rotateX(0deg); }
+}
+.overlay.open > .overlay-box,
+.odo-overlay.open > .odo-box,
+.ortho-overlay.open > .ortho-box,
+#update-notice-overlay[style*="flex"] > div {
+  animation: studioModal3D .38s var(--spring-snappy) both;
+}
+
+/* Floating sparkle particle */
+@keyframes studioSparkleFly {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -36px)) scale(0.15) rotate(140deg); }
+}
+.studio-sparkle {
+  position: fixed;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  animation: studioSparkleFly .62s var(--spring-smooth) forwards;
+}
+
+/* Patient module pills wave hover */
+.patient-module-pill.has-data {
+  box-shadow: 0 3px 12px -5px color-mix(in srgb, var(--module-color, var(--blue)) 45%, transparent);
+}
+.patient-module-pill:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--module-color, var(--blue)) 55%, transparent);
+}
+
+/* Subtle pulsing dot on active badges */
+.badge.b-red, .badge.b-green, .badge.b-blue {
+  transition: transform .18s var(--spring-bounce), box-shadow .18s ease;
+}
+.badge:hover { transform: scale(1.06); }
+
 /* Reduced motion & print safety */
 @media (prefers-reduced-motion: reduce) {
-  .page.active, .studio-stagger-in, .overlay.open, .overlay.open > .overlay-box,
-  .odo-overlay.open > .odo-box, .studio-ripple, .ph-more-menu.open, #gd-sync-badge.synced {
+  .page.active, .studio-stagger-in, .studio-row-in, .studio-pop, .overlay.open,
+  .overlay.open > .overlay-box, .odo-overlay.open > .odo-box, .studio-ripple,
+  .ph-more-menu.open, #gd-sync-badge.synced, #main, .wc-appt, .dv-appt, .appt-day-card {
     animation: none !important;
   }
-  .studio-aurora-canvas { display: none !important; }
+  .studio-aurora-canvas, #studio-route-bar, .studio-sparkle { display: none !important; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
 @media print {
-  .studio-aurora-canvas, #studio-nav-pill, .studio-ripple { display: none !important; }
+  .studio-aurora-canvas, #studio-nav-pill, #studio-route-bar, .studio-ripple, .studio-sparkle { display: none !important; }
+  #main { animation: none !important; background-image: none !important; }
 }
 </style>
 </head>
@@ -37209,16 +37334,147 @@ function restoreDriveRecoverySnapshot(idx) {
     } catch (e) {}
   };
 
-  // Observar cambios de página activa y navegación lateral
+  // 8) Barra superior luminosa al navegar entre secciones (#studio-route-bar)
+  var routeBar = document.createElement('div');
+  routeBar.id = 'studio-route-bar';
+  var routeTimer = null;
+  function pulseRouteBar() {
+    if (!routeBar.parentNode && document.body) document.body.appendChild(routeBar);
+    clearTimeout(routeTimer);
+    routeBar.style.transition = 'none';
+    routeBar.style.opacity = '1';
+    routeBar.style.width = '18%';
+    void routeBar.offsetWidth;
+    routeBar.style.transition = 'width .32s var(--spring-snappy), opacity .25s ease';
+    routeBar.style.width = '100%';
+    routeTimer = setTimeout(function() {
+      routeBar.style.opacity = '0';
+      setTimeout(function() { routeBar.style.width = '0%'; }, 240);
+    }, 310);
+  }
+
+  // 9) Micro-explosión de chispas elegantes al completar acciones (tratamiento, chip, guardar)
+  var SPARKLE_COLORS = ['#38bdf8', '#0071e3', '#818cf8', '#34c759', '#f59e0b', '#c084fc'];
+  function spawnSparkleBurst(x, y, count) {
+    count = count || 10;
+    for (var i = 0; i < count; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'studio-sparkle';
+      var angle = (Math.PI * 2 * i / count) + (Math.random() * 0.45);
+      var dist = 24 + Math.random() * 34;
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      sp.style.background = SPARKLE_COLORS[i % SPARKLE_COLORS.length];
+      sp.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      sp.style.setProperty('--ty', (Math.sin(angle) * dist - 12).toFixed(1) + 'px');
+      document.body.appendChild(sp);
+      (function(node) {
+        setTimeout(function() { if (node.parentNode) node.parentNode.removeChild(node); }, 660);
+      })(sp);
+    }
+  }
+
+  // 10) Efecto magnético sutil en botones principales (.btn-primary, .btn-success)
+  document.addEventListener('pointermove', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-success') : null;
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    var dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+    var dy = ((e.clientY - r.top) / r.height - 0.5) * 4;
+    btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + (dy - 1).toFixed(1) + 'px)';
+  }, { passive: true });
+  document.addEventListener('pointerout', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-success') : null;
+    if (!btn) return;
+    if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+    btn.style.transform = '';
+  }, { passive: true });
+
+  // 11) Pop elástico + chispas al seleccionar tratamientos, marcar realizados o tocar dientes
+  document.addEventListener('click', function(e) {
+    var popTarget = e.target && e.target.closest ? e.target.closest('.tx-chip, .txp-check, .adult-odo-tooth, .quick-curr-btn, .odo-notation-btn, .patient-module-pill') : null;
+    if (popTarget) {
+      popTarget.classList.remove('studio-pop');
+      void popTarget.offsetWidth;
+      popTarget.classList.add('studio-pop');
+      if (popTarget.classList.contains('txp-check') || popTarget.classList.contains('tx-chip')) {
+        spawnSparkleBurst(e.clientX, e.clientY, 8);
+      }
+    }
+  }, true);
+
+  // 12) Cascada en lista de pacientes y ola animada en Odontograma al abrirse
+  function animatePatientRows() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#patient-tbody tr.patient-mobile-card'), 0, 24);
+    if (!rows.length) return;
+    if (typeof window.anime === 'function') {
+      window.anime.remove(rows);
+      window.anime({
+        targets: rows,
+        opacity: [0, 1],
+        translateX: [-14, 0],
+        delay: window.anime.stagger(22),
+        duration: 340,
+        easing: 'easeOutExpo',
+        complete: function() { rows.forEach(function(r){ r.style.transform = ''; r.style.opacity = ''; }); }
+      });
+    } else {
+      rows.forEach(function(r, idx) {
+        r.classList.remove('studio-row-in');
+        r.style.setProperty('--row-delay', Math.min(idx * 24, 340) + 'ms');
+        void r.offsetWidth;
+        r.classList.add('studio-row-in');
+      });
+    }
+  }
+
+  function animateOdontogramWave() {
+    var teeth = Array.prototype.slice.call(document.querySelectorAll('#odo-upper .adult-odo-tooth, #odo-lower .adult-odo-tooth'));
+    if (!teeth.length) return;
+    if (typeof window.anime === 'function') {
+      window.anime.remove(teeth);
+      window.anime({
+        targets: teeth,
+        opacity: [0, 1],
+        scale: [0.82, 1],
+        translateY: [10, 0],
+        delay: window.anime.stagger(14),
+        duration: 380,
+        easing: 'easeOutBack',
+        complete: function() { teeth.forEach(function(t){ t.style.transform = ''; t.style.opacity = ''; }); }
+      });
+    }
+  }
+
+  function animateSidebarEntrance() {
+    var navs = Array.prototype.slice.call(document.querySelectorAll('#sidebar .nav-item'));
+    if (!navs.length || typeof window.anime !== 'function') return;
+    window.anime({
+      targets: navs,
+      opacity: [0, 1],
+      translateX: [-10, 0],
+      delay: window.anime.stagger(22),
+      duration: 380,
+      easing: 'easeOutExpo',
+      complete: function() { navs.forEach(function(n){ n.style.transform = ''; n.style.opacity = ''; }); updateSidebarPill(); }
+    });
+  }
+
+  // Observar cambios de página activa, navegación lateral y apertura de odontograma
   var observer = new MutationObserver(function(muts) {
     var navChanged = false;
     muts.forEach(function(m) {
       if (m.type === 'attributes' && m.attributeName === 'class') {
         var el = m.target;
         if (el.classList && el.classList.contains('page') && el.classList.contains('active')) {
+          pulseRouteBar();
           animatePageStagger(el);
           setTimeout(function() { runPageCounters(el); }, 50);
           el.querySelectorAll('.dash-hero, .receipt-hero').forEach(attachAuroraCanvas);
+          if (el.id === 'list-page') setTimeout(animatePatientRows, 40);
+        }
+        if (el.id === 'odo-overlay' && el.classList.contains('open')) {
+          setTimeout(animateOdontogramWave, 60);
         }
         if (el.classList && el.classList.contains('nav-item')) navChanged = true;
       }
@@ -37235,10 +37491,15 @@ function restoreDriveRecoverySnapshot(idx) {
         p.querySelectorAll('.dash-hero, .receipt-hero').forEach(attachAuroraCanvas);
       }
     });
+    var odoOv = document.getElementById('odo-overlay');
+    if (odoOv) observer.observe(odoOv, { attributes: true, attributeFilter: ['class'] });
+    var loginSc = document.getElementById('gd-login-screen');
+    if (loginSc) attachAuroraCanvas(loginSc);
     document.querySelectorAll('#sidebar .nav-item').forEach(function(n) {
       observer.observe(n, { attributes: true, attributeFilter: ['class'] });
     });
-    setTimeout(updateSidebarPill, 150);
+    setTimeout(animateSidebarEntrance, 120);
+    setTimeout(updateSidebarPill, 180);
     window.addEventListener('resize', updateSidebarPill, { passive: true });
   }
 
