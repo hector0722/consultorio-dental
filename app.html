@@ -14584,20 +14584,32 @@ function init() {
 // ══════════════════════════════════════════════════════════
 function migratePaymentsToCaja() {
   var MIGRATION_KEY = 'dental_caja_migrated_v1';
-  var firstReconciliation = !appStorage.getItem(MIGRATION_KEY);
 
   var cajaData = cajaLoad();
+  var cajaTrash = cajaLoadTrash();
   var existingPayIds = {};
-  cajaData.forEach(function(m){ if (m._payId !== undefined && m._payId !== null) existingPayIds[String(m._payId)] = true; });
+  cajaData.forEach(function(m) {
+    if (m._payId !== undefined && m._payId !== null) existingPayIds[String(m._payId)] = true;
+    if (m.id !== undefined && m.id !== null) existingPayIds[String(m.id)] = true;
+  });
 
   var added = 0;
+  var assignedLegacyIds = false;
   db.patients.forEach(function(p) {
     (p.payments || []).forEach(function(pay) {
       // Los cargos son deuda del paciente, no dinero que salió de Caja.
       if (!(pay.type === 'in' || pay.type === 'ing')) return;
+      // Si el usuario ya eliminó este ingreso de Caja, nunca volver a inyectarlo.
+      if (pay._excludedFromCaja) return;
       // Assign id if missing (legacy payments)
-      if (!pay.id) pay.id = Date.now() + Math.random();
-      if (existingPayIds[String(pay.id)]) return; // skip already synced
+      if (!pay.id) {
+        pay.id = Date.now() + Math.floor(Math.random() * 1000000);
+        assignedLegacyIds = true;
+      }
+      var payKey = String(pay.id);
+      if (existingPayIds[payKey]) return; // skip already synced
+      if (parseInt(cajaTrash[payKey] || '0', 10) > 0) return; // respetar borrados previos en Caja
+      var baseUpdatedAt = parseInt(pay._updatedAt || '0', 10) || 1;
       cajaData.push({
         id:         pay.id,
         tipo:       'ing',
@@ -14609,17 +14621,19 @@ function migratePaymentsToCaja() {
         method:     pay.method || 'No especificado',
         _patientId: p.id,
         _payId:     pay.id,
-        _updatedAt: Date.now()
+        _updatedAt: baseUpdatedAt
       });
-      existingPayIds[String(pay.id)] = true;
+      existingPayIds[payKey] = true;
       added++;
     });
   });
 
   if (added > 0) {
     cajaSave(cajaData);
-    saveDB(); // persist the assigned ids on legacy payments
+    if (assignedLegacyIds) saveDB();
     showToast('✅ Caja recuperó ' + added + ' abono(s) desde los expedientes', 'green');
+  } else if (assignedLegacyIds) {
+    saveDB();
   }
   appStorage.setItem(MIGRATION_KEY, '1');
 }
@@ -16141,11 +16155,11 @@ function syncPaymentToCaja(patient, payment) {
   var trash = cajaLoadTrash();
   var isIncome = payment.type === 'in' || payment.type === 'ing';
 
-  if (!isIncome) {
+  if (!isIncome || payment._excludedFromCaja) {
     linkedRows.forEach(function(row){ trash[String(row.id)] = Date.now(); });
     trash[paymentId] = Date.now();
     appStorage.setItem(CAJA_TRASH_KEY, JSON.stringify(trash));
-    cajaSave(cajaLoad().filter(function(row){ return String(row._payId) !== paymentId; }));
+    cajaSave(cajaLoad().filter(function(row){ return String(row._payId) !== paymentId && String(row.id) !== paymentId; }));
     return;
   }
 
@@ -16212,11 +16226,13 @@ function delPayment(idx) {
   // Remove matching entry from Caja
   if (pay && pay.id) {
     var cajaTrash = cajaLoadTrash();
+    var nowDel = Date.now();
+    cajaTrash[String(pay.id)] = nowDel;
     cajaLoad().forEach(function(m) {
-      if (String(m._payId) === String(pay.id)) cajaTrash[String(m.id)] = Date.now();
+      if (String(m._payId) === String(pay.id) || String(m.id) === String(pay.id)) cajaTrash[String(m.id)] = nowDel;
     });
     appStorage.setItem(CAJA_TRASH_KEY, JSON.stringify(cajaTrash));
-    var cajaData = cajaLoad().filter(function(m){ return String(m._payId) !== String(pay.id); });
+    var cajaData = cajaLoad().filter(function(m){ return String(m._payId) !== String(pay.id) && String(m.id) !== String(pay.id); });
     cajaSave(cajaData);
   }
   renderPayments(p);
@@ -21908,10 +21924,35 @@ function cajaAgregar() {
 }
 
 function cajaEliminar(id) {
+  var targetId = String(id);
+  var current = cajaLoad();
+  var targetMov = current.find(function(m){ return String(m.id) === targetId; }) || null;
+  var now = Date.now();
   var trash = cajaLoadTrash();
-  trash[String(id)] = Date.now();
+  trash[targetId] = now;
+  if (targetMov && targetMov._payId !== undefined && targetMov._payId !== null) {
+    trash[String(targetMov._payId)] = now;
+  }
+  // Si el movimiento venía de un abono en el expediente del paciente, marcarlo como
+  // excluido de Caja (conservándolo en la historia del paciente) para que no reaparezca.
+  if (db && Array.isArray(db.patients)) {
+    var matchPayId = (targetMov && targetMov._payId !== undefined && targetMov._payId !== null)
+      ? String(targetMov._payId)
+      : targetId;
+    db.patients.forEach(function(p) {
+      if (!p || !Array.isArray(p.payments)) return;
+      if (targetMov && targetMov._patientId !== undefined && targetMov._patientId !== null && String(p.id) !== String(targetMov._patientId)) return;
+      p.payments.forEach(function(pay) {
+        if (pay && String(pay.id) === matchPayId) {
+          pay._excludedFromCaja = true;
+          pay._updatedAt = now;
+          p._updatedAt = now;
+        }
+      });
+    });
+  }
   appStorage.setItem(CAJA_TRASH_KEY, JSON.stringify(trash));
-  var data = cajaLoad().filter(function(m){ return String(m.id) !== String(id); });
+  var data = current.filter(function(m){ return String(m.id) !== targetId; });
   cajaSave(data);
   cajaRender();
   showToast('Movimiento eliminado', 'red');
@@ -21969,6 +22010,7 @@ function cajaRender() {
     var dFmt     = new Date(m.fecha+'T12:00').toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
     var amtClass = m.tipo === 'ing' ? 'ing' : 'egr';
     var sign     = m.tipo === 'ing' ? '+' : '-';
+    var safeMovId = escapeHTML(String(m.id));
     return '<div class="caja-mov">'
       + '<div class="caja-icon '+amtClass+'">'+icon+'</div>'
       + '<div class="caja-info">'
@@ -21977,8 +22019,8 @@ function cajaRender() {
       + '</div>'
       + '<span class="caja-cat-badge" style="background:'+catBg+';color:'+catTxt+'">'+catLabel+'</span>'
       + '<span class="caja-amt '+amtClass+'">'+sign+fmt$(m.monto)+'</span>'
-      + (m.tipo==='ing'?'<button class="caja-del" onclick="printCajaReceipt('+m.id+')" title="Imprimir recibo" style="color:var(--blue);font-size:.9rem">🧾</button>':'')
-      + '<button class="caja-del" onclick="cajaEliminar('+m.id+')" title="Eliminar">✕</button>'
+      + (m.tipo==='ing'?'<button class="caja-del" onclick="printCajaReceipt(\''+safeMovId+'\')" title="Imprimir recibo" style="color:var(--blue);font-size:.9rem">🧾</button>':'')
+      + '<button class="caja-del" onclick="cajaEliminar(\''+safeMovId+'\')" title="Eliminar">✕</button>'
       + '</div>';
   }).join('');
 }
@@ -29390,24 +29432,27 @@ function _updateOrthoMensualidad(val) {
 function resyncPaymentsToCaja() {
   // Limpiar todos los movimientos de Caja que vienen de pacientes
   var cajaData = cajaLoad().filter(function(m){ return !m._payId; });
+  var cajaTrash = cajaLoadTrash();
 
-  // Re-agregar todos los pagos de pacientes con tipos correctos
+  // Re-agregar únicamente los abonos de pacientes que no hayan sido excluidos de Caja
   db.patients.forEach(function(p) {
     (p.payments || []).forEach(function(pay) {
-      if (!pay.id) pay.id = Date.now() + Math.random();
       var isIngreso = pay.type === 'in' || pay.type === 'ing';
+      if (!isIngreso || pay._excludedFromCaja) return;
+      if (!pay.id) pay.id = Date.now() + Math.floor(Math.random() * 1000000);
+      if (parseInt(cajaTrash[String(pay.id)] || '0', 10) > 0) return;
       cajaData.push({
         id:         pay.id,
-        tipo:       isIngreso ? 'ing' : 'egr',
+        tipo:       'ing',
         desc:       pay.desc || 'Pago',
         monto:      pay.amount,
-        cat:        isIngreso ? 'abono' : 'otro-egr',
+        cat:        'abono',
         fecha:      pay.date || fmtDate(new Date()),
         notas:      p.name,
         method:     pay.method || 'No especificado',
         _patientId: p.id,
         _payId:     pay.id,
-        _updatedAt: Date.now()
+        _updatedAt: parseInt(pay._updatedAt || '0', 10) || Date.now()
       });
     });
   });
