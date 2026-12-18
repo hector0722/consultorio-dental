@@ -17,7 +17,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    APPLE-INSPIRED DESIGN SYSTEM
@@ -8886,287 +8886,415 @@ textarea:focus, select:focus {
   #main { animation: none !important; background-image: none !important; }
 }
 
-/* ══ PANTALLA TV / BIENVENIDA HDMI EN UNIDAD ══ */
+/* ══ PANTALLA TV / SUITE DE BIENVENIDA HDMI (EDICIÓN ARQUITECTÓNICA DE LUJO) ══ */
 .tv-hero-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  padding: 18px 22px; border-radius: var(--r-lg, 18px); margin-bottom: 18px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 11%, var(--card)), color-mix(in srgb, #0d9488 8%, var(--card)));
-  border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--border));
-  box-shadow: var(--sh-sm);
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 20px 24px; border-radius: 16px; margin-bottom: 20px;
+  background: linear-gradient(135deg, #0d0d10 0%, #161513 100%);
+  border: 1px solid rgba(212, 180, 131, .26);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .16);
+  color: #f5f1e8;
 }
-.tv-hero-left { display: flex; align-items: center; gap: 14px; min-width: 240px; flex: 1; }
+.tv-hero-left { display: flex; align-items: center; gap: 16px; min-width: 240px; flex: 1; }
 .tv-hero-ico {
-  width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--blue), #0d9488); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--blue) 30%, transparent);
+  width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+  background: rgba(212, 180, 131, .1); color: #d4b483;
+  border: 1px solid rgba(212, 180, 131, .35);
+  display: flex; align-items: center; justify-content: center;
 }
-.tv-hero-title { font-size: 1.05rem; font-weight: 800; color: var(--ink); letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-.tv-hero-sub { font-size: .78rem; color: var(--ink-3); margin-top: 3px; line-height: 1.45; }
+.tv-hero-ico svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.tv-hero-title {
+  font-size: 1.05rem; font-weight: 700; color: #faf7f0; letter-spacing: -.01em;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.tv-hero-sub { font-size: .77rem; color: rgba(245, 241, 232, .66); margin-top: 4px; line-height: 1.5; max-width: 68ch; }
+.tv-hero-sub strong { color: #e8d3b0; font-weight: 600; }
 .tv-conn-pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
-  font-size: .69rem; font-weight: 700; background: var(--bg); color: var(--ink-3);
-  border: 1px solid var(--border-med);
+  font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  background: rgba(255, 255, 255, .06); color: rgba(245, 241, 232, .7);
+  border: 1px solid rgba(255, 255, 255, .14);
 }
 .tv-conn-pill.live {
-  background: rgba(16, 185, 129, .14); color: #059669; border-color: rgba(16, 185, 129, .36);
+  background: rgba(212, 180, 131, .16); color: #e6c896; border-color: rgba(212, 180, 131, .45);
 }
-html.dark .tv-conn-pill.live { color: #34d399; }
-.tv-conn-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.tv-conn-pill.live .tv-conn-dot { animation: tvPulseDot 1.8s ease-in-out infinite; }
-@keyframes tvPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.82); } }
+.tv-conn-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tv-conn-pill.live .tv-conn-dot { animation: tvPulseDot 2s ease-in-out infinite; }
+@keyframes tvPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
 .tv-hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tv-btn-ghost-lux {
+  padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.05); color: #f3efe6; font: inherit; font-size: .76rem; font-weight: 600;
+  cursor: pointer; transition: all .18s ease; display: inline-flex; align-items: center; gap: 7px;
+}
+.tv-btn-ghost-lux:hover { background: rgba(255,255,255,.11); border-color: rgba(212,180,131,.45); }
+.tv-btn-gold-lux {
+  padding: 8px 15px; border-radius: 10px; border: 1px solid #d4b483;
+  background: linear-gradient(135deg, #d8ba8c 0%, #b8925a 100%); color: #12100d;
+  font: inherit; font-size: .77rem; font-weight: 750; letter-spacing: .01em;
+  cursor: pointer; transition: all .18s ease; display: inline-flex; align-items: center; gap: 7px;
+  box-shadow: 0 8px 22px rgba(184, 146, 90, .26);
+}
+.tv-btn-gold-lux:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
 .tv-studio-grid {
-  display: grid; grid-template-columns: minmax(330px, 430px) minmax(0, 1fr); gap: 20px; align-items: start;
+  display: grid; grid-template-columns: minmax(330px, 420px) minmax(0, 1fr); gap: 22px; align-items: start;
 }
 @media (max-width: 1080px) {
   .tv-studio-grid { grid-template-columns: 1fr; }
 }
 .tv-ctrl-col { display: flex; flex-direction: column; gap: 14px; }
-.tv-preview-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tv-preview-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; }
 .tv-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg, 16px);
+  background: var(--card); border: 1px solid var(--border); border-radius: 15px;
   padding: 15px 16px; box-shadow: var(--sh-xs, 0 2px 8px rgba(0,0,0,.03));
 }
 .tv-card-hd {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 11px; flex-wrap: wrap;
 }
-.tv-card-title { font-size: .84rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.tv-card-title {
+  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--ink-2); display: flex; align-items: center; gap: 7px;
+}
 .tv-filter-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
 .tv-filter-bar input[type="date"], .tv-filter-bar select {
   padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border-med);
-  background: var(--bg); color: var(--ink); font: inherit; font-size: .76rem; font-weight: 600;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: .75rem; font-weight: 600;
 }
 .tv-appt-list {
-  display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; padding-right: 2px;
+  display: flex; flex-direction: column; gap: 6px; max-height: 290px; overflow-y: auto; padding-right: 2px;
 }
 .tv-appt-row {
-  display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px;
-  background: var(--bg); border: 1.5px solid var(--border); cursor: pointer;
+  display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 11px;
+  background: var(--bg); border: 1px solid var(--border); cursor: pointer;
   transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
 .tv-appt-row:hover {
-  border-color: color-mix(in srgb, var(--blue) 45%, var(--border));
+  border-color: color-mix(in srgb, var(--ink) 28%, var(--border));
   transform: translateY(-1px);
 }
 .tv-appt-row.active {
-  background: color-mix(in srgb, var(--blue) 9%, var(--card));
-  border-color: var(--blue);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--blue) 16%, transparent);
+  background: color-mix(in srgb, #c6a36e 11%, var(--card));
+  border-color: #b8925a;
+  box-shadow: 0 4px 14px rgba(184, 146, 90, .14);
 }
 .tv-appt-time {
-  font-size: .73rem; font-weight: 800; color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--card));
-  padding: 5px 8px; border-radius: 8px; white-space: nowrap; text-align: center; min-width: 64px;
+  font-size: .72rem; font-weight: 750; color: var(--ink); background: var(--card);
+  border: 1px solid var(--border);
+  padding: 5px 8px; border-radius: 7px; white-space: nowrap; text-align: center; min-width: 64px;
+  font-variant-numeric: tabular-nums;
 }
 .tv-appt-main { flex: 1; min-width: 0; }
-.tv-appt-name { font-size: .83rem; font-weight: 750; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tv-appt-meta { font-size: .7rem; color: var(--ink-3); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
+.tv-appt-name { font-size: .83rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-appt-meta { font-size: .69rem; color: var(--ink-3); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
 .tv-appt-live-tag {
-  font-size: .64rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-  background: #10b981; color: #fff; letter-spacing: .03em; white-space: nowrap;
+  font-size: .6rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  background: #141311; color: #e5c694; border: 1px solid rgba(212,180,131,.45);
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
 }
 .tv-appt-go {
-  font-size: .72rem; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+  font-size: .69rem; font-weight: 700; padding: 5px 10px; border-radius: 7px;
   background: var(--card); border: 1px solid var(--border-med); color: var(--ink-2); white-space: nowrap;
 }
 .tv-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tv-chip {
-  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-med);
-  background: var(--bg); color: var(--ink-2); font: inherit; font-size: .73rem; font-weight: 650;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-med);
+  background: var(--bg); color: var(--ink-2); font: inherit; font-size: .72rem; font-weight: 600;
   cursor: pointer; transition: all .15s ease; display: inline-flex; align-items: center; gap: 5px;
 }
-.tv-chip:hover { border-color: var(--blue); color: var(--blue); }
+.tv-chip:hover { border-color: var(--ink-2); color: var(--ink); }
 .tv-chip.active {
-  background: var(--blue); border-color: var(--blue); color: #fff;
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--blue) 28%, transparent);
+  background: #151412; border-color: #151412; color: #ead2aa;
+}
+html.dark .tv-chip.active {
+  background: #d4b483; border-color: #d4b483; color: #141210;
 }
 .tv-theme-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
 @media (max-width: 520px) { .tv-theme-grid { grid-template-columns: repeat(3, 1fr); } }
 .tv-theme-btn {
-  border: 1.5px solid var(--border-med); border-radius: 11px; padding: 7px 6px;
+  border: 1.5px solid var(--border-med); border-radius: 10px; padding: 7px 5px;
   background: var(--bg); cursor: pointer; text-align: center; font: inherit;
-  transition: all .15s ease; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  transition: all .15s ease; display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
-.tv-theme-btn:hover { transform: translateY(-1px); border-color: var(--blue); }
-.tv-theme-btn.active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--card)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 22%, transparent); }
-.tv-theme-swatch { width: 100%; height: 24px; border-radius: 7px; border: 1px solid rgba(255,255,255,.18); }
-.tv-theme-lbl { font-size: .67rem; font-weight: 700; color: var(--ink-2); line-height: 1.15; }
-.tv-toggles-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.tv-theme-btn:hover { transform: translateY(-1px); border-color: #b8925a; }
+.tv-theme-btn.active { border-color: #b8925a; background: color-mix(in srgb, #c6a36e 12%, var(--card)); box-shadow: 0 0 0 1px rgba(184,146,90,.35); }
+.tv-theme-swatch { width: 100%; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); position: relative; overflow: hidden; }
+.tv-theme-lbl { font-size: .66rem; font-weight: 700; color: var(--ink-2); line-height: 1.15; }
+.tv-toggles-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 11px; }
 @media (max-width: 480px) { .tv-toggles-list { grid-template-columns: 1fr; } }
 .tv-toggle-item {
-  display: flex; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 10px;
-  background: var(--bg); border: 1px solid var(--border); font-size: .74rem; font-weight: 600;
+  display: flex; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 9px;
+  background: var(--bg); border: 1px solid var(--border); font-size: .73rem; font-weight: 600;
   color: var(--ink-2); cursor: pointer; user-select: none;
 }
 .tv-toggle-item.full { grid-column: 1 / -1; }
-.tv-toggle-item input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
+.tv-toggle-item input { accent-color: #b8925a; width: 14px; height: 14px; cursor: pointer; }
 
-/* Marco realista de Smart TV 16:9 */
+/* Marco OLED ultra-delgado de referencia 16:9 */
 .tv-monitor-frame {
-  background: #0b0f17; border-radius: 22px; padding: 12px 12px 16px;
-  box-shadow: 0 24px 55px rgba(0, 0, 0, .26), 0 0 0 1px rgba(255,255,255,.08) inset;
+  background: linear-gradient(180deg, #161618 0%, #0a0a0c 100%);
+  border-radius: 16px; padding: 8px 8px 12px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255,255,255,.1) inset;
   position: relative;
 }
 .tv-monitor-screen {
-  width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden;
-  position: relative; background: #050c1a;
+  width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden;
+  position: relative; background: #09090b;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.8);
 }
 .tv-monitor-chin {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 10px 0; color: rgba(255,255,255,.48); font-size: .67rem; font-weight: 600;
+  padding: 7px 10px 0; color: rgba(255,255,255,.42); font-size: .63rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
 }
-.tv-monitor-led { width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; display: inline-block; margin-right: 6px; }
+.tv-monitor-led { width: 5px; height: 5px; border-radius: 50%; background: #d4b483; box-shadow: 0 0 8px rgba(212,180,131,.8); display: inline-block; margin-right: 7px; vertical-align: middle; }
 .tv-monitor-stand {
-  width: 120px; height: 10px; margin: 0 auto;
-  background: linear-gradient(180deg, #1e293b, #0f172a);
-  border-radius: 0 0 12px 12px; opacity: .75;
+  width: 130px; height: 7px; margin: 0 auto;
+  background: linear-gradient(90deg, #1c1c1f, #3a3835, #1c1c1f);
+  border-radius: 0 0 8px 8px; opacity: .85;
 }
 
-/* Escenario visual compartido (Vista previa + Pantalla completa en app) */
+/* ══ ESCENARIO EDITORIAL DE LUJO (VISTA PREVIA + PANTALLA COMPLETA) ══ */
 .tv-stage {
   position: relative; width: 100%; height: 100%; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: clamp(16px, 3.6%, 48px) clamp(20px, 4.5%, 64px);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #f8fafc; background: radial-gradient(circle at 18% 18%, #0f294a 0%, #050c1a 62%, #030711 100%);
-  transition: background .45s ease, color .35s ease;
+  padding: clamp(18px, 5.2%, 62px) clamp(22px, 5.8%, 78px);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tv-serif: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+  transition: background .6s ease, color .4s ease;
   container-type: inline-size;
+  isolation: isolate;
 }
-.tv-stage.tv-theme-aurora {
-  background: radial-gradient(circle at 16% 20%, #10335c 0%, #061022 58%, #030712 100%);
+/* 1. Noir & Champagne (Signature Luxury) */
+.tv-stage.tv-theme-noir, .tv-stage.tv-theme-aurora, .tv-stage.tv-theme-boutique {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(212, 178, 125, .13) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(180, 140, 86, .07) 0%, transparent 70%),
+    linear-gradient(180deg, #0c0b0a 0%, #080809 52%, #050506 100%);
+  color: #f6f2ea;
+  --tv-gold: #d4b483;
+  --tv-gold-soft: rgba(212, 180, 131, .45);
+  --tv-hairline: rgba(212, 180, 131, .17);
+  --tv-muted: rgba(240, 233, 220, .64);
+  --tv-sub: rgba(240, 233, 220, .46);
+  --tv-crest-bg: rgba(212, 180, 131, .05);
+}
+/* 2. Mármol Travertino & Bronce (Editorial Daylight) */
+.tv-stage.tv-theme-travertino, .tv-stage.tv-theme-spa {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, .92) 0%, transparent 72%),
+    linear-gradient(165deg, #f6f2eb 0%, #ece5da 55%, #e3dacd 100%);
+  color: #191715;
+  --tv-gold: #8c6a43;
+  --tv-gold-soft: rgba(140, 106, 67, .42);
+  --tv-hairline: rgba(25, 23, 21, .12);
+  --tv-muted: rgba(25, 23, 21, .64);
+  --tv-sub: rgba(25, 23, 21, .46);
+  --tv-crest-bg: rgba(25, 23, 21, .03);
+}
+/* 3. Azul Noche & Platino (Swiss Medical Atelier) */
+.tv-stage.tv-theme-platino {
+  background:
+    radial-gradient(ellipse 75% 52% at 50% 0%, rgba(186, 206, 228, .13) 0%, transparent 70%),
+    linear-gradient(180deg, #0b101b 0%, #070a12 56%, #05070c 100%);
   color: #f8fafc;
-  --tv-accent: #38bdf8; --tv-accent-2: #2dd4bf; --tv-card-bg: rgba(15, 27, 48, .56);
-  --tv-card-bd: rgba(148, 163, 184, .2); --tv-muted: rgba(226, 232, 240, .76);
+  --tv-gold: #b8c7d9;
+  --tv-gold-soft: rgba(184, 199, 217, .42);
+  --tv-hairline: rgba(184, 199, 217, .17);
+  --tv-muted: rgba(226, 232, 240, .66);
+  --tv-sub: rgba(226, 232, 240, .45);
+  --tv-crest-bg: rgba(184, 199, 217, .05);
 }
-.tv-stage.tv-theme-zen {
-  background: radial-gradient(circle at 20% 18%, #11423b 0%, #071f1d 60%, #041211 100%);
-  color: #f0fdf9;
-  --tv-accent: #34d399; --tv-accent-2: #5eead4; --tv-card-bg: rgba(10, 39, 36, .56);
-  --tv-card-bd: rgba(110, 231, 183, .22); --tv-muted: rgba(209, 250, 229, .78);
+/* 4. Verde Ónix & Oro Viejo (Private Sanctuary) */
+.tv-stage.tv-theme-bosque, .tv-stage.tv-theme-zen {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(196, 179, 134, .12) 0%, transparent 70%),
+    linear-gradient(180deg, #0b1512 0%, #070e0c 55%, #040907 100%);
+  color: #f2f4ef;
+  --tv-gold: #c5b386;
+  --tv-gold-soft: rgba(197, 179, 134, .42);
+  --tv-hairline: rgba(197, 179, 134, .17);
+  --tv-muted: rgba(232, 238, 231, .65);
+  --tv-sub: rgba(232, 238, 231, .45);
+  --tv-crest-bg: rgba(197, 179, 134, .05);
 }
-.tv-stage.tv-theme-spa {
-  background: radial-gradient(circle at 15% 15%, #ffffff 0%, #eef5fb 56%, #e1ecf7 100%);
-  color: #0f172a;
-  --tv-accent: #0284c7; --tv-accent-2: #0d9488; --tv-card-bg: rgba(255, 255, 255, .78);
-  --tv-card-bd: rgba(15, 23, 42, .1); --tv-muted: #475569;
-}
-.tv-stage.tv-theme-boutique {
-  background: radial-gradient(circle at 22% 18%, #2b2118 0%, #120f0c 60%, #090807 100%);
-  color: #faf6ef;
-  --tv-accent: #eab308; --tv-accent-2: #f59e0b; --tv-card-bg: rgba(34, 28, 22, .62);
-  --tv-card-bd: rgba(234, 179, 8, .25); --tv-muted: rgba(245, 238, 226, .76);
-}
+/* 5. Firma de mi Clínica (Bespoke Brand) */
 .tv-stage.tv-theme-clinic {
-  background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--tv-brand, #0071e3) 48%, #071120) 0%, #060d1a 68%, #030712 100%);
+  background:
+    radial-gradient(ellipse 78% 55% at 50% 0%, color-mix(in srgb, var(--tv-brand, #0071e3) 26%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tv-brand, #0071e3) 14%, #0a0c10) 0%, #07080c 60%, #040507 100%);
   color: #f8fafc;
-  --tv-accent: var(--tv-brand, #38bdf8); --tv-accent-2: #38bdf8; --tv-card-bg: rgba(10, 18, 34, .64);
-  --tv-card-bd: rgba(255, 255, 255, .2); --tv-muted: rgba(241, 245, 249, .8);
+  --tv-gold: #d4b483;
+  --tv-gold-soft: rgba(212, 180, 131, .45);
+  --tv-hairline: rgba(255, 255, 255, .15);
+  --tv-muted: rgba(241, 245, 249, .68);
+  --tv-sub: rgba(241, 245, 249, .46);
+  --tv-crest-bg: rgba(255, 255, 255, .04);
 }
+
+/* Textura sutil arquitectónica y marco de galería interior */
+.tv-stage::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.tv-stage-frame {
+  position: absolute; inset: clamp(10px, 2.5cqi, 28px);
+  border: 1px solid var(--tv-hairline); pointer-events: none; z-index: 1;
+}
+.tv-stage-frame::before, .tv-stage-frame::after {
+  content: ''; position: absolute; width: clamp(10px, 1.6cqi, 20px); height: clamp(10px, 1.6cqi, 20px);
+  border-color: var(--tv-gold-soft); border-style: solid;
+}
+.tv-stage-frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.tv-stage-frame::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
 .tv-stage-bg-photo {
   position: absolute; inset: 0; background-size: cover; background-position: center;
-  opacity: .26; filter: saturate(1.08) blur(1px); pointer-events: none; z-index: 0;
-}
-.tv-stage-orb {
-  position: absolute; border-radius: 50%; filter: blur(55px); pointer-events: none; z-index: 0;
-  opacity: .42; animation: tvFloatOrb 14s ease-in-out infinite alternate;
-}
-.tv-stage.tv-theme-spa .tv-stage-orb { opacity: .28; }
-.tv-stage-orb.orb-1 { width: 42%; aspect-ratio: 1; top: -14%; right: -8%; background: var(--tv-accent, #38bdf8); }
-.tv-stage-orb.orb-2 { width: 36%; aspect-ratio: 1; bottom: -16%; left: -8%; background: var(--tv-accent-2, #2dd4bf); animation-delay: -6s; }
-@keyframes tvFloatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-4%, 5%) scale(1.1); }
+  opacity: .18; filter: contrast(1.06) saturate(.85); pointer-events: none; z-index: 0;
 }
 .tv-stage-top, .tv-stage-center, .tv-stage-bottom { position: relative; z-index: 2; }
-.tv-stage-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.tv-brand-wrap { display: flex; align-items: center; gap: clamp(8px, 1.5cqi, 16px); min-width: 0; }
-.tv-brand-logo {
-  width: clamp(32px, 5.2cqi, 62px); height: clamp(32px, 5.2cqi, 62px); border-radius: 26%;
-  background: var(--tv-card-bg); border: 1px solid var(--tv-card-bd);
-  display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-  font-size: clamp(16px, 2.7cqi, 32px); backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px rgba(0,0,0,.16);
-}
-.tv-brand-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
-.tv-brand-name { font-size: clamp(.75rem, 1.85cqi, 1.45rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
-.tv-brand-sub { font-size: clamp(.58rem, 1.15cqi, .92rem); color: var(--tv-muted); font-weight: 500; margin-top: 2px; }
-.tv-clock-wrap { text-align: right; flex-shrink: 0; }
-.tv-clock-time { font-size: clamp(.9rem, 2.5cqi, 2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.tv-clock-date { font-size: clamp(.54rem, 1.05cqi, .85rem); color: var(--tv-muted); text-transform: capitalize; margin-top: 3px; font-weight: 600; }
 
+/* Cabecera editorial */
+.tv-stage-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-bottom: clamp(8px, 1.7cqi, 20px);
+  border-bottom: 1px solid var(--tv-hairline);
+}
+.tv-brand-wrap { display: flex; align-items: center; gap: clamp(9px, 1.5cqi, 18px); min-width: 0; }
+.tv-brand-logo {
+  width: clamp(30px, 4.4cqi, 54px); height: clamp(30px, 4.4cqi, 54px); border-radius: 50%;
+  background: var(--tv-crest-bg); border: 1px solid var(--tv-gold-soft);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+  color: var(--tv-gold);
+}
+.tv-brand-logo img { width: 100%; height: 100%; object-fit: contain; padding: 12%; }
+.tv-brand-logo svg { width: 54%; height: 54%; stroke: currentColor; fill: none; stroke-width: 1.25; }
+.tv-brand-name {
+  font-size: clamp(.6rem, 1.18cqi, .98rem); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .24em; line-height: 1.2;
+}
+.tv-brand-sub {
+  font-family: var(--tv-serif); font-style: italic;
+  font-size: clamp(.62rem, 1.25cqi, 1.04rem); color: var(--tv-muted); font-weight: 400; margin-top: 2px;
+}
+.tv-clock-wrap { text-align: right; flex-shrink: 0; }
+.tv-clock-time {
+  font-family: var(--tv-serif); font-weight: 500;
+  font-size: clamp(.95rem, 2.35cqi, 2.1rem); letter-spacing: .02em; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.tv-clock-ampm {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .46em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--tv-gold); margin-left: .35em; vertical-align: middle;
+}
+.tv-clock-date {
+  font-size: clamp(.46rem, .82cqi, .68rem); color: var(--tv-sub);
+  text-transform: uppercase; letter-spacing: .22em; margin-top: 4px; font-weight: 600;
+}
+
+/* Centro monumental sin caja artificial */
 .tv-stage-center {
-  margin: auto 0; padding: clamp(14px, 3.3cqi, 42px) clamp(16px, 3.8cqi, 48px);
-  border-radius: clamp(16px, 2.4cqi, 30px);
-  background: var(--tv-card-bg); border: 1px solid var(--tv-card-bd);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 22px 55px rgba(0, 0, 0, .18);
-  text-align: center; max-width: 88%; align-self: center; width: 100%;
-  animation: tvCardFade .45s cubic-bezier(.16,1,.3,1);
+  margin: auto 0; padding: clamp(8px, 1.8cqi, 24px) clamp(8px, 2cqi, 32px);
+  text-align: center; max-width: 90%; align-self: center; width: 100%;
+  animation: tvEditorialIn .65s cubic-bezier(.16,1,.3,1);
 }
-@keyframes tvCardFade { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.tv-kicker-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: clamp(3px, .55cqi, 7px) clamp(10px, 1.5cqi, 18px);
-  border-radius: 999px; font-size: clamp(.55rem, 1.1cqi, .88rem); font-weight: 800;
-  text-transform: uppercase; letter-spacing: .1em;
-  background: color-mix(in srgb, var(--tv-accent) 18%, transparent);
-  color: var(--tv-accent); border: 1px solid color-mix(in srgb, var(--tv-accent) 38%, transparent);
-  margin-bottom: clamp(6px, 1.2cqi, 16px);
+@keyframes tvEditorialIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-.tv-stage.tv-theme-spa .tv-kicker-pill { background: rgba(2, 132, 199, .1); color: #0369a1; border-color: rgba(2, 132, 199, .25); }
+.tv-eyebrow-row {
+  display: inline-flex; align-items: center; justify-content: center; gap: clamp(8px, 1.5cqi, 18px);
+  margin-bottom: clamp(6px, 1.5cqi, 20px);
+}
+.tv-eyebrow-line {
+  width: clamp(18px, 3.6cqi, 46px); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tv-gold-soft));
+}
+.tv-eyebrow-line.right {
+  background: linear-gradient(90deg, var(--tv-gold-soft), transparent);
+}
+.tv-kicker-txt {
+  font-size: clamp(.48rem, .92cqi, .76rem); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .32em; color: var(--tv-gold);
+}
 .tv-greeting-line {
-  font-size: clamp(.85rem, 2.35cqi, 1.85rem); font-weight: 600; color: var(--tv-muted);
-  letter-spacing: -.01em; line-height: 1.2;
+  font-family: var(--tv-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(.95rem, 2.55cqi, 2.2rem); color: var(--tv-muted);
+  letter-spacing: .01em; line-height: 1.15;
 }
 .tv-patient-hero {
-  font-size: clamp(1.35rem, 5.1cqi, 4.3rem); font-weight: 900; letter-spacing: -.03em;
-  line-height: 1.08; margin: clamp(4px, .8cqi, 12px) 0 clamp(8px, 1.5cqi, 18px);
+  font-family: var(--tv-serif); font-weight: 500;
+  font-size: clamp(1.55rem, 5.8cqi, 5.1rem); letter-spacing: -.015em;
+  line-height: 1.04; margin: clamp(3px, .7cqi, 10px) 0 clamp(10px, 2cqi, 26px);
   text-wrap: balance;
 }
-.tv-divider-glow {
-  width: clamp(44px, 8cqi, 96px); height: 3px; border-radius: 999px; margin: 0 auto clamp(8px, 1.5cqi, 18px);
-  background: linear-gradient(90deg, transparent, var(--tv-accent), var(--tv-accent-2), transparent);
+.tv-ornament {
+  display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.3cqi, 15px);
+  margin: 0 auto clamp(9px, 1.8cqi, 22px);
+}
+.tv-ornament::before, .tv-ornament::after {
+  content: ''; width: clamp(28px, 5.8cqi, 74px); height: 1px;
+}
+.tv-ornament::before { background: linear-gradient(90deg, transparent, var(--tv-gold-soft)); }
+.tv-ornament::after  { background: linear-gradient(90deg, var(--tv-gold-soft), transparent); }
+.tv-ornament-diamond {
+  width: clamp(4px, .55cqi, 6px); height: clamp(4px, .55cqi, 6px);
+  border: 1px solid var(--tv-gold); transform: rotate(45deg); flex-shrink: 0;
 }
 .tv-message-line {
-  font-size: clamp(.7rem, 1.75cqi, 1.38rem); color: var(--tv-muted); font-weight: 500;
-  line-height: 1.45; max-width: 44ch; margin: 0 auto; text-wrap: balance;
+  font-size: clamp(.62rem, 1.38cqi, 1.12rem); color: var(--tv-muted); font-weight: 400;
+  line-height: 1.6; letter-spacing: .02em; max-width: 48ch; margin: 0 auto; text-wrap: balance;
 }
 
+/* Pie arquitectónico tipo colofón suizo */
 .tv-stage-bottom {
-  display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.4cqi, 16px); flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  padding-top: clamp(8px, 1.6cqi, 20px);
+  border-top: 1px solid var(--tv-hairline);
+  gap: 0;
 }
-.tv-meta-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: clamp(4px, .7cqi, 9px) clamp(10px, 1.6cqi, 18px);
-  border-radius: 999px; background: var(--tv-card-bg); border: 1px solid var(--tv-card-bd);
-  font-size: clamp(.56rem, 1.15cqi, .92rem); font-weight: 700; color: inherit;
-  backdrop-filter: blur(12px);
+.tv-meta-col {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 0 clamp(10px, 2.4cqi, 32px);
+  border-right: 1px solid var(--tv-hairline);
+}
+.tv-meta-col:last-child { border-right: none; }
+.tv-meta-lbl {
+  font-size: clamp(.42rem, .74cqi, .62rem); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .24em; color: var(--tv-gold);
+  margin-bottom: 2px;
+}
+.tv-meta-val {
+  font-size: clamp(.56rem, 1.12cqi, .92rem); font-weight: 500; letter-spacing: .04em;
+  color: inherit;
+}
+.tv-colophon-quiet {
+  font-size: clamp(.45rem, .8cqi, .66rem); text-transform: uppercase;
+  letter-spacing: .3em; color: var(--tv-sub); font-weight: 500;
 }
 
 /* Overlay Pantalla Completa en la misma pestaña */
 #tv-fullscreen-overlay {
-  display: none; position: fixed; inset: 0; z-index: 19500; background: #030712;
+  display: none; position: fixed; inset: 0; z-index: 19500; background: #060607;
 }
 #tv-fullscreen-overlay.open { display: block; }
 #tv-fullscreen-overlay.tv-fs-idle { cursor: none; }
 #tv-fs-hud {
-  position: fixed; top: 18px; right: 20px; z-index: 19510;
-  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
-  border-radius: 999px; background: rgba(10, 15, 28, .78); border: 1px solid rgba(255,255,255,.18);
-  backdrop-filter: blur(16px); color: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.4);
+  position: fixed; top: 20px; right: 24px; z-index: 19510;
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+  border-radius: 999px; background: rgba(12, 12, 14, .82); border: 1px solid rgba(212,180,131,.3);
+  backdrop-filter: blur(18px); color: #f5f1e8; box-shadow: 0 14px 36px rgba(0,0,0,.5);
   transition: opacity .35s ease, transform .35s ease;
 }
 #tv-fullscreen-overlay.tv-fs-idle #tv-fs-hud {
   opacity: 0; transform: translateY(-8px); pointer-events: none;
 }
 #tv-fs-hud select, #tv-fs-hud button {
-  background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.18);
-  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer;
+  background: rgba(255,255,255,.07); color: #f5f1e8; border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px; padding: 6px 13px; font: inherit; font-size: .74rem; font-weight: 600; cursor: pointer;
 }
-#tv-fs-hud select option { background: #0f172a; color: #fff; }
-#tv-fs-hud button:hover { background: rgba(255,255,255,.22); }
+#tv-fs-hud select option { background: #121214; color: #f5f1e8; }
+#tv-fs-hud button:hover { background: rgba(212,180,131,.18); border-color: rgba(212,180,131,.45); }
 </style>
 </head>
 <body>
@@ -11262,23 +11390,25 @@ html.dark .tv-conn-pill.live { color: #34d399; }
       </div>
     </div>
 
-    <!-- PANTALLA TV / BIENVENIDA HDMI -->
+    <!-- PANTALLA TV / SUITE DE BIENVENIDA HDMI -->
     <div id="tv-page" class="page">
       <div class="tv-hero-bar">
         <div class="tv-hero-left">
-          <div class="tv-hero-ico" aria-hidden="true">📺</div>
+          <div class="tv-hero-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
           <div>
             <div class="tv-hero-title">
-              <span>Pantalla de Bienvenida · TV / HDMI</span>
+              <span>Suite de Bienvenida · Pantalla HDMI</span>
               <span id="tv-conn-pill" class="tv-conn-pill"><span class="tv-conn-dot"></span><span id="tv-conn-txt">Lista para proyectar</span></span>
             </div>
-            <div class="tv-hero-sub">Recibe a cada paciente de tu agenda en la tele de la unidad. Si usas cable HDMI extendido, abre la <strong>Ventana para TV</strong>, arrástrala a la tele y tus expedientes seguirán privados en tu monitor principal.</div>
+            <div class="tv-hero-sub">Proyección editorial para el monitor de tu unidad dental. Abre la <strong>Ventana HDMI</strong> y arrástrala a la pantalla extendida: tus expedientes y finanzas permanecen privados en tu monitor principal.</div>
           </div>
         </div>
         <div class="tv-hero-actions">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="setTVStandbyMode()" title="Mostrar solo el logo y bienvenida general de la clínica entre pacientes">🛋️ Modo espera</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openTVFullscreenHere()" title="Poner bienvenida en pantalla completa en esta misma pantalla">⛶ Pantalla completa aquí</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openTVExternalWindow()" title="Abre una ventana limpia independiente para arrastrarla a la TV por HDMI">🖥️ Abrir ventana para TV (HDMI)</button>
+          <button type="button" class="tv-btn-ghost-lux" onclick="setTVStandbyMode()" title="Mostrar pantalla institucional de espera sin nombre de paciente">Modo espera</button>
+          <button type="button" class="tv-btn-ghost-lux" onclick="openTVFullscreenHere()" title="Proyectar en pantalla completa dentro de esta misma ventana">Pantalla completa aquí</button>
+          <button type="button" class="tv-btn-gold-lux" onclick="openTVExternalWindow()" title="Abrir ventana independiente lista para arrastrar al televisor HDMI">Abrir ventana HDMI ↗</button>
         </div>
       </div>
 
@@ -11288,8 +11418,8 @@ html.dark .tv-conn-pill.live { color: #34d399; }
           <!-- 1. Pacientes en Agenda -->
           <div class="tv-card">
             <div class="tv-card-hd">
-              <div class="tv-card-title">📅 Pacientes en Agenda</div>
-              <button type="button" class="btn btn-ghost btn-xs" onclick="tvNextAppointment()" title="Pasar al siguiente paciente agendado del día">⚡ Siguiente cita</button>
+              <div class="tv-card-title">Agenda del día</div>
+              <button type="button" class="btn btn-ghost btn-xs" onclick="tvNextAppointment()" title="Avanzar al siguiente paciente agendado">Siguiente paciente →</button>
             </div>
             <div class="tv-filter-bar">
               <button type="button" class="btn btn-ghost btn-xs" onclick="tvShiftDate(-1)" title="Día anterior">‹</button>
@@ -11297,7 +11427,7 @@ html.dark .tv-conn-pill.live { color: #34d399; }
               <button type="button" class="btn btn-ghost btn-xs" onclick="tvSetDate(todayStr())">Hoy</button>
               <button type="button" class="btn btn-ghost btn-xs" onclick="tvShiftDate(1)" title="Día siguiente">›</button>
               <select id="tv-unit-filter" onchange="tvSetUnitFilter(this.value)" aria-label="Filtrar por unidad dental" style="margin-left:auto">
-                <option value="">🦷 Todas las unidades</option>
+                <option value="">Todas las unidades</option>
                 <option value="Unidad 1">Unidad 1</option>
                 <option value="Unidad 2">Unidad 2</option>
                 <option value="Unidad 3">Unidad 3</option>
@@ -11310,42 +11440,42 @@ html.dark .tv-conn-pill.live { color: #34d399; }
           <!-- 2. Paciente sin cita o nombre manual -->
           <div class="tv-card">
             <div class="tv-card-hd">
-              <div class="tv-card-title">👤 Paciente sin cita o nombre personalizado</div>
+              <div class="tv-card-title">Recepción directa / Sin cita</div>
             </div>
             <div style="position:relative;margin-bottom:8px">
-              <input type="text" id="tv-patient-search" placeholder="🔎 Buscar en mis expedientes (ej. María, Iván…)" autocomplete="off" oninput="tvSearchPatients(this.value)" style="width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.79rem">
-              <div id="tv-patient-results" style="display:none;margin-top:5px;max-height:165px;overflow-y:auto;border:1px solid var(--border-med);border-radius:10px;background:var(--card);box-shadow:var(--sh-md)"></div>
+              <input type="text" id="tv-patient-search" placeholder="Buscar paciente en expedientes…" autocomplete="off" oninput="tvSearchPatients(this.value)" style="width:100%;padding:8px 11px;border-radius:9px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.79rem">
+              <div id="tv-patient-results" style="display:none;margin-top:5px;max-height:165px;overflow-y:auto;border:1px solid var(--border-med);border-radius:9px;background:var(--card);box-shadow:var(--sh-md)"></div>
             </div>
             <div style="display:flex;gap:7px">
-              <input type="text" id="tv-custom-name" placeholder="✍️ O escribe cualquier nombre para mostrar en TV…" oninput="tvApplyManualName(this.value)" style="flex:1;padding:8px 11px;border-radius:10px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.79rem">
+              <input type="text" id="tv-custom-name" placeholder="O escribe un nombre libre para proyectar…" oninput="tvApplyManualName(this.value)" style="flex:1;padding:8px 11px;border-radius:9px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.79rem">
             </div>
           </div>
 
           <!-- 3. Saludo y ocasión -->
           <div class="tv-card">
             <div class="tv-card-hd">
-              <div class="tv-card-title">✨ Mensaje de bienvenida</div>
+              <div class="tv-card-title">Tono y dedicatoria</div>
               <div style="display:flex;gap:4px">
-                <button type="button" id="tv-namemode-full" class="tv-chip active" onclick="tvSetNameMode('full')" style="padding:3px 9px;font-size:.69rem">Nombre completo</button>
-                <button type="button" id="tv-namemode-first" class="tv-chip" onclick="tvSetNameMode('first')" style="padding:3px 9px;font-size:.69rem">Primer nombre</button>
+                <button type="button" id="tv-namemode-full" class="tv-chip active" onclick="tvSetNameMode('full')" style="padding:3px 9px;font-size:.68rem">Nombre completo</button>
+                <button type="button" id="tv-namemode-first" class="tv-chip" onclick="tvSetNameMode('first')" style="padding:3px 9px;font-size:.68rem">Nombre corto</button>
               </div>
             </div>
-            <div class="tv-chip-row" id="tv-preset-chips" style="margin-bottom:10px">
-              <button type="button" class="tv-chip active" data-preset="warm" onclick="tvSelectPreset('warm')">✨ Cálida</button>
-              <button type="button" class="tv-chip" data-preset="first" onclick="tvSelectPreset('first')">🦷 1ª Visita</button>
-              <button type="button" class="tv-chip" data-preset="aesthetic" onclick="tvSelectPreset('aesthetic')">💎 Estética</button>
-              <button type="button" class="tv-chip" data-preset="ortho" onclick="tvSelectPreset('ortho')">😬 Ortodoncia</button>
-              <button type="button" class="tv-chip" data-preset="kids" onclick="tvSelectPreset('kids')">🧒 Niños</button>
-              <button type="button" class="tv-chip" data-preset="bday" onclick="tvSelectPreset('bday')">🎂 Cumpleaños</button>
+            <div class="tv-chip-row" id="tv-preset-chips" style="margin-bottom:11px">
+              <button type="button" class="tv-chip active" data-preset="warm" onclick="tvSelectPreset('warm')">Recepción Privada</button>
+              <button type="button" class="tv-chip" data-preset="first" onclick="tvSelectPreset('first')">Primera Consulta</button>
+              <button type="button" class="tv-chip" data-preset="aesthetic" onclick="tvSelectPreset('aesthetic')">Diseño &amp; Estética</button>
+              <button type="button" class="tv-chip" data-preset="ortho" onclick="tvSelectPreset('ortho')">Ortodoncia</button>
+              <button type="button" class="tv-chip" data-preset="kids" onclick="tvSelectPreset('kids')">Infantil</button>
+              <button type="button" class="tv-chip" data-preset="bday" onclick="tvSelectPreset('bday')">Cumpleaños</button>
             </div>
             <div style="display:grid;gap:8px">
               <div>
-                <label style="font-size:.7rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">Encabezado de saludo (vacío = automático Bienvenido / Bienvenida)</label>
-                <input type="text" id="tv-greeting-override" placeholder="Automático según paciente (ej. Bienvenida,)" oninput="tvUpdateCustomText()" style="width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.78rem">
+                <label style="font-size:.69rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">Saludo en cursiva (vacío = Bienvenido / Bienvenida automático)</label>
+                <input type="text" id="tv-greeting-override" placeholder="Ej. Bienvenida," oninput="tvUpdateCustomText()" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.78rem">
               </div>
               <div>
-                <label style="font-size:.7rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">Frase debajo del nombre</label>
-                <textarea id="tv-subtitle-input" rows="2" oninput="tvUpdateCustomText()" placeholder="Tu sonrisa está en las mejores manos…" style="width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.78rem;resize:vertical"></textarea>
+                <label style="font-size:.69rem;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">Mensaje editorial inferior</label>
+                <textarea id="tv-subtitle-input" rows="2" oninput="tvUpdateCustomText()" placeholder="Es un placer recibirte hoy…" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--border-med);background:var(--bg);color:var(--ink);font:inherit;font-size:.78rem;resize:vertical"></textarea>
               </div>
             </div>
           </div>
@@ -11353,60 +11483,55 @@ html.dark .tv-conn-pill.live { color: #34d399; }
           <!-- 4. Estilo visual y privacidad -->
           <div class="tv-card">
             <div class="tv-card-hd">
-              <div class="tv-card-title">🎨 Tema de la TV y privacidad</div>
+              <div class="tv-card-title">Acabado arquitectónico y privacidad</div>
             </div>
             <div class="tv-theme-grid" id="tv-theme-grid">
-              <button type="button" class="tv-theme-btn active" data-theme="aurora" onclick="tvSetTheme('aurora')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#061022,#0ea5e9)"></span>
-                <span class="tv-theme-lbl">Aurora Oscuro</span>
+              <button type="button" class="tv-theme-btn active" data-theme="noir" onclick="tvSetTheme('noir')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#09090b 55%,#d4b483 100%)"></span>
+                <span class="tv-theme-lbl">Noir &amp; Oro</span>
               </button>
-              <button type="button" class="tv-theme-btn" data-theme="zen" onclick="tvSetTheme('zen')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#071f1d,#10b981)"></span>
-                <span class="tv-theme-lbl">Zen Relajante</span>
+              <button type="button" class="tv-theme-btn" data-theme="travertino" onclick="tvSetTheme('travertino')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#f5f1ea 55%,#96744c 100%);border-color:rgba(0,0,0,.14)"></span>
+                <span class="tv-theme-lbl">Travertino</span>
               </button>
-              <button type="button" class="tv-theme-btn" data-theme="spa" onclick="tvSetTheme('spa')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#f8fafc,#bae6fd);border-color:rgba(0,0,0,.12)"></span>
-                <span class="tv-theme-lbl">Spa Claro</span>
+              <button type="button" class="tv-theme-btn" data-theme="platino" onclick="tvSetTheme('platino')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#080c14 55%,#b8c7d9 100%)"></span>
+                <span class="tv-theme-lbl">Platino</span>
               </button>
-              <button type="button" class="tv-theme-btn" data-theme="boutique" onclick="tvSetTheme('boutique')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#120f0c,#eab308)"></span>
-                <span class="tv-theme-lbl">Champagne</span>
+              <button type="button" class="tv-theme-btn" data-theme="bosque" onclick="tvSetTheme('bosque')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#07100d 55%,#c5b386 100%)"></span>
+                <span class="tv-theme-lbl">Ónix Verde</span>
               </button>
               <button type="button" class="tv-theme-btn" data-theme="clinic" onclick="tvSetTheme('clinic')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,var(--blue),#1e293b)"></span>
-                <span class="tv-theme-lbl">Mi Clínica</span>
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#0a0c10 45%,var(--blue) 100%)"></span>
+                <span class="tv-theme-lbl">Firma Clínica</span>
               </button>
             </div>
 
             <div class="tv-toggles-list">
-              <label class="tv-toggle-item"><input type="checkbox" id="tv-tog-doctor" onchange="tvToggleOpt('showDoctor',this.checked)"> 👨‍⚕️ Mostrar doctor</label>
-              <label class="tv-toggle-item"><input type="checkbox" id="tv-tog-unit" onchange="tvToggleOpt('showUnit',this.checked)"> 🪑 Mostrar unidad</label>
-              <label class="tv-toggle-item"><input type="checkbox" id="tv-tog-clock" onchange="tvToggleOpt('showClock',this.checked)"> 🕐 Reloj y fecha</label>
-              <label class="tv-toggle-item" title="Desactivado por defecto para cuidar la privacidad clínica del paciente"><input type="checkbox" id="tv-tog-proc" onchange="tvToggleOpt('showProc',this.checked)"> 📋 Motivo de cita</label>
-              <label class="tv-toggle-item full"><input type="checkbox" id="tv-tog-autoinprog" onchange="tvToggleOpt('autoInProgress',this.checked)"> ⚡ Actualizar TV automáticamente al marcar una cita «🟣 En atención»</label>
+              <label class="tv-toggle-item"><input type="checkbox" id="tv-tog-doctor" onchange="tvToggleOpt('showDoctor',this.checked)"> Especialista</label>
+              <label class="tv-toggle-item"><input type="checkbox" id="tv-tog-unit" onchange="tvToggleOpt('showUnit',this.checked)"> Sala / Unidad</label>
+              <label class="tv-toggle-item"><input type="checkbox" id="tv-tog-clock" onchange="tvToggleOpt('showClock',this.checked)"> Reloj y fecha</label>
+              <label class="tv-toggle-item" title="Desactivado por defecto para resguardar la privacidad clínica"><input type="checkbox" id="tv-tog-proc" onchange="tvToggleOpt('showProc',this.checked)"> Motivo clínico</label>
+              <label class="tv-toggle-item full"><input type="checkbox" id="tv-tog-autoinprog" onchange="tvToggleOpt('autoInProgress',this.checked)"> Cambiar paciente automáticamente al pasar cita a «En atención»</label>
             </div>
           </div>
         </div>
 
-        <!-- Columna derecha: Monitor Vista Previa 16:9 en vivo -->
+        <!-- Columna derecha: Monitor OLED Vista Previa 16:9 en vivo -->
         <div class="tv-preview-col">
           <div class="tv-monitor-frame">
             <div class="tv-monitor-screen" id="tv-preview-mount"></div>
             <div class="tv-monitor-chin">
-              <span><span class="tv-monitor-led"></span>Vista previa en tiempo real (16:9 HD)</span>
-              <span id="tv-preview-mode-lbl">HDMI / Smart TV</span>
+              <span><span class="tv-monitor-led"></span>Monitor de referencia · 16:9</span>
+              <span id="tv-preview-mode-lbl">HDMI Edition</span>
             </div>
           </div>
           <div class="tv-monitor-stand" aria-hidden="true"></div>
 
-          <div class="tv-card" style="display:flex;align-items:flex-start;gap:11px;padding:13px 15px">
-            <span style="font-size:1.2rem;line-height:1">💡</span>
-            <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">
-              <strong>¿Cómo ponerla en la tele de la unidad por HDMI?</strong><br>
-              1. Conecta el HDMI en modo <em>Ampliar / Extender pantalla</em> (Windows + P → <strong>Ampliar</strong>).<br>
-              2. Haz clic en <strong>🖥️ Abrir ventana para TV (HDMI)</strong>, arrastra esa ventana a la tele y haz <strong>doble clic</strong> sobre ella para dejarla en pantalla completa.<br>
-              3. ¡Listo! Desde <strong>Agenda</strong> o <strong>Inicio</strong> toca el botón <strong>📺</strong> de cualquier paciente y la tele cambiará al instante sin mostrar tus expedientes ni cobros.
-            </div>
+          <div class="tv-card" style="padding:13px 16px;font-size:.74rem;color:var(--ink-2);line-height:1.55">
+            <strong style="color:var(--ink);letter-spacing:.02em">Conexión recomendada por HDMI:</strong>
+            Usa el modo <em>Ampliar pantalla</em> (<code>Windows + P</code>), pulsa <strong>Abrir ventana HDMI ↗</strong>, arrástrala al televisor de la unidad y haz <strong>doble clic</strong> para fijarla a pantalla completa. Al tocar <strong>📺</strong> en cualquier cita de tu Agenda, la pantalla se actualizará con una transición suave.
           </div>
         </div>
       </div>
@@ -11418,11 +11543,11 @@ html.dark .tv-conn-pill.live { color: #34d399; }
 <!-- OVERLAY PANTALLA COMPLETA TV EN LA MISMA PESTAÑA -->
 <div id="tv-fullscreen-overlay" class="no-print" role="dialog" aria-modal="true" aria-label="Pantalla completa de bienvenida">
   <div id="tv-fs-hud">
-    <span style="font-size:.74rem;font-weight:800;padding-left:4px">📺 TV Unidad</span>
+    <span style="font-size:.69rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4b483;padding-left:6px">Suite TV</span>
     <select id="tv-fs-quick-appt" onchange="if(this.value==='_standby'){setTVStandbyMode();}else if(this.value){projectAppointmentToTV(this.value,false);}" aria-label="Cambiar paciente en pantalla"></select>
-    <button type="button" onclick="tvCycleTheme()">🎨 Tema</button>
-    <button type="button" onclick="openTVExternalWindow()" title="Abrir en ventana separada para segundo monitor HDMI">🖥️ Ventana HDMI</button>
-    <button type="button" onclick="closeTVFullscreenHere()" style="background:rgba(239,68,68,.28);border-color:rgba(239,68,68,.45)">✕ Salir (ESC)</button>
+    <button type="button" onclick="tvCycleTheme()">Acabado</button>
+    <button type="button" onclick="openTVExternalWindow()" title="Abrir en ventana separada para segundo monitor HDMI">Ventana HDMI ↗</button>
+    <button type="button" onclick="closeTVFullscreenHere()" style="border-color:rgba(255,255,255,.25)">Salir · ESC</button>
   </div>
   <div id="tv-fullscreen-mount" style="width:100vw;height:100vh"></div>
 </div>
@@ -37968,18 +38093,21 @@ function restoreDriveRecoverySnapshot(idx) {
   }
 
 // ══════════════════════════════════════════════════════════
-// ★ PANTALLA TV / BIENVENIDA HDMI EN UNIDAD DENTAL
+// ★ PANTALLA TV / SUITE DE BIENVENIDA HDMI (EDICIÓN EDITORIAL DE LUJO)
 // ══════════════════════════════════════════════════════════
-var TV_CFG_KEY = 'dental_tv_welcome_cfg_v1';
+var TV_CFG_KEY = 'dental_tv_welcome_cfg_v2';
 var TV_CHANNEL_NAME = 'dental_tv_hdmi_v1';
-var TV_THEMES_ORDER = ['aurora', 'zen', 'spa', 'boutique', 'clinic'];
+var TV_THEMES_ORDER = ['noir', 'travertino', 'platino', 'bosque', 'clinic'];
+var TV_THEME_ALIASES = { aurora: 'noir', boutique: 'noir', spa: 'travertino', zen: 'bosque' };
+var TV_CREST_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.6c-2.2 0-3.7 1.8-3.7 4.2 0 2.1.9 3.6 1.5 5.4.5 1.6.8 4.2 1.9 4.2.9 0 1.3-1.9 2.1-3.3.5-.8 1.2-1.2 2-1.2s1.5.4 2 1.2c.8 1.4 1.2 3.3 2.1 3.3 1.1 0 1.4-2.6 1.9-4.2.6-1.8 1.5-3.3 1.5-5.4 0-2.4-1.5-4.2-3.7-4.2-1.5 0-2.6.8-3.8.8s-2.3-.8-3.8-.8Z"/></svg>';
+
 var TV_PRESETS = {
-  warm:      { kicker: 'Tu consulta de hoy', msg: 'Tu sonrisa está en las mejores manos. Relájate, estamos listos para atenderte.' },
-  first:     { kicker: 'Primera visita',     msg: 'Gracias por confiar en nosotros para cuidar tu salud y estética dental.' },
-  aesthetic: { kicker: 'Estética dental',    msg: 'Hoy damos un gran paso hacia la sonrisa que siempre has deseado.' },
-  ortho:     { kicker: 'Control de sonrisa', msg: 'Cada cita te acerca más a tu sonrisa ideal. ¡Qué gusto verte hoy!' },
-  kids:      { kicker: 'Sonrisa valiente',   msg: '¡Hoy vamos a cuidar tu súper sonrisa de forma cómoda y divertida!' },
-  bday:      { kicker: '🎂 Día especial',    msg: '¡Todo el equipo de la clínica te desea un muy feliz cumpleaños lleno de sonrisas!' }
+  warm:      { kicker: 'Recepción privada',     msg: 'Es un placer recibirte hoy. Todo está dispuesto para tu comodidad.' },
+  first:     { kicker: 'Primera consulta',      msg: 'Gracias por confiarnos el cuidado, la salud y la armonía de tu sonrisa.' },
+  aesthetic: { kicker: 'Odontología estética',  msg: 'La excelencia reside en cada detalle. Todo está listo para tu sesión.' },
+  ortho:     { kicker: 'Seguimiento clínico',   msg: 'Precisión, constancia y detalle en cada etapa de tu tratamiento.' },
+  kids:      { kicker: 'Atención especial',     msg: 'Qué alegría recibirte hoy con nosotros. Estás en un espacio pensado para ti.' },
+  bday:      { kicker: 'Celebración especial',  msg: 'Con especial afecto, todo nuestro equipo te desea un extraordinario cumpleaños.' }
 };
 
 var _tvCfg = null;
@@ -38004,7 +38132,7 @@ function _tvNorm(s) {
 function loadTVConfig() {
   if (_tvCfg) return _tvCfg;
   var defaults = {
-    theme: 'aurora',
+    theme: 'noir',
     nameMode: 'full',
     preset: 'warm',
     greetingOverride: '',
@@ -38027,6 +38155,8 @@ function loadTVConfig() {
       }
     }
   } catch (e) {}
+  if (TV_THEME_ALIASES[defaults.theme]) defaults.theme = TV_THEME_ALIASES[defaults.theme];
+  if (TV_THEMES_ORDER.indexOf(defaults.theme) === -1) defaults.theme = 'noir';
   _tvCfg = defaults;
   return _tvCfg;
 }
@@ -38120,20 +38250,25 @@ function _tvClockStrings() {
   var now = new Date();
   var h = now.getHours();
   var m = String(now.getMinutes()).padStart(2, '0');
-  var ampm = h >= 12 ? 'pm' : 'am';
+  var ampm = h >= 12 ? 'PM' : 'AM';
   var h12 = h % 12 || 12;
-  var timeStr = h12 + ':' + m + ' ' + ampm;
-  var dateStr = now.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
-  return { time: timeStr, date: dateStr };
+  var weekday = now.toLocaleDateString('es-MX', { weekday: 'long' });
+  var dayMonth = now.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+  return { hm: h12 + ':' + m, ampm: ampm, time: h12 + ':' + m + ' ' + ampm, date: weekday + ' · ' + dayMonth };
+}
+
+function _tvFormatUnitLabel(u) {
+  var s = String(u || '').trim();
+  var m = s.match(/^unidad\s*(\d+)$/i);
+  return m ? ('Unidad 0' + m[1]).replace('010', '10') : s;
 }
 
 function buildTVDisplayPayload() {
   var c = loadTVConfig();
   var clinicName = (typeof cfg !== 'undefined' && cfg.name) ? cfg.name : 'Consultorio Dental';
-  var clinicSub  = (typeof cfg !== 'undefined' && cfg.sub) ? cfg.sub : 'Odontología integral y especializada';
+  var clinicSub  = (typeof cfg !== 'undefined' && cfg.sub) ? cfg.sub : 'Odontología privada y especializada';
   var brandColor = (typeof cfg !== 'undefined' && cfg.color) ? cfg.color : '#0071e3';
   var logoImg    = (typeof cfg !== 'undefined' && cfg.logoImageUrl) ? cfg.logoImageUrl : '';
-  var logoEmoji  = (typeof cfg !== 'undefined' && cfg.logo) ? cfg.logo : '🦷';
   var heroImg    = (typeof cfg !== 'undefined' && cfg.heroImageUrl) ? cfg.heroImageUrl : '';
 
   var activeDocObj = (typeof _activeDoctor !== 'undefined' && _activeDoctor)
@@ -38194,13 +38329,13 @@ function buildTVDisplayPayload() {
 
   var autoGreeting = '';
   if (isStandby) {
-    autoGreeting = 'Bienvenido a tu espacio de salud dental';
+    autoGreeting = 'Bienvenido a';
   } else if (c.preset === 'bday' || isBday) {
-    autoGreeting = '🎂 ¡Muchas felicidades,';
+    autoGreeting = 'Feliz cumpleaños,';
   } else if (c.preset === 'kids') {
-    autoGreeting = gender === 'F' ? '¡Hola campeona,' : (gender === 'M' ? '¡Hola campeón,' : '¡Qué alegría verte,');
+    autoGreeting = gender === 'F' ? 'Bienvenida,' : (gender === 'M' ? 'Bienvenido,' : 'Qué alegría recibirte,');
   } else {
-    autoGreeting = gender === 'F' ? 'Bienvenida,' : (gender === 'M' ? 'Bienvenido,' : '¡Qué gusto recibirte,');
+    autoGreeting = gender === 'F' ? 'Bienvenida,' : (gender === 'M' ? 'Bienvenido,' : 'Es un gusto recibirte,');
   }
 
   var greetingLine = (!isStandby && String(c.greetingOverride || '').trim())
@@ -38208,39 +38343,39 @@ function buildTVDisplayPayload() {
     : autoGreeting;
 
   var subtitleLine = isStandby
-    ? (clinicSub || 'Estamos preparando todo para brindarte una atención cómoda, segura y personalizada.')
+    ? (clinicSub || 'Un espacio diseñado para brindarte atención odontológica de excelencia con total tranquilidad.')
     : (String(c.customSubtitle || '').trim() || presetObj.msg);
 
   var kickerText = isStandby
-    ? 'Atención odontológica'
-    : (isBday && c.preset !== 'bday' ? '🎂 ¡Feliz cumpleaños!' : presetObj.kicker);
+    ? 'Suite Odontológica'
+    : (isBday && c.preset !== 'bday' ? 'Celebración Especial' : presetObj.kicker);
 
-  var pills = [];
-  if (c.showUnit && unitName) pills.push({ icon: '🪑', text: unitName });
-  if (c.showDoctor && doctorName) pills.push({ icon: '👨‍⚕️', text: doctorName });
-  if (!isStandby && timeLabel) pills.push({ icon: '🕐', text: timeLabel });
-  if (!isStandby && c.showProc && procLabel) pills.push({ icon: '✨', text: procLabel });
+  var cols = [];
+  if (c.showUnit && unitName) cols.push({ label: 'Sala', value: _tvFormatUnitLabel(unitName) });
+  if (c.showDoctor && doctorName) cols.push({ label: 'Especialista', value: doctorName });
+  if (!isStandby && timeLabel) cols.push({ label: 'Reservación', value: timeLabel });
+  if (!isStandby && c.showProc && procLabel) cols.push({ label: 'Sesión', value: procLabel });
 
   var clk = _tvClockStrings();
 
   return {
     ts: Date.now(),
-    theme: c.theme || 'aurora',
+    theme: c.theme || 'noir',
     brandColor: brandColor,
     clinicName: clinicName,
     clinicSub: clinicSub,
     logoImg: logoImg,
-    logoEmoji: logoEmoji,
     heroImg: c.theme === 'clinic' ? heroImg : '',
     showClock: !!c.showClock,
-    clockTime: clk.time,
+    clockHM: clk.hm,
+    clockAMPM: clk.ampm,
     clockDate: clk.date,
     isStandby: isStandby,
     kicker: kickerText,
     greeting: greetingLine,
     heroTitle: displayPatName,
     subtitle: subtitleLine,
-    pills: pills
+    cols: cols
   };
 }
 
@@ -38248,21 +38383,22 @@ function renderTVStageHTML(payload) {
   var p = payload || buildTVDisplayPayload();
   var logoInner = p.logoImg
     ? '<img src="' + escapeHTML(p.logoImg) + '" alt="Logo">'
-    : '<span>' + escapeHTML(p.logoEmoji || '🦷') + '</span>';
+    : TV_CREST_SVG;
   var bgPhoto = p.heroImg
     ? '<div class="tv-stage-bg-photo" style="background-image:url(\'' + escapeHTML(p.heroImg) + '\')"></div>'
     : '';
   var clockHtml = p.showClock
-    ? '<div class="tv-clock-wrap"><div class="tv-clock-time" data-tv-clock-time>' + escapeHTML(p.clockTime) + '</div><div class="tv-clock-date" data-tv-clock-date>' + escapeHTML(p.clockDate) + '</div></div>'
+    ? '<div class="tv-clock-wrap"><div class="tv-clock-time"><span data-tv-clock-hm>' + escapeHTML(p.clockHM) + '</span><span class="tv-clock-ampm" data-tv-clock-ampm>' + escapeHTML(p.clockAMPM) + '</span></div><div class="tv-clock-date" data-tv-clock-date>' + escapeHTML(p.clockDate) + '</div></div>'
     : '<div></div>';
-  var pillsHtml = (p.pills || []).map(function(pl) {
-    return '<span class="tv-meta-pill"><span>' + escapeHTML(pl.icon) + '</span><span>' + escapeHTML(pl.text) + '</span></span>';
-  }).join('');
+  var bottomHtml = (p.cols && p.cols.length)
+    ? p.cols.map(function(col) {
+        return '<div class="tv-meta-col"><span class="tv-meta-lbl">' + escapeHTML(col.label) + '</span><span class="tv-meta-val">' + escapeHTML(col.value) + '</span></div>';
+      }).join('')
+    : '<span class="tv-colophon-quiet">' + escapeHTML(p.clinicName) + '</span>';
 
   return '<div class="tv-stage tv-theme-' + escapeHTML(p.theme) + '" style="--tv-brand:' + escapeHTML(p.brandColor) + '">'
     + bgPhoto
-    + '<div class="tv-stage-orb orb-1"></div>'
-    + '<div class="tv-stage-orb orb-2"></div>'
+    + '<div class="tv-stage-frame"></div>'
     + '<div class="tv-stage-top">'
     +   '<div class="tv-brand-wrap">'
     +     '<div class="tv-brand-logo">' + logoInner + '</div>'
@@ -38273,13 +38409,13 @@ function renderTVStageHTML(payload) {
     +   clockHtml
     + '</div>'
     + '<div class="tv-stage-center">'
-    +   '<div class="tv-kicker-pill">✦ ' + escapeHTML(p.kicker) + '</div>'
+    +   '<div class="tv-eyebrow-row"><span class="tv-eyebrow-line"></span><span class="tv-kicker-txt">' + escapeHTML(p.kicker) + '</span><span class="tv-eyebrow-line right"></span></div>'
     +   '<div class="tv-greeting-line">' + escapeHTML(p.greeting) + '</div>'
     +   '<div class="tv-patient-hero">' + escapeHTML(p.heroTitle) + '</div>'
-    +   '<div class="tv-divider-glow"></div>'
+    +   '<div class="tv-ornament"><span class="tv-ornament-diamond"></span></div>'
     +   '<div class="tv-message-line">' + escapeHTML(p.subtitle) + '</div>'
     + '</div>'
-    + '<div class="tv-stage-bottom">' + pillsHtml + '</div>'
+    + '<div class="tv-stage-bottom">' + bottomHtml + '</div>'
     + '</div>';
 }
 
@@ -38319,7 +38455,8 @@ function _tvStartLiveTimers() {
   if (!_tvClockTimer) {
     _tvClockTimer = setInterval(function() {
       var clk = _tvClockStrings();
-      document.querySelectorAll('[data-tv-clock-time]').forEach(function(el) { el.textContent = clk.time; });
+      document.querySelectorAll('[data-tv-clock-hm]').forEach(function(el) { el.textContent = clk.hm; });
+      document.querySelectorAll('[data-tv-clock-ampm]').forEach(function(el) { el.textContent = clk.ampm; });
       document.querySelectorAll('[data-tv-clock-date]').forEach(function(el) { el.textContent = clk.date; });
       _tvUpdateConnectionPill();
     }, 15000);
@@ -38461,12 +38598,12 @@ function renderTVApptList() {
       + '<div class="tv-appt-main">'
       +   '<div class="tv-appt-name">' + escapeHTML(info.name || 'Paciente') + '</div>'
       +   '<div class="tv-appt-meta">'
-      +     '<span>' + stMeta.icon + ' ' + escapeHTML(stMeta.label) + '</span>'
-      +     (a.unit ? '<span>· 🪑 ' + escapeHTML(a.unit) + '</span>' : '')
-      +     (a.doctorName ? '<span>· 👨‍⚕️ ' + escapeHTML(a.doctorName) + '</span>' : '')
+      +     '<span>' + escapeHTML(stMeta.label) + '</span>'
+      +     (a.unit ? '<span>· ' + escapeHTML(a.unit) + '</span>' : '')
+      +     (a.doctorName ? '<span>· ' + escapeHTML(a.doctorName) + '</span>' : '')
       +   '</div>'
       + '</div>'
-      + (isCurrent ? '<span class="tv-appt-live-tag">● EN TV</span>' : '<span class="tv-appt-go">📺 Recibir</span>')
+      + (isCurrent ? '<span class="tv-appt-live-tag">En pantalla</span>' : '<span class="tv-appt-go">Proyectar</span>')
       + '</div>';
   }).join('');
 }
@@ -38680,7 +38817,7 @@ function _tvPopulateFsQuickSelect() {
   if (!sel) return;
   var c = loadTVConfig();
   var list = _tvGetDayAppointments(_tvRuntime.date || todayStr(), c.unitFilter);
-  var html = '<option value="_standby"' + (_tvRuntime.mode === 'standby' ? ' selected' : '') + '>🛋️ Modo espera (Clínica)</option>';
+  var html = '<option value="_standby"' + (_tvRuntime.mode === 'standby' ? ' selected' : '') + '>Modo espera — Clínica</option>';
   list.forEach(function(a) {
     var sid = String(a.id);
     var info = (typeof resolveAppointmentContact === 'function') ? resolveAppointmentContact(a) : { name: a.calendarName || 'Paciente' };
@@ -38752,7 +38889,7 @@ document.addEventListener('fullscreenchange', function() {
   }
 });
 
-/* ── Ventana Externa Independiente para TV / HDMI Extendido ── */
+/* ── Ventana Externa Independiente para TV / HDMI Extendido (Edición Editorial de Lujo) ── */
 function _buildExternalTVWindowHTML(initialPayload) {
   var safeJson = JSON.stringify(initialPayload || buildTVDisplayPayload())
     .replace(/</g, '\\u003c')
@@ -38762,73 +38899,86 @@ function _buildExternalTVWindowHTML(initialPayload) {
     .replace(/\u2029/g, '\\u2029');
   return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-    + '<title>📺 Pantalla TV Unidad — Bienvenida</title>'
+    + '<title>Suite TV — Bienvenida</title>'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">'
     + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    + '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">'
+    + '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
     + '<style>'
     + '*{box-sizing:border-box;margin:0;padding:0}'
-    + 'html,body{width:100vw;height:100vh;overflow:hidden;background:#030712;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}'
+    + 'html,body{width:100vw;height:100vh;overflow:hidden;background:#070708;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}'
     + 'body.idle{cursor:none}'
-    + '#hud{position:fixed;top:18px;right:20px;z-index:50;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(10,15,28,.75);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);color:#fff;transition:opacity .35s ease,transform .35s ease;box-shadow:0 12px 32px rgba(0,0,0,.4)}'
+    + '#hud{position:fixed;top:22px;right:26px;z-index:50;display:flex;gap:10px;align-items:center;padding:8px 15px;border-radius:999px;background:rgba(12,12,14,.82);border:1px solid rgba(212,180,131,.32);backdrop-filter:blur(18px);color:#f5f1e8;transition:opacity .35s ease,transform .35s ease;box-shadow:0 16px 40px rgba(0,0,0,.5)}'
     + 'body.idle #hud{opacity:0;transform:translateY(-8px);pointer-events:none}'
-    + '#hud button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 13px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}'
-    + '#hud button:hover{background:rgba(255,255,255,.25)}'
-    + '#hud .hint{font-size:.73rem;opacity:.82;padding:0 4px}'
-    + '.stage{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 5.5vw;transition:background .55s ease,color .4s ease}'
-    + '.theme-aurora{background:radial-gradient(circle at 16% 20%,#10335c 0%,#061022 58%,#030712 100%);color:#f8fafc;--ac:#38bdf8;--ac2:#2dd4bf;--cb:rgba(15,27,48,.56);--cbd:rgba(148,163,184,.22);--mu:rgba(226,232,240,.78)}'
-    + '.theme-zen{background:radial-gradient(circle at 20% 18%,#11423b 0%,#071f1d 60%,#041211 100%);color:#f0fdf9;--ac:#34d399;--ac2:#5eead4;--cb:rgba(10,39,36,.56);--cbd:rgba(110,231,183,.22);--mu:rgba(209,250,229,.78)}'
-    + '.theme-spa{background:radial-gradient(circle at 15% 15%,#ffffff 0%,#eef5fb 56%,#e1ecf7 100%);color:#0f172a;--ac:#0284c7;--ac2:#0d9488;--cb:rgba(255,255,255,.8);--cbd:rgba(15,23,42,.1);--mu:#475569}'
-    + '.theme-boutique{background:radial-gradient(circle at 22% 18%,#2b2118 0%,#120f0c 60%,#090807 100%);color:#faf6ef;--ac:#eab308;--ac2:#f59e0b;--cb:rgba(34,28,22,.64);--cbd:rgba(234,179,8,.25);--mu:rgba(245,238,226,.78)}'
-    + '.theme-clinic{background:radial-gradient(circle at 20% 20%,color-mix(in srgb,var(--brand,#0071e3) 50%,#071120) 0%,#060d1a 68%,#030712 100%);color:#f8fafc;--ac:var(--brand,#38bdf8);--ac2:#38bdf8;--cb:rgba(10,18,34,.64);--cbd:rgba(255,255,255,.22);--mu:rgba(241,245,249,.8)}'
-    + '.bg-photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.26;filter:saturate(1.08) blur(1px);pointer-events:none;z-index:0}'
-    + '.orb{position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none;z-index:0;opacity:.42;animation:fl 14s ease-in-out infinite alternate}'
-    + '.theme-spa .orb{opacity:.26}'
-    + '.o1{width:42vw;height:42vw;top:-14vh;right:-8vw;background:var(--ac)}'
-    + '.o2{width:36vw;height:36vw;bottom:-16vh;left:-8vw;background:var(--ac2);animation-delay:-6s}'
-    + '@keyframes fl{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-3vw,4vh) scale(1.1)}}'
+    + '#hud button{background:rgba(255,255,255,.07);color:#f5f1e8;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font:inherit;font-size:.75rem;font-weight:600;cursor:pointer;letter-spacing:.02em}'
+    + '#hud button:hover{background:rgba(212,180,131,.18);border-color:rgba(212,180,131,.5)}'
+    + '#hud .hint{font-size:.71rem;color:rgba(245,241,232,.72);padding:0 4px;letter-spacing:.02em}'
+    + '.stage{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:6.2vh 6.5vw;transition:background .65s ease,color .4s ease;--serif:"Cormorant Garamond",Georgia,serif;isolation:isolate}'
+    + '.stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")}'
+    + '.theme-noir,.theme-aurora,.theme-boutique{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgba(212,178,125,.13) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 50% 100%,rgba(180,140,86,.07) 0%,transparent 70%),linear-gradient(180deg,#0c0b0a 0%,#080809 52%,#050506 100%);color:#f6f2ea;--gold:#d4b483;--gsoft:rgba(212,180,131,.45);--line:rgba(212,180,131,.17);--mu:rgba(240,233,220,.66);--sub:rgba(240,233,220,.46);--cbg:rgba(212,180,131,.05)}'
+    + '.theme-travertino,.theme-spa{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,.94) 0%,transparent 72%),linear-gradient(165deg,#f6f2eb 0%,#ece5da 55%,#e3dacd 100%);color:#191715;--gold:#8c6a43;--gsoft:rgba(140,106,67,.42);--line:rgba(25,23,21,.12);--mu:rgba(25,23,21,.66);--sub:rgba(25,23,21,.46);--cbg:rgba(25,23,21,.03)}'
+    + '.theme-platino{background:radial-gradient(ellipse 75% 52% at 50% 0%,rgba(186,206,228,.13) 0%,transparent 70%),linear-gradient(180deg,#0b101b 0%,#070a12 56%,#05070c 100%);color:#f8fafc;--gold:#b8c7d9;--gsoft:rgba(184,199,217,.42);--line:rgba(184,199,217,.17);--mu:rgba(226,232,240,.66);--sub:rgba(226,232,240,.45);--cbg:rgba(184,199,217,.05)}'
+    + '.theme-bosque,.theme-zen{background:radial-gradient(ellipse 75% 55% at 50% 0%,rgba(196,179,134,.12) 0%,transparent 70%),linear-gradient(180deg,#0b1512 0%,#070e0c 55%,#040907 100%);color:#f2f4ef;--gold:#c5b386;--gsoft:rgba(197,179,134,.42);--line:rgba(197,179,134,.17);--mu:rgba(232,238,231,.66);--sub:rgba(232,238,231,.45);--cbg:rgba(197,179,134,.05)}'
+    + '.theme-clinic{background:radial-gradient(ellipse 78% 55% at 50% 0%,color-mix(in srgb,var(--brand,#0071e3) 26%,transparent) 0%,transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--brand,#0071e3) 14%,#0a0c10) 0%,#07080c 60%,#040507 100%);color:#f8fafc;--gold:#d4b483;--gsoft:rgba(212,180,131,.45);--line:rgba(255,255,255,.15);--mu:rgba(241,245,249,.68);--sub:rgba(241,245,249,.46);--cbg:rgba(255,255,255,.04)}'
+    + '.bg-photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.18;filter:contrast(1.06) saturate(.85);pointer-events:none;z-index:0}'
+    + '.frame{position:absolute;inset:2.8vh 2.6vw;border:1px solid var(--line);pointer-events:none;z-index:1}'
+    + '.frame::before,.frame::after{content:"";position:absolute;width:22px;height:22px;border-color:var(--gsoft);border-style:solid}'
+    + '.frame::before{top:-1px;left:-1px;border-width:1px 0 0 1px}'
+    + '.frame::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}'
     + '.top,.center,.bot{position:relative;z-index:2}'
-    + '.top{display:flex;align-items:center;justify-content:space-between;gap:24px}'
+    + '.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:2.4vh;border-bottom:1px solid var(--line)}'
     + '.brand{display:flex;align-items:center;gap:1.4vw}'
-    + '.logo{width:clamp(46px,5.2vw,78px);height:clamp(46px,5.2vw,78px);border-radius:26%;background:var(--cb);border:1px solid var(--cbd);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:clamp(22px,2.7vw,40px);backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.18)}'
-    + '.logo img{width:100%;height:100%;object-fit:contain;padding:8%}'
-    + '.bname{font-size:clamp(1.05rem,1.9vw,2rem);font-weight:800;letter-spacing:-.01em;line-height:1.15}'
-    + '.bsub{font-size:clamp(.78rem,1.15vw,1.2rem);color:var(--mu);font-weight:500;margin-top:3px}'
+    + '.logo{width:clamp(44px,4.4vw,70px);height:clamp(44px,4.4vw,70px);border-radius:50%;background:var(--cbg);border:1px solid var(--gsoft);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--gold)}'
+    + '.logo img{width:100%;height:100%;object-fit:contain;padding:12%}'
+    + '.logo svg{width:54%;height:54%;stroke:currentColor;fill:none;stroke-width:1.25}'
+    + '.bname{font-size:clamp(.85rem,1.2vw,1.35rem);font-weight:600;text-transform:uppercase;letter-spacing:.25em;line-height:1.2}'
+    + '.bsub{font-family:var(--serif);font-style:italic;font-size:clamp(.9rem,1.28vw,1.45rem);color:var(--mu);font-weight:400;margin-top:3px}'
     + '.clk{text-align:right}'
-    + '.clk-t{font-size:clamp(1.3rem,2.6vw,2.75rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}'
-    + '.clk-d{font-size:clamp(.75rem,1.08vw,1.15rem);color:var(--mu);text-transform:capitalize;margin-top:4px;font-weight:600}'
-    + '.center{margin:auto 0;padding:clamp(24px,4.2vh,56px) clamp(28px,4.5vw,72px);border-radius:clamp(22px,2.5vw,38px);background:var(--cb);border:1px solid var(--cbd);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 28px 70px rgba(0,0,0,.22);text-align:center;max-width:86vw;width:100%;align-self:center;animation:cin .52s cubic-bezier(.16,1,.3,1)}'
-    + '@keyframes cin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}'
-    + '.kicker{display:inline-flex;align-items:center;gap:8px;padding:.55vh 1.5vw;border-radius:999px;font-size:clamp(.7rem,1.05vw,1.1rem);font-weight:800;text-transform:uppercase;letter-spacing:.11em;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 38%,transparent);margin-bottom:1.8vh}'
-    + '.theme-spa .kicker{background:rgba(2,132,199,.1);color:#0369a1;border-color:rgba(2,132,199,.25)}'
-    + '.greet{font-size:clamp(1.2rem,2.4vw,2.5rem);font-weight:600;color:var(--mu);letter-spacing:-.01em;line-height:1.2}'
-    + '.hero{font-size:clamp(2.2rem,5.4vw,5.8rem);font-weight:900;letter-spacing:-.03em;line-height:1.07;margin:1vh 0 2vh;text-wrap:balance}'
-    + '.div{width:clamp(64px,8vw,130px);height:4px;border-radius:999px;margin:0 auto 2vh;background:linear-gradient(90deg,transparent,var(--ac),var(--ac2),transparent)}'
-    + '.msg{font-size:clamp(.95rem,1.75vw,1.85rem);color:var(--mu);font-weight:500;line-height:1.45;max-width:46ch;margin:0 auto;text-wrap:balance}'
-    + '.bot{display:flex;align-items:center;justify-content:center;gap:1.2vw;flex-wrap:wrap}'
-    + '.pill{display:inline-flex;align-items:center;gap:8px;padding:.8vh 1.6vw;border-radius:999px;background:var(--cb);border:1px solid var(--cbd);font-size:clamp(.78rem,1.18vw,1.25rem);font-weight:700;backdrop-filter:blur(14px)}'
+    + '.clk-t{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.45vw,2.85rem);letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}'
+    + '.clk-ap{font-family:"Plus Jakarta Sans",sans-serif;font-size:.44em;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-left:.38em;vertical-align:middle}'
+    + '.clk-d{font-size:clamp(.62rem,.82vw,.92rem);color:var(--sub);text-transform:uppercase;letter-spacing:.24em;margin-top:6px;font-weight:600}'
+    + '.center{margin:auto 0;padding:2vh 3vw;text-align:center;max-width:88vw;width:100%;align-self:center;animation:cin .7s cubic-bezier(.16,1,.3,1)}'
+    + '@keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}'
+    + '.eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:1.5vw;margin-bottom:2.2vh}'
+    + '.eline{width:clamp(28px,3.8vw,60px);height:1px;background:linear-gradient(90deg,transparent,var(--gsoft))}'
+    + '.eline.r{background:linear-gradient(90deg,var(--gsoft),transparent)}'
+    + '.kicker{font-size:clamp(.68rem,.92vw,1.05rem);font-weight:600;text-transform:uppercase;letter-spacing:.34em;color:var(--gold)}'
+    + '.greet{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.4rem,2.6vw,3rem);color:var(--mu);letter-spacing:.01em;line-height:1.15}'
+    + '.hero{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,6.8rem);letter-spacing:-.015em;line-height:1.04;margin:1vh 0 2.8vh;text-wrap:balance}'
+    + '.orn{display:flex;align-items:center;justify-content:center;gap:1.2vw;margin:0 auto 2.6vh}'
+    + '.orn::before,.orn::after{content:"";width:clamp(42px,6vw,96px);height:1px}'
+    + '.orn::before{background:linear-gradient(90deg,transparent,var(--gsoft))}'
+    + '.orn::after{background:linear-gradient(90deg,var(--gsoft),transparent)}'
+    + '.dia{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);flex-shrink:0}'
+    + '.msg{font-size:clamp(.9rem,1.38vw,1.55rem);color:var(--mu);font-weight:400;line-height:1.62;letter-spacing:.02em;max-width:48ch;margin:0 auto;text-wrap:balance}'
+    + '.bot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:2.4vh;border-top:1px solid var(--line)}'
+    + '.mcol{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 2.6vw;border-right:1px solid var(--line)}'
+    + '.mcol:last-child{border-right:none}'
+    + '.mlbl{font-size:clamp(.56rem,.74vw,.82rem);font-weight:600;text-transform:uppercase;letter-spacing:.26em;color:var(--gold);margin-bottom:4px}'
+    + '.mval{font-size:clamp(.82rem,1.15vw,1.28rem);font-weight:500;letter-spacing:.04em}'
+    + '.quiet{font-size:clamp(.62rem,.8vw,.9rem);text-transform:uppercase;letter-spacing:.32em;color:var(--sub);font-weight:500}'
     + '</sty' + 'le></head><body>'
     + '<div id="hud">'
-    +   '<span class="hint">Arrastra a la TV HDMI y haz doble clic para pantalla completa</span>'
-    +   '<button type="button" onclick="toggleFS()">⛶ Pantalla completa</button>'
-    +   '<button type="button" onclick="window.close()" style="background:rgba(239,68,68,.28);border-color:rgba(239,68,68,.45)">✕ Cerrar</button>'
+    +   '<span class="hint">Arrastra al televisor HDMI y haz doble clic para pantalla completa</span>'
+    +   '<button type="button" onclick="toggleFS()">Pantalla completa</button>'
+    +   '<button type="button" onclick="window.close()">Cerrar</button>'
     + '</div>'
     + '<div id="app"></div>'
     + '<scr' + 'ipt>'
     + 'var curState=' + safeJson + ';'
+    + 'var CREST=\'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.6c-2.2 0-3.7 1.8-3.7 4.2 0 2.1.9 3.6 1.5 5.4.5 1.6.8 4.2 1.9 4.2.9 0 1.3-1.9 2.1-3.3.5-.8 1.2-1.2 2-1.2s1.5.4 2 1.2c.8 1.4 1.2 3.3 2.1 3.3 1.1 0 1.4-2.6 1.9-4.2.6-1.8 1.5-3.3 1.5-5.4 0-2.4-1.5-4.2-3.7-4.2-1.5 0-2.6.8-3.8.8s-2.3-.8-3.8-.8Z"/></svg>\';'
     + 'function esc(s){return String(s==null?"":s).replace(/[&<>"\']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[c];});}'
-    + 'function clkNow(){var n=new Date(),h=n.getHours(),m=String(n.getMinutes()).padStart(2,"0"),ap=h>=12?"pm":"am",h12=h%12||12;return{t:h12+":"+m+" "+ap,d:n.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})};}'
+    + 'function clkNow(){var n=new Date(),h=n.getHours(),m=String(n.getMinutes()).padStart(2,"0"),ap=h>=12?"PM":"AM",h12=h%12||12,wd=n.toLocaleDateString("es-MX",{weekday:"long"}),dm=n.toLocaleDateString("es-MX",{day:"numeric",month:"long"});return{hm:h12+":"+m,ap:ap,d:wd+" · "+dm};}'
     + 'function render(p){curState=p||curState;var c=clkNow();'
-    + 'var lg=p.logoImg?\'<img src="\'+esc(p.logoImg)+\'" alt="Logo">\':\'<span>\'+esc(p.logoEmoji||"🦷")+\'</span>\';'
+    + 'var lg=p.logoImg?\'<img src="\'+esc(p.logoImg)+\'" alt="Logo">\':CREST;'
     + 'var bg=p.heroImg?\'<div class="bg-photo" style="background-image:url(\\\'\'+esc(p.heroImg)+\'\\\')"></div>\':"";'
-    + 'var ck=p.showClock?\'<div class="clk"><div class="clk-t" id="ct">\'+esc(c.t)+\'</div><div class="clk-d" id="cd">\'+esc(c.d)+\'</div></div>\':"<div></div>";'
-    + 'var pls=(p.pills||[]).map(function(x){return\'<span class="pill"><span>\'+esc(x.icon)+\'</span><span>\'+esc(x.text)+\'</span></span>\';}).join("");'
-    + 'document.getElementById("app").innerHTML=\'<div class="stage theme-\'+esc(p.theme||"aurora")+\'" style="--brand:\'+esc(p.brandColor||"#0071e3")+\'">\'+bg+\'<div class="orb o1"></div><div class="orb o2"></div><div class="top"><div class="brand"><div class="logo">\'+lg+\'</div><div><div class="bname">\'+esc(p.clinicName)+\'</div>\'+(p.clinicSub?\'<div class="bsub">\'+esc(p.clinicSub)+\'</div>\':"")+\'</div></div>\'+ck+\'</div><div class="center"><div class="kicker">✦ \'+esc(p.kicker)+\'</div><div class="greet">\'+esc(p.greeting)+\'</div><div class="hero">\'+esc(p.heroTitle)+\'</div><div class="div"></div><div class="msg">\'+esc(p.subtitle)+\'</div></div><div class="bot">\'+pls+\'</div></div>\';'
-    + 'document.title="📺 "+(p.isStandby?p.clinicName:p.heroTitle)+" — "+p.clinicName;}'
+    + 'var ck=p.showClock?\'<div class="clk"><div class="clk-t"><span id="ct">\'+esc(c.hm)+\'</span><span class="clk-ap" id="cap">\'+esc(c.ap)+\'</span></div><div class="clk-d" id="cd">\'+esc(c.d)+\'</div></div>\':"<div></div>";'
+    + 'var cols=(p.cols&&p.cols.length)?p.cols.map(function(x){return\'<div class="mcol"><span class="mlbl">\'+esc(x.label)+\'</span><span class="mval">\'+esc(x.value)+\'</span></div>\';}).join(""):\'<span class="quiet">\'+esc(p.clinicName)+\'</span>\';'
+    + 'document.getElementById("app").innerHTML=\'<div class="stage theme-\'+esc(p.theme||"noir")+\'" style="--brand:\'+esc(p.brandColor||"#0071e3")+\'">\'+bg+\'<div class="frame"></div><div class="top"><div class="brand"><div class="logo">\'+lg+\'</div><div><div class="bname">\'+esc(p.clinicName)+\'</div>\'+(p.clinicSub?\'<div class="bsub">\'+esc(p.clinicSub)+\'</div>\':"")+\'</div></div>\'+ck+\'</div><div class="center"><div class="eyebrow"><span class="eline"></span><span class="kicker">\'+esc(p.kicker)+\'</span><span class="eline r"></span></div><div class="greet">\'+esc(p.greeting)+\'</div><div class="hero">\'+esc(p.heroTitle)+\'</div><div class="orn"><span class="dia"></span></div><div class="msg">\'+esc(p.subtitle)+\'</div></div><div class="bot">\'+cols+\'</div></div>\';'
+    + 'document.title=(p.isStandby?p.clinicName:p.heroTitle)+" — "+p.clinicName;}'
     + 'window.__applyDentalTVPayload=render;'
     + 'window.addEventListener("message",function(e){if(e&&e.data&&e.data.type==="TV_STATE_UPDATE"&&e.data.payload)render(e.data.payload);});'
     + 'try{var bc=new BroadcastChannel("' + TV_CHANNEL_NAME + '");bc.onmessage=function(e){if(e&&e.data&&e.data.type==="TV_STATE_UPDATE"&&e.data.payload)render(e.data.payload);};bc.postMessage({type:"TV_REQUEST_STATE"});}catch(err){}'
-    + 'setInterval(function(){var c=clkNow(),t=document.getElementById("ct"),d=document.getElementById("cd");if(t)t.textContent=c.t;if(d)d.textContent=c.d;},10000);'
+    + 'setInterval(function(){var c=clkNow(),t=document.getElementById("ct"),ap=document.getElementById("cap"),d=document.getElementById("cd");if(t)t.textContent=c.hm;if(ap)ap.textContent=c.ap;if(d)d.textContent=c.d;},10000);'
     + 'function toggleFS(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(function(){});}else{document.exitFullscreen().catch(function(){});}}'
     + 'document.addEventListener("dblclick",function(e){if(!e.target.closest("#hud"))toggleFS();});'
     + 'var idleT=null;function wake(){document.body.classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(function(){document.body.classList.add("idle");},2600);}'
