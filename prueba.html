@@ -9048,72 +9048,97 @@ html.dark .tv-conn-pill.live { color: #34d399; }
 }
 html.dark .tv-monitor-stand { background: linear-gradient(90deg, #27272a, #3f3f46, #27272a); }
 
-/* ══ ESCENARIO TV WIDESCREEN ASIMÉTRICO (HUMANO, LIMPIO, CERO LOOK IA) ══ */
+/* ══ ESCENARIO TV BENTO COHESIVO (BIENVENIDA + INSTAGRAM QR + GOOGLE MAPS 5★ QR) ══ */
 .tv-stage {
   position: relative; width: 100%; height: 100%; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: clamp(18px, 5.4%, 64px) clamp(22px, 6.2%, 84px);
+  display: flex; flex-direction: column;
+  gap: clamp(8px, 1.65cqi, 22px);
+  padding: clamp(12px, 2.7cqi, 36px) clamp(14px, 3.1cqi, 44px);
   font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   transition: background .45s ease, color .35s ease;
   container-type: inline-size;
   isolation: isolate;
 }
-/* 1. Grafito Studio (Oscuro Apple — Predeterminado) */
-.tv-stage.tv-theme-graphite, .tv-stage.tv-theme-noir, .tv-stage.tv-theme-aurora, .tv-stage.tv-theme-boutique {
-  background: linear-gradient(160deg, #17181c 0%, #101114 55%, #0c0d0f 100%);
-  color: #fafafa;
-  --tv-muted: #a1a1aa;
-  --tv-sub: #71717a;
-  --tv-surface: rgba(255, 255, 255, .045);
-  --tv-border: rgba(255, 255, 255, .09);
-  --tv-accent: #e4e4e7;
-  --tv-dot: #34d399;
-}
-/* 2. Marfil Editorial (Claro Apple / Galería) */
+/* 1. Perla Cálido (Marfil con contraste rico en tarjetas blancas) */
 .tv-stage.tv-theme-ivory, .tv-stage.tv-theme-travertino, .tv-stage.tv-theme-spa {
-  background: linear-gradient(160deg, #fbfbfa 0%, #f3f2ee 100%);
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255, 255, 255, .85) 0%, transparent 48%),
+    radial-gradient(circle at 88% 85%, rgba(245, 158, 11, .09) 0%, transparent 48%),
+    linear-gradient(145deg, #ede9e0 0%, #e3ddd2 100%);
   color: #18181b;
   --tv-muted: #52525b;
   --tv-sub: #71717a;
-  --tv-surface: #ffffff;
-  --tv-border: rgba(24, 24, 27, .08);
-  --tv-accent: #18181b;
+  --tv-card: rgba(255, 255, 255, .92);
+  --tv-card-solid: #ffffff;
+  --tv-inset: #f5f3ee;
+  --tv-border: rgba(24, 24, 27, .07);
+  --tv-shadow: 0 14px 36px rgba(28, 24, 18, .065);
+  --tv-accent: var(--tv-brand, #0071e3);
   --tv-dot: #10b981;
-  --tv-card-shadow: 0 18px 42px rgba(0, 0, 0, .055);
 }
-/* 3. Arena & Cacao (Consultorio Cálido Arquitectónico) */
-.tv-stage.tv-theme-sand {
-  background: linear-gradient(160deg, #f0ebe3 0%, #e5ddd1 100%);
-  color: #231d19;
-  --tv-muted: #65574c;
-  --tv-sub: #8a7b6e;
-  --tv-surface: rgba(255, 252, 247, .78);
-  --tv-border: rgba(35, 29, 25, .09);
-  --tv-accent: #8c5e3c;
-  --tv-dot: #8c5e3c;
-  --tv-card-shadow: 0 16px 38px rgba(35, 29, 25, .06);
+/* 2. Grafito Studio (Oscuro elegante con profundidad) */
+.tv-stage.tv-theme-graphite, .tv-stage.tv-theme-noir, .tv-stage.tv-theme-aurora, .tv-stage.tv-theme-boutique {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(56, 189, 248, .11) 0%, transparent 46%),
+    radial-gradient(circle at 88% 88%, rgba(245, 158, 11, .09) 0%, transparent 46%),
+    linear-gradient(155deg, #13161f 0%, #0c0e14 100%);
+  color: #f8fafc;
+  --tv-muted: #cbd5e1;
+  --tv-sub: #94a3b8;
+  --tv-card: rgba(25, 29, 40, .84);
+  --tv-card-solid: #191d28;
+  --tv-inset: rgba(255, 255, 255, .05);
+  --tv-border: rgba(255, 255, 255, .09);
+  --tv-shadow: 0 18px 44px rgba(0, 0, 0, .32);
+  --tv-accent: #38bdf8;
+  --tv-dot: #34d399;
 }
-/* 4. OLED Puro (Negro Cine Cero Brillo) */
+/* 3. Azul Clínica Sereno (Fresco, luminoso y odontológico) */
+.tv-stage.tv-theme-sky, .tv-stage.tv-theme-sand {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, .9) 0%, transparent 50%),
+    radial-gradient(circle at 88% 85%, rgba(14, 165, 233, .14) 0%, transparent 50%),
+    linear-gradient(145deg, #e4eef8 0%, #d6e4f2 100%);
+  color: #0f172a;
+  --tv-muted: #475569;
+  --tv-sub: #64748b;
+  --tv-card: rgba(255, 255, 255, .93);
+  --tv-card-solid: #ffffff;
+  --tv-inset: #f0f6fc;
+  --tv-border: rgba(15, 23, 42, .07);
+  --tv-shadow: 0 14px 36px rgba(15, 40, 80, .07);
+  --tv-accent: #0284c7;
+  --tv-dot: #0ea5e9;
+}
+/* 4. OLED Noche (Cero deslumbramiento) */
 .tv-stage.tv-theme-oled, .tv-stage.tv-theme-platino, .tv-stage.tv-theme-bosque, .tv-stage.tv-theme-zen {
-  background: #060608;
+  background: #050608;
   color: #f8fafc;
   --tv-muted: #94a3b8;
   --tv-sub: #64748b;
-  --tv-surface: rgba(255, 255, 255, .04);
+  --tv-card: #0e1015;
+  --tv-card-solid: #0e1015;
+  --tv-inset: rgba(255, 255, 255, .04);
   --tv-border: rgba(255, 255, 255, .08);
-  --tv-accent: #e2e8f0;
-  --tv-dot: #38bdf8;
+  --tv-shadow: none;
+  --tv-accent: #38bdf8;
+  --tv-dot: #34d399;
 }
 /* 5. Mi Consultorio (Portada + Color de Clínica) */
 .tv-stage.tv-theme-clinic {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--tv-brand, #0071e3) 22%, #111318) 0%, #0b0d11 70%);
+  background:
+    radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--tv-brand, #0071e3) 34%, transparent) 0%, transparent 55%),
+    linear-gradient(145deg, #10141d 0%, #090b10 100%);
   color: #ffffff;
-  --tv-muted: rgba(241, 245, 249, .78);
-  --tv-sub: rgba(241, 245, 249, .54);
-  --tv-surface: rgba(15, 18, 24, .62);
+  --tv-muted: rgba(241, 245, 249, .82);
+  --tv-sub: rgba(241, 245, 249, .58);
+  --tv-card: rgba(17, 21, 30, .76);
+  --tv-card-solid: #131722;
+  --tv-inset: rgba(255, 255, 255, .06);
   --tv-border: rgba(255, 255, 255, .13);
+  --tv-shadow: 0 18px 44px rgba(0, 0, 0, .35);
   --tv-accent: var(--tv-brand, #38bdf8);
-  --tv-dot: var(--tv-brand, #38bdf8);
+  --tv-dot: #34d399;
 }
 
 .tv-stage-bg-photo {
@@ -9122,150 +9147,230 @@ html.dark .tv-monitor-stand { background: linear-gradient(90deg, #27272a, #3f3f4
 }
 .tv-stage-bg-photo::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(10,12,16,.92) 0%, rgba(10,12,16,.76) 55%, rgba(10,12,16,.52) 100%);
+  background: linear-gradient(135deg, rgba(10,13,20,.84) 0%, rgba(10,13,20,.68) 100%);
+  backdrop-filter: blur(2px);
 }
-.tv-stage-top, .tv-stage-body, .tv-stage-bottom { position: relative; z-index: 2; }
+.tv-bento-top, .tv-bento-grid { position: relative; z-index: 2; }
 
-/* Header limpio */
-.tv-stage-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+/* Barra superior Bento unificada */
+.tv-bento-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: var(--tv-card); border: 1px solid var(--tv-border);
+  box-shadow: var(--tv-shadow);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-radius: clamp(12px, 1.8cqi, 22px);
+  padding: clamp(8px, 1.35cqi, 16px) clamp(12px, 2cqi, 26px);
 }
-.tv-brand-wrap { display: flex; align-items: center; gap: clamp(8px, 1.3cqi, 16px); min-width: 0; }
+.tv-brand-wrap { display: flex; align-items: center; gap: clamp(8px, 1.35cqi, 16px); min-width: 0; }
 .tv-brand-logo {
-  width: clamp(28px, 4.2cqi, 52px); height: clamp(28px, 4.2cqi, 52px); border-radius: 22%;
-  background: var(--tv-surface); border: 1px solid var(--tv-border);
+  width: clamp(30px, 4.3cqi, 54px); height: clamp(30px, 4.3cqi, 54px); border-radius: 24%;
+  background: var(--tv-inset); border: 1px solid var(--tv-border);
   display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,.06);
 }
-.tv-brand-logo.has-img { background: #ffffff; padding: 6%; }
+.tv-brand-logo.has-img { background: #ffffff; padding: 6%; border-color: rgba(0,0,0,.08); }
 .tv-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-.tv-brand-logo svg { width: 52%; height: 52%; stroke: currentColor; fill: none; stroke-width: 1.5; opacity: .85; }
+.tv-brand-logo svg { width: 54%; height: 54%; stroke: var(--tv-accent); fill: none; stroke-width: 1.7; }
 .tv-brand-name {
-  font-size: clamp(.68rem, 1.35cqi, 1.15rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.15;
+  font-size: clamp(.68rem, 1.4cqi, 1.2rem); font-weight: 750; letter-spacing: -.015em; line-height: 1.15;
 }
 .tv-brand-sub {
-  font-size: clamp(.52rem, .98cqi, .82rem); color: var(--tv-sub); font-weight: 500; margin-top: 1px;
+  font-size: clamp(.5rem, .96cqi, .82rem); color: var(--tv-sub); font-weight: 500; margin-top: 1px;
 }
-.tv-clock-wrap { text-align: right; flex-shrink: 0; }
+.tv-top-right { display: flex; align-items: center; gap: clamp(8px, 1.4cqi, 18px); flex-shrink: 0; }
+.tv-clock-pill {
+  display: flex; align-items: baseline; gap: clamp(6px, .9cqi, 11px);
+  background: var(--tv-inset); border: 1px solid var(--tv-border);
+  padding: clamp(5px, .8cqi, 10px) clamp(10px, 1.5cqi, 18px);
+  border-radius: 999px;
+}
 .tv-clock-time {
-  font-size: clamp(.78rem, 1.7cqi, 1.45rem); font-weight: 650; letter-spacing: -.02em;
-  line-height: 1.1; font-variant-numeric: tabular-nums;
+  font-size: clamp(.72rem, 1.48cqi, 1.28rem); font-weight: 750; letter-spacing: -.02em;
+  line-height: 1; font-variant-numeric: tabular-nums;
 }
 .tv-clock-date {
-  font-size: clamp(.5rem, .94cqi, .78rem); color: var(--tv-sub);
-  margin-top: 2px; font-weight: 500;
+  font-size: clamp(.48rem, .92cqi, .78rem); color: var(--tv-sub); font-weight: 500;
 }
 .tv-clock-date::first-letter { text-transform: uppercase; }
 
-/* Cuerpo principal asimétrico: Izquierda bienvenida humana · Derecha tarjeta Instagram/QR */
-.tv-stage-body {
-  margin: auto 0;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(18px, 5cqi, 72px);
-  align-items: center; width: 100%;
+/* Grid Bento Principal: Izquierda Tarjeta Bienvenida · Derecha Stack de QRs (IG + Google Maps) */
+.tv-bento-grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: 1.35fr 1fr;
+  gap: clamp(8px, 1.65cqi, 22px);
+  align-items: stretch;
   animation: tvSlideFade .5s cubic-bezier(.16,1,.3,1);
 }
-.tv-stage-body.no-social-card { grid-template-columns: minmax(0, 1fr); }
+.tv-bento-grid.no-side-stack { grid-template-columns: 1fr; }
 @keyframes tvSlideFade {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.tv-welcome-col { text-align: left; min-width: 0; max-width: 82cqi; }
-.tv-greeting-line {
-  font-size: clamp(.82rem, 2.05cqi, 1.75rem); font-weight: 500; color: var(--tv-muted);
-  letter-spacing: -.015em; line-height: 1.25; margin-bottom: clamp(2px, .4cqi, 6px);
-}
-.tv-patient-hero {
-  font-size: clamp(1.45rem, 5.1cqi, 4.6rem); font-weight: 750; letter-spacing: -.035em;
-  line-height: 1.04; margin: 0 0 clamp(8px, 1.8cqi, 22px);
-  text-wrap: balance;
-}
-.tv-message-line {
-  font-size: clamp(.64rem, 1.48cqi, 1.26rem); color: var(--tv-muted); font-weight: 400;
-  line-height: 1.55; letter-spacing: -.005em; max-width: 46ch; text-wrap: pretty;
-}
 
-/* Tarjeta lateral limpia de Instagram + QR */
-.tv-social-card {
-  background: var(--tv-surface); border: 1px solid var(--tv-border);
-  box-shadow: var(--tv-card-shadow, none);
+/* Tarjeta Izquierda: Bienvenida del Paciente */
+.tv-welcome-card {
+  position: relative; overflow: hidden;
+  background: var(--tv-card); border: 1px solid var(--tv-border);
+  box-shadow: var(--tv-shadow);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-radius: clamp(12px, 2cqi, 24px);
-  padding: clamp(10px, 1.9cqi, 24px);
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  width: clamp(108px, 20cqi, 240px); flex-shrink: 0;
+  border-radius: clamp(16px, 2.3cqi, 30px);
+  padding: clamp(14px, 3cqi, 40px) clamp(16px, 3.3cqi, 44px);
+  display: flex; flex-direction: column; justify-content: space-between;
 }
-.tv-social-card.is-preview-hint { opacity: .65; border-style: dashed; }
-.tv-qr-tile {
-  width: 100%; aspect-ratio: 1; background: #ffffff;
-  border-radius: clamp(8px, 1.2cqi, 15px);
-  padding: clamp(6px, 1cqi, 12px);
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: clamp(7px, 1.2cqi, 14px);
-  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+.tv-welcome-card::before {
+  content: ''; position: absolute; top: -25%; right: -15%; width: 55%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tv-accent) 12%, transparent) 0%, transparent 70%);
+  pointer-events: none;
 }
-.tv-qr-tile svg { width: 100%; height: 100%; display: block; }
-.tv-ig-badge {
-  display: inline-flex; align-items: center; gap: clamp(4px, .6cqi, 8px);
-  font-size: clamp(.56rem, 1.12cqi, .96rem); font-weight: 700; letter-spacing: -.01em;
-  max-width: 100%;
+.tv-watermark-ico {
+  position: absolute; right: -4%; bottom: -6%;
+  width: clamp(90px, 22cqi, 280px); height: clamp(90px, 22cqi, 280px);
+  opacity: .035; pointer-events: none; color: currentColor;
 }
-.tv-ig-badge span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tv-ig-ico {
-  width: clamp(12px, 1.55cqi, 20px); height: clamp(12px, 1.55cqi, 20px); flex-shrink: 0;
-  border-radius: 26%;
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-  color: #fff; display: inline-flex; align-items: center; justify-content: center;
-}
-.tv-ig-ico svg { width: 68%; height: 68%; stroke: #fff; fill: none; stroke-width: 2; }
-.tv-social-follow-lbl {
-  font-size: clamp(.45rem, .84cqi, .7rem); color: var(--tv-sub); font-weight: 500;
-  margin-top: 2px;
-}
-
-/* Pie limpio: contexto de cita a la izquierda + redes secundarias a la derecha */
-.tv-stage-bottom {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding-top: clamp(8px, 1.5cqi, 18px);
-  border-top: 1px solid var(--tv-border);
-}
-.tv-context-strip {
-  display: flex; align-items: center; gap: clamp(6px, 1.1cqi, 14px); flex-wrap: wrap;
-  font-size: clamp(.54rem, 1.08cqi, .92rem); color: var(--tv-muted); font-weight: 500;
+.tv-watermark-ico svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.1; }
+.tv-welcome-top-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+.tv-appt-pill {
+  display: inline-flex; align-items: center; gap: clamp(5px, .7cqi, 9px);
+  padding: clamp(4px, .6cqi, 8px) clamp(9px, 1.3cqi, 16px);
+  border-radius: 999px; background: var(--tv-inset); border: 1px solid var(--tv-border);
+  font-size: clamp(.48rem, .95cqi, .82rem); font-weight: 650; color: var(--tv-muted);
 }
 .tv-live-dot {
   width: clamp(5px, .65cqi, 8px); height: clamp(5px, .65cqi, 8px);
   border-radius: 50%; background: var(--tv-dot); flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tv-dot) 22%, transparent);
 }
-.tv-ctx-sep { opacity: .38; }
-.tv-ctx-strong { color: inherit; font-weight: 650; }
-.tv-socials-inline {
-  display: flex; align-items: center; gap: clamp(8px, 1.5cqi, 18px); flex-wrap: wrap;
-  font-size: clamp(.52rem, 1.02cqi, .86rem); color: var(--tv-muted); font-weight: 600;
+.tv-welcome-BodyCopy { margin: auto 0; padding: clamp(8px, 1.4cqi, 18px) 0; position: relative; z-index: 1; }
+.tv-greeting-line {
+  font-size: clamp(.76rem, 1.85cqi, 1.58rem); font-weight: 500; color: var(--tv-muted);
+  letter-spacing: -.01em; line-height: 1.25; margin-bottom: clamp(2px, .35cqi, 5px);
 }
-.tv-soc-item { display: inline-flex; align-items: center; gap: clamp(4px, .55cqi, 7px); }
-.tv-soc-item svg { width: clamp(10px, 1.25cqi, 16px); height: clamp(10px, 1.25cqi, 16px); stroke: currentColor; fill: none; stroke-width: 1.8; opacity: .85; }
+.tv-patient-hero {
+  font-size: clamp(1.4rem, 4.7cqi, 4.2rem); font-weight: 800; letter-spacing: -.035em;
+  line-height: 1.04; margin: 0 0 clamp(6px, 1.4cqi, 18px);
+  text-wrap: balance;
+}
+.tv-message-line {
+  font-size: clamp(.6rem, 1.34cqi, 1.15rem); color: var(--tv-muted); font-weight: 450;
+  line-height: 1.54; max-width: 44ch; text-wrap: pretty;
+}
 
-/* Overlay Pantalla Completa en la misma pestaña */
+/* Barra inferior integrada del Doctor dentro de la tarjeta de bienvenida */
+.tv-doc-bar {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: clamp(7px, 1.15cqi, 15px) clamp(10px, 1.5cqi, 20px);
+  border-radius: clamp(10px, 1.5cqi, 18px);
+  background: var(--tv-inset); border: 1px solid var(--tv-border);
+}
+.tv-doc-left { display: flex; align-items: center; gap: clamp(7px, 1.1cqi, 14px); min-width: 0; }
+.tv-doc-avatar {
+  width: clamp(24px, 3.2cqi, 42px); height: clamp(24px, 3.2cqi, 42px); border-radius: 50%;
+  background: color-mix(in srgb, var(--tv-accent) 16%, var(--tv-card-solid));
+  color: var(--tv-accent); border: 1px solid color-mix(in srgb, var(--tv-accent) 30%, transparent);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: clamp(.5rem, .95cqi, .82rem); font-weight: 800; letter-spacing: -.02em;
+}
+.tv-doc-name { font-size: clamp(.54rem, 1.05cqi, .9rem); font-weight: 700; line-height: 1.2; }
+.tv-doc-role { font-size: clamp(.46rem, .86cqi, .74rem); color: var(--tv-sub); font-weight: 500; }
+.tv-extra-socials { display: flex; align-items: center; gap: clamp(6px, 1cqi, 12px); flex-wrap: wrap; }
+.tv-mini-soc {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: clamp(.46rem, .88cqi, .76rem); font-weight: 650; color: var(--tv-muted);
+}
+.tv-mini-soc svg { width: clamp(9px, 1.1cqi, 14px); height: clamp(9px, 1.1cqi, 14px); stroke: currentColor; fill: none; stroke-width: 1.9; }
+
+/* Columna Derecha: Stack Bento de 2 Tarjetas Interactivas (Instagram + Google Maps 5★) */
+.tv-side-stack {
+  display: flex; flex-direction: column; gap: clamp(8px, 1.65cqi, 22px); min-height: 0;
+}
+.tv-action-card {
+  flex: 1; position: relative; overflow: hidden;
+  background: var(--tv-card); border: 1px solid var(--tv-border);
+  box-shadow: var(--tv-shadow);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-radius: clamp(16px, 2.3cqi, 28px);
+  padding: clamp(12px, 2.2cqi, 28px) clamp(14px, 2.4cqi, 30px);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: clamp(10px, 1.7cqi, 22px);
+}
+.tv-action-card.is-ig::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 0% 0%, rgba(225, 48, 108, .08) 0%, transparent 58%);
+}
+.tv-action-card.is-gmaps::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 0% 100%, rgba(245, 158, 11, .1) 0%, rgba(52, 168, 83, .05) 38%, transparent 65%);
+}
+.tv-action-card.is-preview-hint { border-style: dashed; opacity: .82; cursor: pointer; }
+.tv-act-info { flex: 1; min-width: 0; position: relative; z-index: 1; text-align: left; }
+.tv-act-tag {
+  display: inline-flex; align-items: center; gap: clamp(4px, .6cqi, 8px);
+  font-size: clamp(.46rem, .86cqi, .74rem); font-weight: 750;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--tv-sub);
+  margin-bottom: clamp(4px, .7cqi, 9px);
+}
+.tv-ig-ico {
+  width: clamp(13px, 1.6cqi, 21px); height: clamp(13px, 1.6cqi, 21px); flex-shrink: 0;
+  border-radius: 26%;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+}
+.tv-ig-ico svg { width: 66%; height: 66%; stroke: #fff; fill: none; stroke-width: 2; }
+.tv-gmaps-ico {
+  width: clamp(13px, 1.65cqi, 21px); height: clamp(13px, 1.65cqi, 21px); flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.tv-gmaps-ico svg { width: 100%; height: 100%; display: block; }
+.tv-stars-row {
+  display: inline-flex; align-items: center; gap: 2px;
+  color: #f59e0b; font-size: clamp(.58rem, 1.12cqi, .98rem); letter-spacing: 1px;
+  line-height: 1; margin-bottom: clamp(3px, .5cqi, 6px);
+}
+.tv-act-title {
+  font-size: clamp(.68rem, 1.48cqi, 1.28rem); font-weight: 800; letter-spacing: -.02em;
+  line-height: 1.18; margin-bottom: clamp(3px, .55cqi, 7px);
+  overflow: hidden; text-overflow: ellipsis;
+}
+.tv-act-desc {
+  font-size: clamp(.48rem, .96cqi, .82rem); color: var(--tv-muted); font-weight: 450;
+  line-height: 1.42; text-wrap: pretty;
+}
+.tv-qr-box {
+  position: relative; z-index: 1;
+  width: clamp(64px, 11.8cqi, 156px); aspect-ratio: 1; flex-shrink: 0;
+  background: #ffffff; border-radius: clamp(9px, 1.3cqi, 17px);
+  padding: clamp(5px, .85cqi, 11px);
+  border: 1px solid rgba(0, 0, 0, .07);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+  display: flex; align-items: center; justify-content: center;
+}
+.tv-side-stack.single-card .tv-qr-box { width: clamp(82px, 15.5cqi, 205px); }
+.tv-qr-box svg { width: 100%; height: 100%; display: block; }
+
+/* Overlay Pantalla Completa en la misma pestaña (HUD centrado abajo para no tapar el reloj) */
 #tv-fullscreen-overlay {
   display: none; position: fixed; inset: 0; z-index: 19500; background: #0c0d0f;
 }
 #tv-fullscreen-overlay.open { display: block; }
 #tv-fullscreen-overlay.tv-fs-idle { cursor: none; }
 #tv-fs-hud {
-  position: fixed; top: 20px; right: 24px; z-index: 19510;
-  display: flex; align-items: center; gap: 8px; padding: 8px 14px;
-  border-radius: 999px; background: rgba(18, 18, 22, .82); border: 1px solid rgba(255,255,255,.14);
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 19510;
+  display: flex; align-items: center; gap: 8px; padding: 8px 15px;
+  border-radius: 999px; background: rgba(18, 18, 22, .85); border: 1px solid rgba(255,255,255,.15);
   backdrop-filter: blur(18px); color: #fafafa; box-shadow: 0 14px 36px rgba(0,0,0,.45);
-  transition: opacity .35s ease, transform .35s ease;
+  transition: opacity .35s ease, transform .35s ease; white-space: nowrap;
 }
 #tv-fullscreen-overlay.tv-fs-idle #tv-fs-hud {
-  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  opacity: 0; transform: translate(-50%, 10px); pointer-events: none;
 }
 #tv-fs-hud select, #tv-fs-hud button {
-  background: rgba(255,255,255,.08); color: #fafafa; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.09); color: #fafafa; border: 1px solid rgba(255,255,255,.14);
   border-radius: 999px; padding: 6px 13px; font: inherit; font-size: .74rem; font-weight: 600; cursor: pointer;
 }
 #tv-fs-hud select option { background: #18181b; color: #fafafa; }
-#tv-fs-hud button:hover { background: rgba(255,255,255,.18); }
+#tv-fs-hud button:hover { background: rgba(255,255,255,.2); }
 </style>
 </head>
 <body>
@@ -11408,18 +11513,27 @@ html.dark .tv-monitor-stand { background: linear-gradient(90deg, #27272a, #3f3f4
             <div id="tv-appt-list" class="tv-appt-list"></div>
           </div>
 
-          <!-- 2. Tus redes sociales en pantalla (Instagram + QR + TikTok/FB) -->
+          <!-- 2. Tus redes sociales y reseñas de Google Maps en la TV -->
           <div class="tv-card">
             <div class="tv-card-hd">
-              <div class="tv-card-title">Tus redes sociales en la TV</div>
-              <label style="font-size:.7rem;font-weight:600;color:var(--ink-3);display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-                <input type="checkbox" id="tv-tog-qr" onchange="tvToggleOpt('showIGQR',this.checked)" style="accent-color:var(--blue)"> QR de Instagram
-              </label>
+              <div class="tv-card-title">Redes y reseñas en Google Maps</div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <label style="font-size:.68rem;font-weight:650;color:var(--ink-3);display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+                  <input type="checkbox" id="tv-tog-qr" onchange="tvToggleOpt('showIGQR',this.checked)" style="accent-color:var(--blue)"> QR IG
+                </label>
+                <label style="font-size:.68rem;font-weight:650;color:var(--ink-3);display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+                  <input type="checkbox" id="tv-tog-gmaps-qr" onchange="tvToggleOpt('showMapsQR',this.checked)" style="accent-color:var(--blue)"> QR Maps 5★
+                </label>
+              </div>
             </div>
             <div class="tv-social-inputs">
               <div class="tv-social-field" title="Tu usuario de Instagram (genera tarjeta y código QR automático en la TV)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                 <input type="text" id="tv-ig-input" placeholder="Instagram: @tu_consultorio" oninput="tvUpdateSocials()" autocomplete="off">
+              </div>
+              <div class="tv-social-field" title="Pega el enlace de tu consultorio en Google Maps (o escribe el nombre + ciudad de tu clínica para el QR de reseñas)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <input type="text" id="tv-gmaps-input" placeholder="Google Maps: pega tu link de reseñas (ej. maps.app.goo.gl/…)" oninput="tvUpdateSocials()" autocomplete="off">
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
                 <div class="tv-social-field" title="TikTok opcional">
@@ -11481,17 +11595,17 @@ html.dark .tv-monitor-stand { background: linear-gradient(90deg, #27272a, #3f3f4
               <div class="tv-card-title">Fondo de pantalla y datos</div>
             </div>
             <div class="tv-theme-grid" id="tv-theme-grid">
-              <button type="button" class="tv-theme-btn active" data-theme="graphite" onclick="tvSetTheme('graphite')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#18191d,#101114)"></span>
+              <button type="button" class="tv-theme-btn active" data-theme="ivory" onclick="tvSetTheme('ivory')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#ffffff 48%,#e5dfd3 100%)"></span>
+                <span class="tv-theme-lbl">Perla</span>
+              </button>
+              <button type="button" class="tv-theme-btn" data-theme="sky" onclick="tvSetTheme('sky')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#ffffff 45%,#cfe1f5 100%)"></span>
+                <span class="tv-theme-lbl">Azul Clínica</span>
+              </button>
+              <button type="button" class="tv-theme-btn" data-theme="graphite" onclick="tvSetTheme('graphite')">
+                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#191d28,#0c0e14)"></span>
                 <span class="tv-theme-lbl">Grafito</span>
-              </button>
-              <button type="button" class="tv-theme-btn" data-theme="ivory" onclick="tvSetTheme('ivory')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#fbfbfa,#eae8e3)"></span>
-                <span class="tv-theme-lbl">Marfil</span>
-              </button>
-              <button type="button" class="tv-theme-btn" data-theme="sand" onclick="tvSetTheme('sand')">
-                <span class="tv-theme-swatch" style="background:linear-gradient(135deg,#f0ebe3,#dfd5c7)"></span>
-                <span class="tv-theme-lbl">Arena</span>
               </button>
               <button type="button" class="tv-theme-btn" data-theme="oled" onclick="tvSetTheme('oled')">
                 <span class="tv-theme-swatch" style="background:#050608"></span>
@@ -18450,12 +18564,12 @@ function loadSettings() {
   if (!cfg.currency) cfg.currency = 'MXN';
   if (!cfg.countryCode) cfg.countryCode = '52';
   // Ensure COFEPRIS fields exist and unify legacy contact aliases
-  ['cedula','cedula2','rfc','direccion','telefono','correo','institucion','ssa','instagram','tiktok','facebook'].forEach(function(f){
+  ['cedula','cedula2','rfc','direccion','telefono','correo','institucion','ssa','instagram','tiktok','facebook','googleMaps'].forEach(function(f){
     if (cfg[f] === undefined) cfg[f] = '';
   });
   var vault = readClinicIdentityVault();
   if (vault) {
-    ['name','sub','city','direccion','telefono','correo','cedula','cedula2','institucion','rfc','ssa','instagram','tiktok','facebook'].forEach(function(k) {
+    ['name','sub','city','direccion','telefono','correo','cedula','cedula2','institucion','rfc','ssa','instagram','tiktok','facebook','googleMaps'].forEach(function(k) {
       if (!cfg[k] && vault[k]) cfg[k] = vault[k];
     });
   }
@@ -18673,7 +18787,8 @@ function writeClinicIdentityVault() {
       ssa: cfg.ssa || '',
       instagram: cfg.instagram || '',
       tiktok: cfg.tiktok || '',
-      facebook: cfg.facebook || ''
+      facebook: cfg.facebook || '',
+      googleMaps: cfg.googleMaps || ''
     };
     appStorage.setItem(CLINIC_IDENTITY_VAULT_KEY, JSON.stringify(snap));
     appStorage.setItem('dental_clinic_phone_v1', snap.telefono);
@@ -18696,7 +18811,7 @@ function commitSettingsIdentityFields(persistToDrive) {
   var cVal = readVal('cfg-city');
   if (cVal !== null && cVal !== (cfg.city || '')) { cfg.city = cVal; changed = true; }
 
-  ['cedula','cedula2','rfc','direccion','telefono','correo','institucion','ssa','instagram','tiktok','facebook'].forEach(function(f) {
+  ['cedula','cedula2','rfc','direccion','telefono','correo','institucion','ssa','instagram','tiktok','facebook','googleMaps'].forEach(function(f) {
     var v = readVal('cfg-' + f);
     if (v !== null && v !== String(cfg[f] || '')) {
       cfg[f] = v;
@@ -18780,7 +18895,7 @@ function openSettings() {
   var ccEl = document.getElementById('cfg-country-code');
   if (ccEl) ccEl.value = (cfg.countryCode || '52').replace(/[^0-9]/g,'');
   // COFEPRIS & social fields
-  ['cedula','cedula2','rfc','direccion','telefono','correo','institucion','ssa','instagram','tiktok','facebook'].forEach(function(f) {
+  ['cedula','cedula2','rfc','direccion','telefono','correo','institucion','ssa','instagram','tiktok','facebook','googleMaps'].forEach(function(f) {
     var el = document.getElementById('cfg-'+f);
     if (el) el.value = cfg[f] || vault[f] || '';
   });
@@ -32999,6 +33114,10 @@ window.addEventListener('resize', function() {
           <label>Facebook / Sitio web</label>
           <input type="text" id="cfg-facebook" placeholder="Consultorio o sitio web (opcional)" oninput="scheduleSettingsAutoSave();if(typeof refreshTVWelcomeIfActive==='function')setTimeout(refreshTVWelcomeIfActive,600)">
         </div>
+        <div class="settings-row">
+          <label>Google Maps (reseñas)</label>
+          <input type="text" id="cfg-googleMaps" placeholder="https://maps.app.goo.gl/… (para QR de opiniones)" oninput="scheduleSettingsAutoSave();if(typeof refreshTVWelcomeIfActive==='function')setTimeout(refreshTVWelcomeIfActive,600)">
+        </div>
       </div>
 
       <!-- COFEPRIS / Datos legales -->
@@ -38108,13 +38227,14 @@ function restoreDriveRecoverySnapshot(idx) {
 // ══════════════════════════════════════════════════════════
 var TV_CFG_KEY = 'dental_tv_welcome_cfg_v3';
 var TV_CHANNEL_NAME = 'dental_tv_hdmi_v1';
-var TV_THEMES_ORDER = ['graphite', 'ivory', 'sand', 'oled', 'clinic'];
-var TV_THEME_ALIASES = { noir: 'graphite', aurora: 'graphite', boutique: 'graphite', travertino: 'ivory', spa: 'ivory', platino: 'oled', bosque: 'oled', zen: 'oled' };
+var TV_THEMES_ORDER = ['ivory', 'sky', 'graphite', 'oled', 'clinic'];
+var TV_THEME_ALIASES = { noir: 'graphite', aurora: 'graphite', boutique: 'graphite', travertino: 'ivory', spa: 'ivory', sand: 'sky', platino: 'oled', bosque: 'oled', zen: 'oled' };
 
 var TV_TOOTH_MARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.6c-2.2 0-3.7 1.8-3.7 4.2 0 2.1.9 3.6 1.5 5.4.5 1.6.8 4.2 1.9 4.2.9 0 1.3-1.9 2.1-3.3.5-.8 1.2-1.2 2-1.2s1.5.4 2 1.2c.8 1.4 1.2 3.3 2.1 3.3 1.1 0 1.4-2.6 1.9-4.2.6-1.8 1.5-3.3 1.5-5.4 0-2.4-1.5-4.2-3.7-4.2-1.5 0-2.6.8-3.8.8s-2.3-.8-3.8-.8Z"/></svg>';
 var TV_IG_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>';
 var TV_TT_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>';
 var TV_FB_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>';
+var TV_GMAPS_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-6.1 3.56l3.28 2.55A3.9 3.9 0 0 1 12 6.1c1.04 0 1.98.4 2.68 1.05l2.6-2.55A6.96 6.96 0 0 0 12 2z"/><path fill="#4285F4" d="M17.28 4.6l-2.6 2.55c.75.7 1.22 1.7 1.22 2.85 0 1.1-.45 2.1-1.18 2.82L17.9 15.3c.72-1.7 1.1-3.44 1.1-5.3 0-2.06-.65-3.95-1.72-5.4z"/><path fill="#FBBC05" d="M5.9 5.56A6.96 6.96 0 0 0 5 9.5c0 2.04.88 4.1 2.25 6.02l3.48-2.9A3.88 3.88 0 0 1 8.1 9.5c0-.5.1-.97.28-1.4L5.9 5.56z"/><path fill="#34A853" d="M12 22s4.35-3.82 5.9-6.7l-3.18-2.48a3.9 3.9 0 0 1-3.99.8L7.25 15.52C8.92 18.02 12 22 12 22z"/></svg>';
 
 var TV_PRESETS = {
   warm:      { msgF: 'Qué gusto recibirte hoy en consulta. Queremos que te sientas como en casa; si durante tu cita necesitas una pausa o tienes cualquier duda, dínoslo con toda confianza.',
@@ -38155,7 +38275,7 @@ function _tvNorm(s) {
 function loadTVConfig() {
   if (_tvCfg) return _tvCfg;
   var defaults = {
-    theme: 'graphite',
+    theme: 'ivory',
     nameMode: 'full',
     preset: 'warm',
     greetingOverride: '',
@@ -38166,11 +38286,13 @@ function loadTVConfig() {
     showProc: false,
     showSocials: true,
     showIGQR: true,
+    showMapsQR: true,
     autoInProgress: true,
     unitFilter: '',
     instagram: '',
     tiktok: '',
-    facebook: ''
+    facebook: '',
+    googleMaps: ''
   };
   try {
     var raw = appStorage.getItem(TV_CFG_KEY);
@@ -38184,15 +38306,13 @@ function loadTVConfig() {
     }
   } catch (e) {}
   if (typeof cfg !== 'undefined') {
-    if (cfg.instagram) defaults.instagram = cfg.instagram;
-    else if (defaults.instagram) cfg.instagram = defaults.instagram;
-    if (cfg.tiktok) defaults.tiktok = cfg.tiktok;
-    else if (defaults.tiktok) cfg.tiktok = defaults.tiktok;
-    if (cfg.facebook) defaults.facebook = cfg.facebook;
-    else if (defaults.facebook) cfg.facebook = defaults.facebook;
+    ['instagram', 'tiktok', 'facebook', 'googleMaps'].forEach(function(k) {
+      if (cfg[k]) defaults[k] = cfg[k];
+      else if (defaults[k]) cfg[k] = defaults[k];
+    });
   }
   if (TV_THEME_ALIASES[defaults.theme]) defaults.theme = TV_THEME_ALIASES[defaults.theme];
-  if (TV_THEMES_ORDER.indexOf(defaults.theme) === -1) defaults.theme = 'graphite';
+  if (TV_THEMES_ORDER.indexOf(defaults.theme) === -1) defaults.theme = 'ivory';
   _tvCfg = defaults;
   return _tvCfg;
 }
@@ -38337,10 +38457,42 @@ function _tvMakeQrSvg(url) {
   }
 }
 
+function _tvSmartTitleCase(str) {
+  var s = String(str || '').trim().replace(/\s+/g, ' ');
+  if (!s) return '';
+  var lowerWords = ['de', 'del', 'la', 'las', 'los', 'y', 'e'];
+  return s.split(' ').map(function(w, idx) {
+    if (w === w.toLowerCase()) {
+      if (idx > 0 && lowerWords.indexOf(w) !== -1) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }
+    return w;
+  }).join(' ');
+}
+
+function _tvDoctorInitials(name) {
+  var clean = String(name || '').replace(/^(dr\.?|dra\.?|doctor|doctora)\s+/i, '').trim();
+  if (!clean) return 'DR';
+  var parts = clean.split(/\s+/);
+  return ((parts[0] ? parts[0].charAt(0) : '') + (parts[1] ? parts[1].charAt(0) : '')).toUpperCase() || 'DR';
+}
+
+function _tvResolveGoogleMapsUrl(rawMaps, clinicName, clinicCity) {
+  var s = String(rawMaps || '').trim();
+  if (s) {
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^(maps\.app\.goo\.gl|goo\.gl\/maps|g\.page|www\.google\.|google\.)/i.test(s)) return 'https://' + s;
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s);
+  }
+  var fallbackQuery = String((clinicName || 'Consultorio Dental') + (clinicCity ? ' ' + clinicCity : '')).trim();
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fallbackQuery);
+}
+
 function buildTVDisplayPayload() {
   var c = loadTVConfig();
   var clinicName = (typeof cfg !== 'undefined' && cfg.name) ? cfg.name : 'Consultorio Dental';
   var clinicSub  = (typeof cfg !== 'undefined' && cfg.sub) ? cfg.sub : '';
+  var clinicCity = (typeof cfg !== 'undefined' && cfg.city) ? cfg.city : '';
   var brandColor = (typeof cfg !== 'undefined' && cfg.color) ? cfg.color : '#0071e3';
   var logoImg    = (typeof cfg !== 'undefined' && cfg.logoImageUrl) ? cfg.logoImageUrl : '';
   var heroImg    = (typeof cfg !== 'undefined' && cfg.heroImageUrl) ? cfg.heroImageUrl : '';
@@ -38348,16 +38500,20 @@ function buildTVDisplayPayload() {
   var rawIg = (typeof cfg !== 'undefined' && cfg.instagram !== undefined && cfg.instagram !== '') ? cfg.instagram : (c.instagram || '');
   var rawTt = (typeof cfg !== 'undefined' && cfg.tiktok !== undefined && cfg.tiktok !== '') ? cfg.tiktok : (c.tiktok || '');
   var rawFb = (typeof cfg !== 'undefined' && cfg.facebook !== undefined && cfg.facebook !== '') ? cfg.facebook : (c.facebook || '');
+  var rawGm = (typeof cfg !== 'undefined' && cfg.googleMaps !== undefined && cfg.googleMaps !== '') ? cfg.googleMaps : (c.googleMaps || '');
 
   var igInfo = _tvParseInstagram(rawIg);
   var ttClean = _tvFormatHandle(rawTt);
   var fbClean = _tvFormatHandle(rawFb);
+  var gmapsUrl = _tvResolveGoogleMapsUrl(rawGm, clinicName, clinicCity);
+
   var qrSvg = (c.showSocials && c.showIGQR && igInfo.url) ? _tvMakeQrSvg(igInfo.url) : '';
+  var gmapsQrSvg = (c.showMapsQR !== false && gmapsUrl) ? _tvMakeQrSvg(gmapsUrl) : '';
 
   var activeDocObj = (typeof _activeDoctor !== 'undefined' && _activeDoctor)
     ? _activeDoctor
     : (typeof loadActiveDoctor === 'function' ? loadActiveDoctor() : null);
-  var defaultDoctor = (activeDocObj && activeDocObj.name) ? activeDocObj.name : '';
+  var defaultDoctor = (activeDocObj && activeDocObj.name) ? activeDocObj.name : clinicName;
 
   var appt = null;
   var patient = null;
@@ -38401,6 +38557,7 @@ function buildTVDisplayPayload() {
     unitName = c.unitFilter || '';
   }
 
+  fullName = _tvSmartTitleCase(fullName);
   var isStandby = (_tvRuntime.mode === 'standby' || !fullName);
   var displayPatName = isStandby
     ? clinicName
@@ -38415,9 +38572,9 @@ function buildTVDisplayPayload() {
   if (isStandby) {
     autoGreeting = 'Bienvenido a consulta en';
   } else if (c.preset === 'bday' || isBday) {
-    autoGreeting = '¡Feliz cumpleaños!';
+    autoGreeting = '¡Muchas felicidades hoy en tu día!';
   } else if (c.preset === 'kids') {
-    autoGreeting = 'Hola, qué gusto verte,';
+    autoGreeting = 'Hola, qué alegría verte,';
   } else {
     autoGreeting = gender === 'F' ? 'Bienvenida a tu consulta,' : (gender === 'M' ? 'Bienvenido a tu consulta,' : 'Qué gusto recibirte hoy,');
   }
@@ -38430,17 +38587,18 @@ function buildTVDisplayPayload() {
     ? (clinicSub || 'Qué gusto recibirte hoy con nosotros. Queremos que te sientas como en casa durante toda tu visita.')
     : (String(c.customSubtitle || '').trim() || presetMsg);
 
-  var ctxItems = [];
-  if (c.showDoctor && doctorName) ctxItems.push({ strong: true, text: 'Te atiende ' + doctorName });
-  if (c.showUnit && unitName) ctxItems.push({ strong: false, text: unitName });
-  if (!isStandby && timeLabel) ctxItems.push({ strong: false, text: timeLabel });
-  if (!isStandby && c.showProc && procLabel) ctxItems.push({ strong: false, text: procLabel });
+  var pillParts = [];
+  if (!isStandby && timeLabel) pillParts.push('Cita ' + timeLabel);
+  else if (isStandby) pillParts.push('Bienvenida a consulta');
+  else pillParts.push('Consulta del día');
+  if (c.showUnit && unitName) pillParts.push(unitName);
+  if (!isStandby && c.showProc && procLabel) pillParts.push(procLabel);
 
   var clk = _tvClockStrings();
 
   return {
     ts: Date.now(),
-    theme: c.theme || 'graphite',
+    theme: c.theme || 'ivory',
     brandColor: brandColor,
     clinicName: clinicName,
     clinicSub: clinicSub,
@@ -38450,14 +38608,21 @@ function buildTVDisplayPayload() {
     clockTime: clk.time,
     clockDate: clk.date,
     isStandby: isStandby,
+    topPillText: pillParts.join(' · '),
     greeting: greetingLine,
     heroTitle: displayPatName,
     subtitle: subtitleLine,
-    ctxItems: ctxItems,
-    showSocials: !!c.showSocials,
-    showIGQR: !!c.showIGQR,
+    showDoctor: !!c.showDoctor,
+    doctorName: doctorName,
+    doctorInitials: _tvDoctorInitials(doctorName),
+    doctorRole: clinicSub || 'Atención odontológica personalizada',
+    showSocials: c.showSocials !== false,
+    showIGQR: c.showIGQR !== false,
+    showMapsQR: c.showMapsQR !== false,
+    hasCustomMaps: !!String(rawGm || '').trim(),
     igHandle: igInfo.handle,
     qrSvg: qrSvg,
+    gmapsQrSvg: gmapsQrSvg,
     tiktok: ttClean,
     facebook: fbClean
   };
@@ -38473,47 +38638,72 @@ function renderTVStageHTML(payload, isEditorPreview) {
     ? '<div class="tv-stage-bg-photo" style="background-image:url(\'' + escapeHTML(p.heroImg) + '\')"></div>'
     : '';
   var clockHtml = p.showClock
-    ? '<div class="tv-clock-wrap"><div class="tv-clock-time" data-tv-clock-time>' + escapeHTML(p.clockTime) + '</div><div class="tv-clock-date" data-tv-clock-date>' + escapeHTML(p.clockDate) + '</div></div>'
-    : '<div></div>';
+    ? '<div class="tv-top-right"><div class="tv-clock-pill"><span class="tv-clock-time" data-tv-clock-time>' + escapeHTML(p.clockTime) + '</span><span class="tv-clock-date" data-tv-clock-date>' + escapeHTML(p.clockDate) + '</span></div></div>'
+    : '';
 
-  // Tarjeta lateral de Instagram con QR (si showIGQR está activo)
-  var socialCardHtml = '';
-  if (p.showSocials && p.igHandle && p.showIGQR) {
-    socialCardHtml = '<aside class="tv-social-card">'
-      + (p.qrSvg ? '<div class="tv-qr-tile">' + p.qrSvg + '</div>' : '')
-      + '<div class="tv-ig-badge"><span class="tv-ig-ico">' + TV_IG_ICON_SVG + '</span><span>' + escapeHTML(p.igHandle) + '</span></div>'
-      + '<div class="tv-social-follow-lbl">Síguenos en Instagram</div>'
-      + '</aside>';
-  } else if (isEditorPreview && p.showSocials && !p.igHandle) {
-    socialCardHtml = '<aside class="tv-social-card is-preview-hint" onclick="var i=document.getElementById(\'tv-ig-input\');if(i)i.focus();" style="cursor:pointer" title="Haz clic para escribir tu Instagram">'
-      + '<div class="tv-ig-badge"><span class="tv-ig-ico">' + TV_IG_ICON_SVG + '</span><span>@tu_instagram</span></div>'
-      + '<div class="tv-social-follow-lbl" style="margin-top:5px">Escribe tu IG a la izquierda para mostrar tu red y código QR aquí</div>'
-      + '</aside>';
-  }
-
-  // Barra inferior: contexto clínico + otras redes (o IG inline si desactivaron QR)
-  var ctxHtml = '';
-  if (p.ctxItems && p.ctxItems.length) {
-    ctxHtml = '<div class="tv-context-strip"><span class="tv-live-dot"></span>'
-      + p.ctxItems.map(function(it) {
-          return '<span class="' + (it.strong ? 'tv-ctx-strong' : '') + '">' + escapeHTML(it.text) + '</span>';
-        }).join('<span class="tv-ctx-sep">·</span>')
-      + '</div>';
-  } else {
-    ctxHtml = '<div class="tv-context-strip"><span class="tv-live-dot"></span><span>' + escapeHTML(p.clinicName) + '</span></div>';
-  }
-
-  var inlineSocs = [];
+  // Redes secundarias dentro de la tarjeta de bienvenida
+  var extraSocs = [];
   if (p.showSocials) {
-    if (p.igHandle && !p.showIGQR) inlineSocs.push('<span class="tv-soc-item"><span class="tv-ig-ico">' + TV_IG_ICON_SVG + '</span><span>' + escapeHTML(p.igHandle) + '</span></span>');
-    if (p.tiktok) inlineSocs.push('<span class="tv-soc-item">' + TV_TT_ICON_SVG + '<span>' + escapeHTML(p.tiktok) + '</span></span>');
-    if (p.facebook) inlineSocs.push('<span class="tv-soc-item">' + TV_FB_ICON_SVG + '<span>' + escapeHTML(p.facebook) + '</span></span>');
+    if (p.igHandle && !p.showIGQR) extraSocs.push('<span class="tv-mini-soc"><span class="tv-ig-ico">' + TV_IG_ICON_SVG + '</span><span>' + escapeHTML(p.igHandle) + '</span></span>');
+    if (p.tiktok) extraSocs.push('<span class="tv-mini-soc">' + TV_TT_ICON_SVG + '<span>' + escapeHTML(p.tiktok) + '</span></span>');
+    if (p.facebook) extraSocs.push('<span class="tv-mini-soc">' + TV_FB_ICON_SVG + '<span>' + escapeHTML(p.facebook) + '</span></span>');
   }
-  var inlineSocHtml = inlineSocs.length ? '<div class="tv-socials-inline">' + inlineSocs.join('') + '</div>' : '';
+  var extraSocsHtml = extraSocs.length ? '<div class="tv-extra-socials">' + extraSocs.join('') + '</div>' : '';
+
+  var docBarHtml = '';
+  if (p.showDoctor && p.doctorName) {
+    var docDisplay = /^dr\.?|^dra\.?/i.test(p.doctorName) ? p.doctorName : p.doctorName;
+    docBarHtml = '<div class="tv-doc-bar">'
+      + '<div class="tv-doc-left">'
+      +   '<div class="tv-doc-avatar">' + escapeHTML(p.doctorInitials) + '</div>'
+      +   '<div><div class="tv-doc-name">Te atiende ' + escapeHTML(docDisplay) + '</div><div class="tv-doc-role">' + escapeHTML(p.doctorRole) + '</div></div>'
+      + '</div>'
+      + extraSocsHtml
+      + '</div>';
+  } else if (extraSocsHtml) {
+    docBarHtml = '<div class="tv-doc-bar"><div></div>' + extraSocsHtml + '</div>';
+  }
+
+  // Tarjetas derechas: 1) Instagram QR  2) Google Maps 5★ QR
+  var sideCards = [];
+  if (p.showSocials && p.showIGQR && p.igHandle) {
+    sideCards.push('<div class="tv-action-card is-ig">'
+      + '<div class="tv-act-info">'
+      +   '<div class="tv-act-tag"><span class="tv-ig-ico">' + TV_IG_ICON_SVG + '</span><span>Síguenos en Instagram</span></div>'
+      +   '<div class="tv-act-title">' + escapeHTML(p.igHandle) + '</div>'
+      +   '<div class="tv-act-desc">Escanea con tu cámara para ver casos reales, tips y sonrisas.</div>'
+      + '</div>'
+      + (p.qrSvg ? '<div class="tv-qr-box">' + p.qrSvg + '</div>' : '')
+      + '</div>');
+  } else if (isEditorPreview && p.showSocials && p.showIGQR && !p.igHandle) {
+    sideCards.push('<div class="tv-action-card is-ig is-preview-hint" onclick="var i=document.getElementById(\'tv-ig-input\');if(i)i.focus();" title="Haz clic para escribir tu Instagram">'
+      + '<div class="tv-act-info">'
+      +   '<div class="tv-act-tag"><span class="tv-ig-ico">' + TV_IG_ICON_SVG + '</span><span>Instagram</span></div>'
+      +   '<div class="tv-act-title">@tu_consultorio</div>'
+      +   '<div class="tv-act-desc">Escribe tu usuario a la izquierda para activar tu tarjeta y código QR.</div>'
+      + '</div>'
+      + '</div>');
+  }
+
+  if (p.showMapsQR) {
+    sideCards.push('<div class="tv-action-card is-gmaps"' + (isEditorPreview && !p.hasCustomMaps ? ' onclick="var g=document.getElementById(\'tv-gmaps-input\');if(g)g.focus();" style="cursor:pointer" title="Pega tu enlace exacto de reseñas de Google Maps a la izquierda"' : '') + '>'
+      + '<div class="tv-act-info">'
+      +   '<div class="tv-act-tag"><span class="tv-gmaps-ico">' + TV_GMAPS_ICON_SVG + '</span><span>Google Maps</span></div>'
+      +   '<div class="tv-stars-row" aria-label="5 estrellas">★★★★★</div>'
+      +   '<div class="tv-act-title">Déjanos tu opinión en Google</div>'
+      +   '<div class="tv-act-desc">¿Te gustó nuestra atención? Escanea el código y regálanos tu reseña.</div>'
+      + '</div>'
+      + (p.gmapsQrSvg ? '<div class="tv-qr-box">' + p.gmapsQrSvg + '</div>' : '')
+      + '</div>');
+  }
+
+  var sideStackHtml = sideCards.length
+    ? '<aside class="tv-side-stack' + (sideCards.length === 1 ? ' single-card' : '') + '">' + sideCards.join('') + '</aside>'
+    : '';
 
   return '<div class="tv-stage tv-theme-' + escapeHTML(p.theme) + '" style="--tv-brand:' + escapeHTML(p.brandColor) + '">'
     + bgPhoto
-    + '<div class="tv-stage-top">'
+    + '<header class="tv-bento-top">'
     +   '<div class="tv-brand-wrap">'
     +     '<div class="' + logoCls + '">' + logoInner + '</div>'
     +     '<div><div class="tv-brand-name">' + escapeHTML(p.clinicName) + '</div>'
@@ -38521,16 +38711,20 @@ function renderTVStageHTML(payload, isEditorPreview) {
     +     '</div>'
     +   '</div>'
     +   clockHtml
+    + '</header>'
+    + '<div class="tv-bento-grid' + (sideStackHtml ? '' : ' no-side-stack') + '">'
+    +   '<section class="tv-welcome-card">'
+    +     '<div class="tv-watermark-ico" aria-hidden="true">' + TV_TOOTH_MARK_SVG + '</div>'
+    +     '<div class="tv-welcome-top-row"><span class="tv-appt-pill"><span class="tv-live-dot"></span><span>' + escapeHTML(p.topPillText) + '</span></span></div>'
+    +     '<div class="tv-welcome-BodyCopy">'
+    +       '<div class="tv-greeting-line">' + escapeHTML(p.greeting) + '</div>'
+    +       '<div class="tv-patient-hero">' + escapeHTML(p.heroTitle) + '</div>'
+    +       '<div class="tv-message-line">' + escapeHTML(p.subtitle) + '</div>'
+    +     '</div>'
+    +     docBarHtml
+    +   '</section>'
+    +   sideStackHtml
     + '</div>'
-    + '<div class="tv-stage-body' + (socialCardHtml ? '' : ' no-social-card') + '">'
-    +   '<div class="tv-welcome-col">'
-    +     '<div class="tv-greeting-line">' + escapeHTML(p.greeting) + '</div>'
-    +     '<div class="tv-patient-hero">' + escapeHTML(p.heroTitle) + '</div>'
-    +     '<div class="tv-message-line">' + escapeHTML(p.subtitle) + '</div>'
-    +   '</div>'
-    +   socialCardHtml
-    + '</div>'
-    + '<div class="tv-stage-bottom">' + ctxHtml + inlineSocHtml + '</div>'
     + '</div>';
 }
 
@@ -38664,12 +38858,15 @@ function renderTVWelcomePage() {
   var igIn = document.getElementById('tv-ig-input');
   var ttIn = document.getElementById('tv-tt-input');
   var fbIn = document.getElementById('tv-fb-input');
+  var gmIn = document.getElementById('tv-gmaps-input');
   var valIg = (typeof cfg !== 'undefined' && cfg.instagram) ? cfg.instagram : (c.instagram || '');
   var valTt = (typeof cfg !== 'undefined' && cfg.tiktok) ? cfg.tiktok : (c.tiktok || '');
   var valFb = (typeof cfg !== 'undefined' && cfg.facebook) ? cfg.facebook : (c.facebook || '');
+  var valGm = (typeof cfg !== 'undefined' && cfg.googleMaps) ? cfg.googleMaps : (c.googleMaps || '');
   if (igIn && document.activeElement !== igIn) igIn.value = valIg;
   if (ttIn && document.activeElement !== ttIn) ttIn.value = valTt;
   if (fbIn && document.activeElement !== fbIn) fbIn.value = valFb;
+  if (gmIn && document.activeElement !== gmIn) gmIn.value = valGm;
 
   var fullBtn = document.getElementById('tv-namemode-full');
   var firstBtn = document.getElementById('tv-namemode-first');
@@ -38690,6 +38887,7 @@ function renderTVWelcomePage() {
     'tv-tog-proc': !!c.showProc,
     'tv-tog-socials': c.showSocials !== false,
     'tv-tog-qr': c.showIGQR !== false,
+    'tv-tog-gmaps-qr': c.showMapsQR !== false,
     'tv-tog-autoinprog': !!c.autoInProgress
   };
   Object.keys(mapTogs).forEach(function(id) {
@@ -38908,24 +39106,30 @@ function tvUpdateSocials() {
   var igIn = document.getElementById('tv-ig-input');
   var ttIn = document.getElementById('tv-tt-input');
   var fbIn = document.getElementById('tv-fb-input');
+  var gmIn = document.getElementById('tv-gmaps-input');
   var igVal = igIn ? String(igIn.value || '').trim() : '';
   var ttVal = ttIn ? String(ttIn.value || '').trim() : '';
   var fbVal = fbIn ? String(fbIn.value || '').trim() : '';
+  var gmVal = gmIn ? String(gmIn.value || '').trim() : '';
   c.instagram = igVal;
   c.tiktok = ttVal;
   c.facebook = fbVal;
+  c.googleMaps = gmVal;
   saveTVConfig();
 
   if (typeof cfg !== 'undefined') {
     cfg.instagram = igVal;
     cfg.tiktok = ttVal;
     cfg.facebook = fbVal;
+    cfg.googleMaps = gmVal;
     var sIg = document.getElementById('cfg-instagram');
     var sTt = document.getElementById('cfg-tiktok');
     var sFb = document.getElementById('cfg-facebook');
+    var sGm = document.getElementById('cfg-googleMaps');
     if (sIg) sIg.value = igVal;
     if (sTt) sTt.value = ttVal;
     if (sFb) sFb.value = fbVal;
+    if (sGm) sGm.value = gmVal;
     if (_tvSocialSaveTimer) clearTimeout(_tvSocialSaveTimer);
     _tvSocialSaveTimer = setTimeout(function() {
       _tvSocialSaveTimer = null;
@@ -39051,7 +39255,7 @@ document.addEventListener('fullscreenchange', function() {
   }
 });
 
-/* ── Ventana Externa Independiente para TV / HDMI Extendido (Apple Studio + Instagram QR) ── */
+/* ── Ventana Externa Independiente para TV / HDMI Extendido (Bento Cohesivo + IG QR + Google Maps 5★ QR) ── */
 function _buildExternalTVWindowHTML(initialPayload) {
   var safeJson = JSON.stringify(initialPayload || buildTVDisplayPayload())
     .replace(/</g, '\\u003c')
@@ -39069,55 +39273,69 @@ function _buildExternalTVWindowHTML(initialPayload) {
     + '*{box-sizing:border-box;margin:0;padding:0}'
     + 'html,body{width:100vw;height:100vh;overflow:hidden;background:#101114;font-family:"Outfit","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}'
     + 'body.idle{cursor:none}'
-    + '#hud{position:fixed;top:22px;right:26px;z-index:50;display:flex;gap:10px;align-items:center;padding:8px 15px;border-radius:999px;background:rgba(18,18,22,.84);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);color:#fafafa;transition:opacity .35s ease,transform .35s ease;box-shadow:0 16px 40px rgba(0,0,0,.45)}'
-    + 'body.idle #hud{opacity:0;transform:translateY(-8px);pointer-events:none}'
+    + '#hud{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(18,18,22,.85);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);color:#fafafa;transition:opacity .35s ease,transform .35s ease;box-shadow:0 16px 40px rgba(0,0,0,.45);white-space:nowrap}'
+    + 'body.idle #hud{opacity:0;transform:translate(-50%,10px);pointer-events:none}'
     + '#hud button{background:rgba(255,255,255,.09);color:#fafafa;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer}'
     + '#hud button:hover{background:rgba(255,255,255,.2)}'
-    + '#hud .hint{font-size:.72rem;color:rgba(250,250,250,.72);padding:0 4px}'
-    + '.stage{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:6.4vh 6.8vw;transition:background .45s ease,color .35s ease;isolation:isolate}'
-    + '.theme-graphite,.theme-noir,.theme-aurora,.theme-boutique{background:linear-gradient(160deg,#17181c 0%,#101114 55%,#0c0d0f 100%);color:#fafafa;--mu:#a1a1aa;--sub:#71717a;--sf:rgba(255,255,255,.045);--bd:rgba(255,255,255,.09);--dot:#34d399;--sh:none}'
-    + '.theme-ivory,.theme-travertino,.theme-spa{background:linear-gradient(160deg,#fbfbfa 0%,#f3f2ee 100%);color:#18181b;--mu:#52525b;--sub:#71717a;--sf:#ffffff;--bd:rgba(24,24,27,.08);--dot:#10b981;--sh:0 22px 55px rgba(0,0,0,.06)}'
-    + '.theme-sand{background:linear-gradient(160deg,#f0ebe3 0%,#e5ddd1 100%);color:#231d19;--mu:#65574c;--sub:#8a7b6e;--sf:rgba(255,252,247,.82);--bd:rgba(35,29,25,.09);--dot:#8c5e3c;--sh:0 20px 48px rgba(35,29,25,.06)}'
-    + '.theme-oled,.theme-platino,.theme-bosque,.theme-zen{background:#060608;color:#f8fafc;--mu:#94a3b8;--sub:#64748b;--sf:rgba(255,255,255,.04);--bd:rgba(255,255,255,.08);--dot:#38bdf8;--sh:none}'
-    + '.theme-clinic{background:linear-gradient(145deg,color-mix(in srgb,var(--brand,#0071e3) 22%,#111318) 0%,#0b0d11 70%);color:#ffffff;--mu:rgba(241,245,249,.8);--sub:rgba(241,245,249,.55);--sf:rgba(15,18,24,.64);--bd:rgba(255,255,255,.13);--dot:var(--brand,#38bdf8);--sh:0 22px 55px rgba(0,0,0,.25)}'
+    + '#hud .hint{font-size:.72rem;color:rgba(250,250,250,.75);padding:0 4px}'
+    + '.stage{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:2.2vh;padding:3.2vh 3.4vw;transition:background .45s ease,color .35s ease;isolation:isolate}'
+    + '.theme-ivory,.theme-travertino,.theme-spa{background:radial-gradient(circle at 12% 15%,rgba(255,255,255,.88) 0%,transparent 48%),radial-gradient(circle at 88% 85%,rgba(245,158,11,.1) 0%,transparent 48%),linear-gradient(145deg,#ede9e0 0%,#e3ddd2 100%);color:#18181b;--mu:#52525b;--sub:#71717a;--cd:rgba(255,255,255,.93);--cds:#fff;--ins:#f5f3ee;--bd:rgba(24,24,27,.07);--sh:0 18px 46px rgba(28,24,18,.07);--ac:var(--brand,#0071e3);--dot:#10b981}'
+    + '.theme-graphite,.theme-noir,.theme-aurora,.theme-boutique{background:radial-gradient(circle at 14% 12%,rgba(56,189,248,.12) 0%,transparent 46%),radial-gradient(circle at 88% 88%,rgba(245,158,11,.09) 0%,transparent 46%),linear-gradient(155deg,#13161f 0%,#0c0e14 100%);color:#f8fafc;--mu:#cbd5e1;--sub:#94a3b8;--cd:rgba(25,29,40,.84);--cds:#191d28;--ins:rgba(255,255,255,.05);--bd:rgba(255,255,255,.09);--sh:0 22px 52px rgba(0,0,0,.34);--ac:#38bdf8;--dot:#34d399}'
+    + '.theme-sky,.theme-sand{background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.92) 0%,transparent 50%),radial-gradient(circle at 88% 85%,rgba(14,165,233,.15) 0%,transparent 50%),linear-gradient(145deg,#e4eef8 0%,#d6e4f2 100%);color:#0f172a;--mu:#475569;--sub:#64748b;--cd:rgba(255,255,255,.94);--cds:#fff;--ins:#f0f6fc;--bd:rgba(15,23,42,.07);--sh:0 18px 46px rgba(15,40,80,.075);--ac:#0284c7;--dot:#0ea5e9}'
+    + '.theme-oled,.theme-platino,.theme-bosque,.theme-zen{background:#050608;color:#f8fafc;--mu:#94a3b8;--sub:#64748b;--cd:#0e1015;--cds:#0e1015;--ins:rgba(255,255,255,.04);--bd:rgba(255,255,255,.08);--sh:none;--ac:#38bdf8;--dot:#34d399}'
+    + '.theme-clinic{background:radial-gradient(circle at 18% 18%,color-mix(in srgb,var(--brand,#0071e3) 34%,transparent) 0%,transparent 55%),linear-gradient(145deg,#10141d 0%,#090b10 100%);color:#fff;--mu:rgba(241,245,249,.82);--sub:rgba(241,245,249,.58);--cd:rgba(17,21,30,.78);--cds:#131722;--ins:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--sh:0 22px 52px rgba(0,0,0,.38);--ac:var(--brand,#38bdf8);--dot:#34d399}'
     + '.bg-photo{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none;z-index:0}'
-    + '.bg-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,16,.92) 0%,rgba(10,12,16,.76) 55%,rgba(10,12,16,.52) 100%)}'
-    + '.top,.body,.bot{position:relative;z-index:2}'
-    + '.top{display:flex;align-items:center;justify-content:space-between;gap:24px}'
+    + '.bg-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,13,20,.84) 0%,rgba(10,13,20,.68) 100%);backdrop-filter:blur(2px)}'
+    + '.btop,.bgrid{position:relative;z-index:2}'
+    + '.btop{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:clamp(16px,1.8vw,26px);padding:1.6vh 2.2vw}'
     + '.brand{display:flex;align-items:center;gap:1.3vw}'
-    + '.logo{width:clamp(42px,4.2vw,68px);height:clamp(42px,4.2vw,68px);border-radius:22%;background:var(--sf);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}'
-    + '.logo.has-img{background:#fff;padding:6%}'
+    + '.logo{width:clamp(44px,4.3vw,70px);height:clamp(44px,4.3vw,70px);border-radius:24%;background:var(--ins);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.06)}'
+    + '.logo.has-img{background:#fff;padding:6%;border-color:rgba(0,0,0,.08)}'
     + '.logo img{width:100%;height:100%;object-fit:contain}'
-    + '.logo svg{width:52%;height:52%;stroke:currentColor;fill:none;stroke-width:1.5;opacity:.85}'
-    + '.bname{font-size:clamp(1rem,1.38vw,1.55rem);font-weight:700;letter-spacing:-.015em;line-height:1.15}'
-    + '.bsub{font-size:clamp(.78rem,1vw,1.1rem);color:var(--sub);font-weight:500;margin-top:2px}'
-    + '.clk{text-align:right}'
-    + '.clk-t{font-size:clamp(1.15rem,1.75vw,2rem);font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}'
-    + '.clk-d{font-size:clamp(.72rem,.96vw,1.08rem);color:var(--sub);margin-top:3px;font-weight:500}'
+    + '.logo svg{width:54%;height:54%;stroke:var(--ac);fill:none;stroke-width:1.7}'
+    + '.bname{font-size:clamp(1.05rem,1.45vw,1.65rem);font-weight:750;letter-spacing:-.015em;line-height:1.15}'
+    + '.bsub{font-size:clamp(.76rem,.98vw,1.1rem);color:var(--sub);font-weight:500;margin-top:2px}'
+    + '.cpill{display:flex;align-items:baseline;gap:1vw;background:var(--ins);border:1px solid var(--bd);padding:1vh 1.6vw;border-radius:999px}'
+    + '.clk-t{font-size:clamp(1.08rem,1.52vw,1.72rem);font-weight:750;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}'
+    + '.clk-d{font-size:clamp(.72rem,.94vw,1.06rem);color:var(--sub);font-weight:500}'
     + '.clk-d::first-letter{text-transform:uppercase}'
-    + '.body{margin:auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5.5vw;align-items:center;width:100%;animation:cin .55s cubic-bezier(.16,1,.3,1)}'
-    + '.body.no-soc{grid-template-columns:minmax(0,1fr)}'
+    + '.bgrid{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 1fr;gap:1.8vw;align-items:stretch;animation:cin .55s cubic-bezier(.16,1,.3,1)}'
+    + '.bgrid.no-side{grid-template-columns:1fr}'
     + '@keyframes cin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}'
-    + '.wcol{text-align:left;min-width:0}'
-    + '.greet{font-size:clamp(1.2rem,2.1vw,2.35rem);font-weight:500;color:var(--mu);letter-spacing:-.015em;line-height:1.25;margin-bottom:.6vh}'
-    + '.hero{font-size:clamp(2.4rem,5.2vw,6rem);font-weight:750;letter-spacing:-.035em;line-height:1.04;margin:0 0 2.4vh;text-wrap:balance}'
-    + '.msg{font-size:clamp(1rem,1.52vw,1.72rem);color:var(--mu);font-weight:400;line-height:1.55;letter-spacing:-.005em;max-width:46ch;text-wrap:pretty}'
-    + '.scard{background:var(--sf);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:clamp(18px,2vw,28px);padding:clamp(16px,2vw,30px);display:flex;flex-direction:column;align-items:center;text-align:center;width:clamp(170px,20vw,310px);flex-shrink:0}'
-    + '.qrb{width:100%;aspect-ratio:1;background:#fff;border-radius:clamp(12px,1.2vw,18px);padding:clamp(10px,1vw,16px);display:flex;align-items:center;justify-content:center;margin-bottom:1.5vh;box-shadow:0 6px 20px rgba(0,0,0,.08)}'
+    + '.wcard{position:relative;overflow:hidden;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:clamp(22px,2.3vw,34px);padding:3.8vh 3.4vw;display:flex;flex-direction:column;justify-content:space-between}'
+    + '.wcard::before{content:"";position:absolute;top:-25%;right:-15%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 12%,transparent) 0%,transparent 70%);pointer-events:none}'
+    + '.wm{position:absolute;right:-4%;bottom:-6%;width:22vw;height:22vw;opacity:.035;pointer-events:none}'
+    + '.wm svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.1}'
+    + '.apill{display:inline-flex;align-items:center;gap:.7vw;padding:.75vh 1.35vw;border-radius:999px;background:var(--ins);border:1px solid var(--bd);font-size:clamp(.74rem,.98vw,1.1rem);font-weight:650;color:var(--mu);position:relative;z-index:1;align-self:flex-start}'
+    + '.dot{width:clamp(7px,.65vw,10px);height:clamp(7px,.65vw,10px);border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px color-mix(in srgb,var(--dot) 22%,transparent)}'
+    + '.wbody{margin:auto 0;padding:2vh 0;position:relative;z-index:1}'
+    + '.greet{font-size:clamp(1.15rem,1.9vw,2.2rem);font-weight:500;color:var(--mu);letter-spacing:-.01em;line-height:1.25;margin-bottom:.5vh}'
+    + '.hero{font-size:clamp(2.3rem,4.8vw,5.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:0 0 2vh;text-wrap:balance}'
+    + '.msg{font-size:clamp(.95rem,1.38vw,1.58rem);color:var(--mu);font-weight:450;line-height:1.54;max-width:44ch;text-wrap:pretty}'
+    + '.dbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:1.4vh 1.6vw;border-radius:clamp(14px,1.5vw,22px);background:var(--ins);border:1px solid var(--bd)}'
+    + '.dleft{display:flex;align-items:center;gap:1.1vw}'
+    + '.dava{width:clamp(34px,3.2vw,52px);height:clamp(34px,3.2vw,52px);border-radius:50%;background:color-mix(in srgb,var(--ac) 16%,var(--cds));color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);display:flex;align-items:center;justify-content:center;font-size:clamp(.78rem,.98vw,1.1rem);font-weight:800}'
+    + '.dname{font-size:clamp(.84rem,1.08vw,1.22rem);font-weight:700;line-height:1.2}'
+    + '.drole{font-size:clamp(.7rem,.88vw,1rem);color:var(--sub);font-weight:500}'
+    + '.exsoc{display:flex;align-items:center;gap:1.1vw;flex-wrap:wrap}'
+    + '.msoc{display:inline-flex;align-items:center;gap:.45vw;font-size:clamp(.74rem,.92vw,1.04rem);font-weight:650;color:var(--mu)}'
+    + '.msoc svg{width:clamp(14px,1.15vw,18px);height:clamp(14px,1.15vw,18px);stroke:currentColor;fill:none;stroke-width:1.9}'
+    + '.sstack{display:flex;flex-direction:column;gap:2.2vh;min-height:0}'
+    + '.acard{flex:1;position:relative;overflow:hidden;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:clamp(22px,2.3vw,32px);padding:2.6vh 2.5vw;display:flex;align-items:center;justify-content:space-between;gap:1.8vw}'
+    + '.acard.ig::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 0% 0%,rgba(225,48,108,.08) 0%,transparent 58%)}'
+    + '.acard.gm::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 0% 100%,rgba(245,158,11,.1) 0%,rgba(52,168,83,.05) 38%,transparent 65%)}'
+    + '.ainfo{flex:1;min-width:0;position:relative;z-index:1}'
+    + '.atag{display:inline-flex;align-items:center;gap:.6vw;font-size:clamp(.68rem,.88vw,1rem);font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin-bottom:.9vh}'
+    + '.igico{width:clamp(18px,1.65vw,26px);height:clamp(18px,1.65vw,26px);flex-shrink:0;border-radius:26%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:inline-flex;align-items:center;justify-content:center}'
+    + '.igico svg{width:66%;height:66%;stroke:#fff;fill:none;stroke-width:2}'
+    + '.gmico{width:clamp(18px,1.65vw,26px);height:clamp(18px,1.65vw,26px);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}'
+    + '.gmico svg{width:100%;height:100%;display:block}'
+    + '.stars{color:#f59e0b;font-size:clamp(.9rem,1.15vw,1.32rem);letter-spacing:1.5px;line-height:1;margin-bottom:.6vh}'
+    + '.atitle{font-size:clamp(1.05rem,1.52vw,1.75rem);font-weight:800;letter-spacing:-.02em;line-height:1.18;margin-bottom:.7vh;overflow:hidden;text-overflow:ellipsis}'
+    + '.adesc{font-size:clamp(.76rem,.98vw,1.12rem);color:var(--mu);font-weight:450;line-height:1.42;text-wrap:pretty}'
+    + '.qrb{position:relative;z-index:1;width:clamp(100px,12.2vw,200px);aspect-ratio:1;flex-shrink:0;background:#fff;border-radius:clamp(14px,1.3vw,22px);padding:clamp(8px,.9vw,14px);border:1px solid rgba(0,0,0,.07);box-shadow:0 8px 22px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}'
+    + '.sstack.one .qrb{width:clamp(130px,16vw,255px)}'
     + '.qrb svg{width:100%;height:100%;display:block}'
-    + '.igb{display:inline-flex;align-items:center;gap:.6vw;font-size:clamp(.88rem,1.15vw,1.3rem);font-weight:700;letter-spacing:-.01em;max-width:100%}'
-    + '.igb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-    + '.igico{width:clamp(18px,1.6vw,26px);height:clamp(18px,1.6vw,26px);flex-shrink:0;border-radius:26%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:inline-flex;align-items:center;justify-content:center}'
-    + '.igico svg{width:68%;height:68%;stroke:#fff;fill:none;stroke-width:2}'
-    + '.flbl{font-size:clamp(.68rem,.86vw,.98rem);color:var(--sub);font-weight:500;margin-top:4px}'
-    + '.bot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:2.2vh;border-top:1px solid var(--bd)}'
-    + '.ctx{display:flex;align-items:center;gap:1.1vw;flex-wrap:wrap;font-size:clamp(.84rem,1.1vw,1.24rem);color:var(--mu);font-weight:500}'
-    + '.dot{width:clamp(7px,.65vw,10px);height:clamp(7px,.65vw,10px);border-radius:50%;background:var(--dot);flex-shrink:0}'
-    + '.sep{opacity:.38}'
-    + '.str{color:inherit;font-weight:650}'
-    + '.sinl{display:flex;align-items:center;gap:1.5vw;flex-wrap:wrap;font-size:clamp(.8rem,1.04vw,1.16rem);color:var(--mu);font-weight:600}'
-    + '.sitem{display:inline-flex;align-items:center;gap:.5vw}'
-    + '.sitem svg{width:clamp(15px,1.25vw,20px);height:clamp(15px,1.25vw,20px);stroke:currentColor;fill:none;stroke-width:1.8;opacity:.85}'
     + '</sty' + 'le></head><body>'
     + '<div id="hud">'
     +   '<span class="hint">Arrastra al televisor HDMI y haz doble clic para pantalla completa</span>'
@@ -39131,18 +39349,22 @@ function _buildExternalTVWindowHTML(initialPayload) {
     + 'var IG=\'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="#fff" stroke="none"/></svg>\';'
     + 'var TT=\'<svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>\';'
     + 'var FB=\'<svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>\';'
+    + 'var GM=\'<svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2a7 7 0 0 0-6.1 3.56l3.28 2.55A3.9 3.9 0 0 1 12 6.1c1.04 0 1.98.4 2.68 1.05l2.6-2.55A6.96 6.96 0 0 0 12 2z"/><path fill="#4285F4" d="M17.28 4.6l-2.6 2.55c.75.7 1.22 1.7 1.22 2.85 0 1.1-.45 2.1-1.18 2.82L17.9 15.3c.72-1.7 1.1-3.44 1.1-5.3 0-2.06-.65-3.95-1.72-5.4z"/><path fill="#FBBC05" d="M5.9 5.56A6.96 6.96 0 0 0 5 9.5c0 2.04.88 4.1 2.25 6.02l3.48-2.9A3.88 3.88 0 0 1 8.1 9.5c0-.5.1-.97.28-1.4L5.9 5.56z"/><path fill="#34A853" d="M12 22s4.35-3.82 5.9-6.7l-3.18-2.48a3.9 3.9 0 0 1-3.99.8L7.25 15.52C8.92 18.02 12 22 12 22z"/></svg>\';'
     + 'function esc(s){return String(s==null?"":s).replace(/[&<>"\']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[c];});}'
     + 'function clkNow(){var n=new Date(),h=n.getHours(),m=String(n.getMinutes()).padStart(2,"0"),ap=h>=12?"pm":"am",h12=h%12||12;return{t:h12+":"+m+" "+ap,d:n.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})};}'
     + 'function render(p){curState=p||curState;var c=clkNow();'
     + 'var lcls=p.logoImg?"logo has-img":"logo";'
     + 'var lg=p.logoImg?\'<img src="\'+esc(p.logoImg)+\'" alt="Logo">\':TOOTH;'
     + 'var bg=p.heroImg?\'<div class="bg-photo" style="background-image:url(\\\'\'+esc(p.heroImg)+\'\\\')"></div>\':"";'
-    + 'var ck=p.showClock?\'<div class="clk"><div class="clk-t" id="ct">\'+esc(c.t)+\'</div><div class="clk-d" id="cd">\'+esc(c.d)+\'</div></div>\':"<div></div>";'
-    + 'var sc="";if(p.showSocials&&p.igHandle&&p.showIGQR){sc=\'<aside class="scard">\'+(p.qrSvg?\'<div class="qrb">\'+p.qrSvg+\'</div>\':"")+\'<div class="igb"><span class="igico">\'+IG+\'</span><span>\'+esc(p.igHandle)+\'</span></div><div class="flbl">Síguenos en Instagram</div></aside>\';}'
-    + 'var ctx=(p.ctxItems&&p.ctxItems.length)?(\'<div class="ctx"><span class="dot"></span>\'+p.ctxItems.map(function(i){return\'<span class="\'+(i.strong?"str":"")+\'">\'+esc(i.text)+\'</span>\';}).join(\'<span class="sep">·</span>\')+\'</div>\'):(\'<div class="ctx"><span class="dot"></span><span>\'+esc(p.clinicName)+\'</span></div>\');'
-    + 'var si=[];if(p.showSocials){if(p.igHandle&&!p.showIGQR)si.push(\'<span class="sitem"><span class="igico">\'+IG+\'</span><span>\'+esc(p.igHandle)+\'</span></span>\');if(p.tiktok)si.push(\'<span class="sitem">\'+TT+\'<span>\'+esc(p.tiktok)+\'</span></span>\');if(p.facebook)si.push(\'<span class="sitem">\'+FB+\'<span>\'+esc(p.facebook)+\'</span></span>\');}'
-    + 'var sih=si.length?\'<div class="sinl">\'+si.join("")+\'</div>\':"";'
-    + 'document.getElementById("app").innerHTML=\'<div class="stage theme-\'+esc(p.theme||"graphite")+\'" style="--brand:\'+esc(p.brandColor||"#0071e3")+\'">\'+bg+\'<div class="top"><div class="brand"><div class="\'+lcls+\'">\'+lg+\'</div><div><div class="bname">\'+esc(p.clinicName)+\'</div>\'+(p.clinicSub?\'<div class="bsub">\'+esc(p.clinicSub)+\'</div>\':"")+\'</div></div>\'+ck+\'</div><div class="body\'+(sc?"":" no-soc")+\'"><div class="wcol"><div class="greet">\'+esc(p.greeting)+\'</div><div class="hero">\'+esc(p.heroTitle)+\'</div><div class="msg">\'+esc(p.subtitle)+\'</div></div>\'+sc+\'</div><div class="bot">\'+ctx+sih+\'</div></div>\';'
+    + 'var ck=p.showClock?\'<div class="cpill"><span class="clk-t" id="ct">\'+esc(c.t)+\'</span><span class="clk-d" id="cd">\'+esc(c.d)+\'</span></div>\':"";'
+    + 'var ex=[];if(p.showSocials){if(p.igHandle&&!p.showIGQR)ex.push(\'<span class="msoc"><span class="igico">\'+IG+\'</span><span>\'+esc(p.igHandle)+\'</span></span>\');if(p.tiktok)ex.push(\'<span class="msoc">\'+TT+\'<span>\'+esc(p.tiktok)+\'</span></span>\');if(p.facebook)ex.push(\'<span class="msoc">\'+FB+\'<span>\'+esc(p.facebook)+\'</span></span>\');}'
+    + 'var exh=ex.length?\'<div class="exsoc">\'+ex.join("")+\'</div>\':"";'
+    + 'var db="";if(p.showDoctor&&p.doctorName){db=\'<div class="dbar"><div class="dleft"><div class="dava">\'+esc(p.doctorInitials||"DR")+\'</div><div><div class="dname">Te atiende \'+esc(p.doctorName)+\'</div><div class="drole">\'+esc(p.doctorRole||"")+\'</div></div></div>\'+exh+\'</div>\';}else if(exh){db=\'<div class="dbar"><div></div>\'+exh+\'</div>\';}'
+    + 'var cards=[];'
+    + 'if(p.showSocials&&p.showIGQR&&p.igHandle){cards.push(\'<div class="acard ig"><div class="ainfo"><div class="atag"><span class="igico">\'+IG+\'</span><span>Síguenos en Instagram</span></div><div class="atitle">\'+esc(p.igHandle)+\'</div><div class="adesc">Escanea con tu cámara para ver casos reales, tips y sonrisas.</div></div>\'+(p.qrSvg?\'<div class="qrb">\'+p.qrSvg+\'</div>\':"")+\'</div>\');}'
+    + 'if(p.showMapsQR){cards.push(\'<div class="acard gm"><div class="ainfo"><div class="atag"><span class="gmico">\'+GM+\'</span><span>Google Maps</span></div><div class="stars">★★★★★</div><div class="atitle">Déjanos tu opinión en Google</div><div class="adesc">¿Te gustó nuestra atención? Escanea el código y regálanos tu reseña.</div></div>\'+(p.gmapsQrSvg?\'<div class="qrb">\'+p.gmapsQrSvg+\'</div>\':"")+\'</div>\');}'
+    + 'var side=cards.length?\'<aside class="sstack\'+(cards.length===1?" one":"")+\'">\'+cards.join("")+\'</aside>\':"";'
+    + 'document.getElementById("app").innerHTML=\'<div class="stage theme-\'+esc(p.theme||"ivory")+\'" style="--brand:\'+esc(p.brandColor||"#0071e3")+\'">\'+bg+\'<header class="btop"><div class="brand"><div class="\'+lcls+\'">\'+lg+\'</div><div><div class="bname">\'+esc(p.clinicName)+\'</div>\'+(p.clinicSub?\'<div class="bsub">\'+esc(p.clinicSub)+\'</div>\':"")+\'</div></div>\'+ck+\'</header><div class="bgrid\'+(side?"":" no-side")+\'"><section class="wcard"><div class="wm">\'+TOOTH+\'</div><div class="apill"><span class="dot"></span><span>\'+esc(p.topPillText||"Bienvenida")+\'</span></div><div class="wbody"><div class="greet">\'+esc(p.greeting)+\'</div><div class="hero">\'+esc(p.heroTitle)+\'</div><div class="msg">\'+esc(p.subtitle)+\'</div></div>\'+db+\'</section>\'+side+\'</div></div>\';'
     + 'document.title=(p.isStandby?p.clinicName:p.heroTitle)+" — "+p.clinicName;}'
     + 'window.__applyDentalTVPayload=render;'
     + 'window.addEventListener("message",function(e){if(e&&e.data&&e.data.type==="TV_STATE_UPDATE"&&e.data.payload)render(e.data.payload);});'
